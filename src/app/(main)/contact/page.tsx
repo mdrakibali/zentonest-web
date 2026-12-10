@@ -1,52 +1,77 @@
-import type { Metadata } from "next";
+import { CalendarDays, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { HomeFaq } from "@/components/main/home-faq";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
-import { Card, CardContent } from "@/components/ui/card";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = { title: "Contact | ZentoNest" };
+export const metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Get in touch with ZentoNest about product design, web development, mobile apps, or custom software.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <main>
       <section
         aria-labelledby="contact-title"
-        className="mx-auto max-w-5xl px-4 pt-14 sm:px-5 sm:pt-18"
+        className="bg-brand-surface px-4 py-12 text-brand-surface-foreground sm:px-5 sm:py-18"
       >
-        <HomeSectionHeading
-          id="contact-title"
-          level={1}
-          label="Contact ZentoNest"
-          title="Plan your project with ZentoNest"
-          description="Share the problem you’re solving, who the product is for, and when you’d like to start."
-        />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <Card id="book" className="scroll-mt-24">
-            <CardContent className="space-y-3">
-              <h2 className="text-xl font-bold text-heading">Book a call</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Online booking is currently unavailable.
-              </p>
-            </CardContent>
-          </Card>
-          <Card id="call" className="scroll-mt-24">
-            <CardContent className="space-y-3">
-              <h2 className="text-xl font-bold text-heading">Call now</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                A direct phone number is currently unavailable.
-              </p>
-            </CardContent>
-          </Card>
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2 lg:gap-14">
+          <HomeSectionHeading
+            id="contact-title"
+            level={1}
+            label="Contact ZentoNest"
+            title="Let’s talk about your project"
+            description="Share the problem you’re solving, who the product is for, and when you’d like to start."
+            variant="brand"
+          />
+          <div className="rounded-2xl border border-brand-surface-border p-5 sm:p-6">
+            <h2 className="text-xl font-extrabold">
+              What to include in your brief
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-brand-surface-muted marker:text-brand-surface-accent">
+              <li>The workflow or customer problem you want to improve</li>
+              <li>Any existing designs, tools, or integrations</li>
+              <li>Your launch timeline and budget range, if known</li>
+            </ul>
+          </div>
         </div>
-        <div className="mt-5 text-center">
-          <Link
-            href="#faq"
-            className="text-sm font-semibold text-link hover:underline"
+      </section>
+      <section
+        aria-label="Contact options"
+        className="mx-auto max-w-6xl px-4 pt-8 sm:px-5 sm:pt-12"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div
+            id="book"
+            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5"
           >
-            Learn what to prepare before contacting us
-          </Link>
+            <CalendarDays aria-hidden="true" className="size-6 text-link" />
+            <h2 className="mt-3 text-xl font-bold text-heading">Book a call</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Online booking is currently unavailable.
+            </p>
+          </div>
+          <div
+            id="call"
+            className="scroll-mt-24 rounded-2xl border border-border bg-card p-5"
+          >
+            <Phone aria-hidden="true" className="size-6 text-link" />
+            <h2 className="mt-3 text-xl font-bold text-heading">Call now</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              A direct phone number is currently unavailable.
+            </p>
+          </div>
         </div>
+        <Link
+          href="#faq"
+          className="mt-5 inline-block text-sm font-semibold text-link hover:underline"
+        >
+          Read answers to common project questions
+        </Link>
       </section>
       <HomeFaq />
     </main>

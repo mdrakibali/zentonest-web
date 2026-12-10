@@ -1,20 +1,28 @@
-export const INDUSTRIES = [
-  { name: "Travel & Hospitality", icon: "travel" },
-  { name: "Media & Entertainment", icon: "media" },
-  { name: "Logistics & Shipping", icon: "logistics" },
-  { name: "Energy & Utilities", icon: "energy" },
-  { name: "Mortgage & Lending", icon: "mortgage" },
-  { name: "Food & Beverage", icon: "food" },
-  { name: "Automotive", icon: "automotive" },
-  { name: "Sports", icon: "sports" },
-  { name: "Finance", icon: "finance" },
-  { name: "Banking & Payment", icon: "banking" },
-  { name: "Aviation", icon: "aviation" },
-  { name: "Construction", icon: "construction" },
-  { name: "E-learning & Education", icon: "education" },
-  { name: "Oil & Gas", icon: "oil" },
-  { name: "Fintech", icon: "fintech" },
-  { name: "Real Estate", icon: "realEstate" },
-  { name: "Healthcare", icon: "health" },
-  { name: "Retail/FMCG", icon: "retail" },
+import { BookOpen, GraduationCap, Landmark, School } from "lucide-react";
+
+export const EDUCATION_WEBSITES = [
+  {
+    name: "School websites",
+    icon: School,
+    description:
+      "Give parents one place for admissions, school notices, calendars, and contact information.",
+  },
+  {
+    name: "College websites",
+    icon: BookOpen,
+    description:
+      "Make it easy to compare courses, review admission requirements, and find exam notices.",
+  },
+  {
+    name: "Madrasa websites",
+    icon: Landmark,
+    description:
+      "Share academic programmes, admission details, and announcements in Bangla and English.",
+  },
+  {
+    name: "University websites",
+    icon: GraduationCap,
+    description:
+      "Organise programmes, department pages, faculty profiles, and application information.",
+  },
 ] as const;

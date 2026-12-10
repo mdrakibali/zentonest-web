@@ -1,8 +1,8 @@
-import { GitFork } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
+import { SocialLinks } from "@/components/main/social-links";
 import { FOOTER_NAVIGATION } from "@/constants/navigation.constant";
 
 export function SiteFooter() {
@@ -35,13 +35,7 @@ export function SiteFooter() {
               A software design and development studio for startups and growing
               teams.
             </p>
-            <a
-              href="https://github.com/mdrakibali/zentonest-web"
-              aria-label="ZentoNest on GitHub"
-              className="mt-3 inline-grid size-9 place-items-center rounded-full border border-brand-surface-border hover:text-brand-surface-accent focus-visible:outline-2 focus-visible:outline-brand-surface-accent"
-            >
-              <GitFork className="size-4" aria-hidden="true" />
-            </a>
+            <SocialLinks />
           </div>
           {FOOTER_NAVIGATION.map(({ label, links }) => (
             <nav key={label} aria-label={`Footer ${label.toLowerCase()}`}>

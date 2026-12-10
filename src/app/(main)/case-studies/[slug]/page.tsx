@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { HomeSectionHeading } from "@/components/main/home-section-heading";
+import { CaseStudyContent } from "@/components/main/case-study-content";
+import { CaseStudySidebar } from "@/components/main/case-study-sidebar";
+import { DetailHero } from "@/components/main/detail-hero";
+import { NextStudyLink } from "@/components/main/next-study-link";
+import { ProjectInquiry } from "@/components/main/project-inquiry";
 import { CASE_STUDIES, findCaseStudy } from "@/lib/case-studies";
+import { pageMetadata } from "@/lib/page-metadata";
 import { CASE_STUDY_DETAILS } from "@/mocks/case-study-details.mock";
 
 type CaseStudyPageProps = { params: Promise<{ slug: string }> };
@@ -13,65 +15,49 @@ export function generateStaticParams() {
   return CASE_STUDIES.map(({ id }) => ({ slug: id }));
 }
 
-export async function generateMetadata({
-  params,
-}: CaseStudyPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const study = findCaseStudy(slug);
-  return study
-    ? { title: `${study.title} | ZentoNest`, description: study.summary }
-    : {};
+
+  if (!study) notFound();
+
+  return pageMetadata({
+    title: `${study.title} Case Study`,
+    description: study.summary,
+    path: `/case-studies/${study.id}`,
+    image: study.image,
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const study = findCaseStudy(slug);
 
-  if (!study) {
-    notFound();
-  }
+  if (!study) notFound();
 
-  const { brief, approach } = CASE_STUDY_DETAILS[study.id];
+  const details = CASE_STUDY_DETAILS[study.id];
+  const nextStudy =
+    CASE_STUDIES[(CASE_STUDIES.indexOf(study) + 1) % CASE_STUDIES.length];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-5 lg:py-20">
-      <Link
-        href="/case-studies"
-        className="mb-5 inline-flex text-sm font-semibold text-link hover:underline"
-      >
-        All case studies
-      </Link>
-      <HomeSectionHeading
-        id="case-study-title"
-        level={1}
-        label={`Concept study · ${study.category}`}
-        title={study.title}
-        description={study.summary}
-        align="start"
-      />
-      <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-2xl bg-muted sm:mt-10">
-        <Image
-          src={study.image.src}
-          alt={study.image.alt}
-          fill
-          sizes="(min-width: 1024px) 984px, calc(100vw - 32px)"
-          className="object-cover"
+    <main>
+      <article>
+        <DetailHero
+          parent={{ href: "/case-studies", label: "Case Studies" }}
+          title={study.title}
+          description={study.summary}
+          image={study.image}
+          jumpLink={{ href: "#study-overview", label: "Read the study" }}
         />
-      </div>
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-9">
-        <section>
-          <h2 className="text-xl font-bold text-heading">The challenge</h2>
-          <p className="mt-2 leading-relaxed text-muted-foreground">{brief}</p>
-        </section>
-        <section>
-          <h2 className="text-xl font-bold text-heading">
-            The proposed approach
-          </h2>
-          <p className="mt-2 leading-relaxed text-muted-foreground">
-            {approach}
-          </p>
-        </section>
-      </div>
+        <div className="mx-auto grid max-w-5xl items-start gap-8 px-4 py-10 sm:px-5 sm:py-14 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
+          <CaseStudySidebar category={study.category} scope={details.scope} />
+          <CaseStudyContent {...details} />
+        </div>
+        <div className="px-4 sm:px-5">
+          <NextStudyLink study={nextStudy} />
+        </div>
+      </article>
+      <ProjectInquiry />
     </main>
   );
 }

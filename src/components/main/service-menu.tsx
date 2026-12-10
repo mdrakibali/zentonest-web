@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CodeXml, LayoutTemplate, Settings2 } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -8,13 +8,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NavigationMenuLink } from "@/components/ui/navigation-menu";
 import { SERVICE_NAVIGATION_FILTERS } from "@/constants/navigation.constant";
+import {
+  SERVICE_FILTER_ICONS,
+  SERVICE_MENU_ICONS,
+} from "@/constants/service-menu.constant";
 import { SERVICES } from "@/constants/services.constant";
-
-const serviceIcons = {
-  design: LayoutTemplate,
-  development: CodeXml,
-  operations: Settings2,
-};
 
 type ServiceFilter = (typeof SERVICE_NAVIGATION_FILTERS)[number]["id"];
 
@@ -29,52 +27,64 @@ export function ServiceMenu() {
   )?.label;
 
   return (
-    <div className="grid w-[min(calc(var(--container-6xl)-2.5rem),calc(100vw-2.5rem))] grid-cols-[1.55fr_1fr] gap-4 rounded-xl p-3">
+    <div className="grid w-[min(calc(var(--container-6xl)-2.5rem),calc(100vw-2.5rem))] grid-cols-[1.55fr_1fr] max-h-[min(42rem,calc(100dvh-6rem))] gap-4 overflow-y-auto overscroll-contain rounded-xl p-4 xl:gap-6 xl:p-5">
       <div className="min-w-0">
         <div
           role="group"
           aria-label="Filter services"
-          className="mb-3 flex flex-wrap gap-2"
+          className="mb-4 grid grid-cols-4 gap-2"
         >
-          {SERVICE_NAVIGATION_FILTERS.map(({ id, label }) => (
-            <Button
-              key={id}
-              type="button"
-              size="sm"
-              variant="outline"
-              aria-controls="navigation-service-list"
-              aria-pressed={filter === id}
-              onClick={() => setFilter(id)}
-              className="aria-pressed:border-ring/30 aria-pressed:bg-cta/25 aria-pressed:text-heading"
-            >
-              {label}
-            </Button>
-          ))}
+          {SERVICE_NAVIGATION_FILTERS.map(({ id, label }) => {
+            const Icon = SERVICE_FILTER_ICONS[id];
+            return (
+              <Button
+                key={id}
+                type="button"
+                size="sm"
+                variant="outline"
+                aria-controls="navigation-service-list"
+                aria-pressed={filter === id}
+                onClick={() => setFilter(id)}
+                className="group h-12 justify-start gap-2 rounded-xl px-2 aria-pressed:border-ring/30 aria-pressed:bg-cta/25 aria-pressed:text-heading"
+              >
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-secondary text-link group-aria-pressed:bg-cta group-aria-pressed:text-cta-foreground">
+                  <Icon aria-hidden="true" className="size-4" />
+                </span>
+                {label}
+              </Button>
+            );
+          })}
         </div>
         <p role="status" className="sr-only">
           Showing {services.length} services for {filterLabel}.
         </p>
-        <ul id="navigation-service-list" className="grid gap-1">
-          {services.map(({ id, slug, group, shortTitle, menuDescription }) => {
-            const Icon = serviceIcons[group];
+        <ul id="navigation-service-list" className="grid gap-2">
+          {services.map(({ id, slug, shortTitle, menuDescription }) => {
+            const Icon = SERVICE_MENU_ICONS[slug];
             return (
               <li key={id}>
                 <NavigationMenuLink
                   render={<Link href={`/services/${slug}`} />}
-                  className="grid grid-cols-[auto_1fr_auto] items-center gap-2.5 rounded-lg border border-transparent p-2 focus-visible:border-ring"
+                  className="group grid min-h-17 grid-cols-[auto_1fr_auto] items-center gap-3 border border-border px-3 py-2.5 in-data-[slot=navigation-menu-content]:rounded-xl hover:border-link/40 hover:bg-secondary focus-visible:border-ring"
                 >
-                  <span className="grid size-8 place-items-center rounded-md bg-cta/20 text-link">
-                    <Icon aria-hidden="true" className="size-4" />
+                  <span className="grid size-10 place-items-center rounded-xl border border-link/20 bg-secondary text-link group-hover:bg-cta/30">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-5"
+                      strokeWidth={2.3}
+                    />
                   </span>
                   <span className="min-w-0">
-                    <span className="block font-semibold">{shortTitle}</span>
-                    <span className="block text-xs leading-snug text-muted-foreground">
+                    <span className="block text-[0.9375rem] font-bold">
+                      {shortTitle}
+                    </span>
+                    <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
                       {menuDescription}
                     </span>
                   </span>
-                  <ArrowRight
+                  <ChevronRight
                     aria-hidden="true"
-                    className="size-4 text-muted-foreground"
+                    className="size-4 text-link motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
                   />
                 </NavigationMenuLink>
               </li>
@@ -82,7 +92,7 @@ export function ServiceMenu() {
           })}
         </ul>
       </div>
-      <div className="flex min-w-0 flex-col items-start gap-3 rounded-lg bg-muted p-3">
+      <div className="flex min-w-0 flex-col items-start gap-3 rounded-xl border border-border bg-card p-4">
         <p className="text-base font-bold text-heading">
           Design through delivery
         </p>
@@ -95,7 +105,7 @@ export function ServiceMenu() {
             src="/images/about-studio.webp"
             alt=""
             fill
-            sizes="280px"
+            sizes="(min-width: 1152px) 420px, 38vw"
             className="object-cover"
           />
         </div>

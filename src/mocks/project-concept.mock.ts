@@ -5,6 +5,7 @@ export const PROJECT_CONCEPTS = [
     id: "trailfinder",
     title: "Trailfinder",
     category: "Travel website",
+    format: "website",
     summary:
       "A travel discovery site for comparing trails and planning a trip.",
     image: {
@@ -16,6 +17,7 @@ export const PROJECT_CONCEPTS = [
     id: "supplyline",
     title: "Supplyline",
     category: "Operations dashboard",
+    format: "application",
     summary: "A dashboard for tracking orders and stock across a warehouse.",
     image: {
       src: "/images/project-supplyline.webp",
@@ -26,6 +28,7 @@ export const PROJECT_CONCEPTS = [
     id: "basket",
     title: "Basket",
     category: "Grocery app",
+    format: "application",
     summary:
       "A grocery app for browsing produce, placing an order, and reordering essentials.",
     image: {
@@ -37,6 +40,7 @@ export const PROJECT_CONCEPTS = [
     id: "ledger",
     title: "Ledger",
     category: "Fintech dashboard",
+    format: "application",
     summary:
       "A budgeting workspace for following spending and planning upcoming bills.",
     image: {
@@ -48,6 +52,7 @@ export const PROJECT_CONCEPTS = [
     id: "haven",
     title: "Haven",
     category: "Smart home app",
+    format: "application",
     summary:
       "A smart home app for controlling lights and temperature room by room.",
     image: {
@@ -59,6 +64,7 @@ export const PROJECT_CONCEPTS = [
     id: "commonroom",
     title: "Commonroom",
     category: "Coworking website",
+    format: "website",
     summary:
       "A coworking website for comparing workspaces and requesting a tour.",
     image: {

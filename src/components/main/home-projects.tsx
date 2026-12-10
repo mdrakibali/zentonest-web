@@ -23,12 +23,8 @@ export function HomeProjects() {
           <ProjectGallery projects={PROJECT_CONCEPTS} />
         </div>
         <div className="mt-8 text-center">
-          <LinkButton
-            href="/case-studies"
-            variant="cta"
-            className="rounded-full"
-          >
-            Browse all case studies
+          <LinkButton href="/projects" variant="cta" className="rounded-full">
+            Browse all projects
           </LinkButton>
         </div>
       </div>

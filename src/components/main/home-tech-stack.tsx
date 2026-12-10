@@ -2,7 +2,6 @@ import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { TechnologyTile } from "@/components/main/technology-tile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TECHNOLOGY_CATEGORIES } from "@/constants/technology.constant";
-import { cn } from "@/lib/utils";
 
 export function HomeTechStack() {
   return (
@@ -19,7 +18,7 @@ export function HomeTechStack() {
         />
 
         <Tabs defaultValue="web" className="mt-7 gap-5 sm:mt-9 sm:gap-8">
-          <div className="overflow-x-auto px-1 py-2">
+          <div className="overflow-x-auto px-1 py-2 max-sm:no-scrollbar">
             <TabsList
               aria-label="Technology categories"
               variant="line"
@@ -43,16 +42,9 @@ export function HomeTechStack() {
               value={id}
               className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              <ul
-                className={cn(
-                  "grid gap-2.5 sm:gap-3",
-                  tools.length === 1
-                    ? "mx-auto w-full max-w-44"
-                    : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6",
-                )}
-              >
+              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
                 {tools.map((tool) => (
-                  <TechnologyTile key={tool} technology={tool} />
+                  <TechnologyTile key={tool} technology={tool} category={id} />
                 ))}
               </ul>
             </TabsContent>

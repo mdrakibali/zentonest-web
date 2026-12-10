@@ -3,6 +3,7 @@ import { Geist_Mono, Manrope, Noto_Sans_Bengali } from "next/font/google";
 
 import "@/app/globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { metadataBase } from "@/lib/page-metadata";
 import { cn } from "@/lib/utils";
 import type { RootLayoutProps } from "@/types/layout.type";
 
@@ -25,8 +26,11 @@ const notoSansBengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  title: "Zentonest",
-  description: "Zentonest web application",
+  metadataBase,
+  title: {
+    default: "ZentoNest | Software Design & Development Studio",
+    template: "%s | ZentoNest",
+  },
 };
 
 export default function RootLayout({ children }: RootLayoutProps) {

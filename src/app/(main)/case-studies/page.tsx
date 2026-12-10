@@ -1,27 +1,32 @@
-import type { Metadata } from "next";
-
+import { CaseStudyDirectory } from "@/components/main/case-study-directory";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
-import { ProjectGallery } from "@/components/main/project-gallery";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = { title: "Case Studies | ZentoNest" };
+export const metadata = pageMetadata({
+  title: "Case Studies",
+  description:
+    "Explore ZentoNest’s software and design case studies, from customer-facing websites and mobile apps to platforms for internal teams.",
+  path: "/case-studies",
+});
 
 export default function CaseStudiesPage() {
   return (
-    <main className="bg-brand-surface py-14 text-brand-surface-foreground sm:py-18 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-5">
-        <HomeSectionHeading
-          id="case-studies-page-title"
-          level={1}
-          label="Selected work"
-          title="Case studies"
-          description="Concept projects showing how we approach product design and software development."
-          variant="brand"
-          align="center"
-        />
-        <div className="mt-8 sm:mt-12">
-          <ProjectGallery projects={CASE_STUDIES} />
+    <main className="bg-background pb-12 sm:pb-20">
+      <div className="border-b border-border bg-secondary px-4 py-12 sm:px-5 sm:py-17">
+        <div className="mx-auto max-w-6xl">
+          <HomeSectionHeading
+            id="case-studies-page-title"
+            level={1}
+            label="Selected work"
+            title="Case studies"
+            description="Explore the problem behind each concept and how we would approach the design and development."
+            align="start"
+          />
         </div>
+      </div>
+      <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-5 sm:pt-10">
+        <CaseStudyDirectory studies={CASE_STUDIES} />
       </div>
     </main>
   );

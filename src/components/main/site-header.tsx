@@ -8,7 +8,10 @@ import { MobileNavigation } from "@/components/main/mobile-navigation";
 export function SiteHeader() {
   return (
     <header className="relative z-40 border-b border-brand-surface-border/60 bg-brand-surface text-brand-surface-foreground">
-      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5">
+      <div
+        id="site-header-container"
+        className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5"
+      >
         <Link
           href="/"
           className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent"

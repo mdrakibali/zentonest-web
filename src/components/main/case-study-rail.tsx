@@ -14,15 +14,7 @@ export function CaseStudyRail({ heading, children }: CaseStudyRailProps) {
 
   return (
     <div ref={sceneRef} className="group/case-studies [overflow-anchor:none]">
-      <div
-        className="flex items-center overflow-clip bg-brand-surface text-brand-surface-foreground group-data-[pinned]/case-studies:sticky group-data-[pinned]/case-studies:top-0"
-        style={{
-          marginInline:
-            "calc(max(0.75rem, (100% - var(--container-6xl, 72rem)) / 2) * (1 - var(--rail-expansion, 0)))",
-          borderRadius: "calc(1.25rem * (1 - var(--rail-expansion, 0)))",
-          minHeight: "calc(var(--rail-expansion, 0) * 100svh)",
-        }}
-      >
+      <div className="flex items-center overflow-clip bg-brand-surface text-brand-surface-foreground group-data-[pinned]/case-studies:sticky group-data-[pinned]/case-studies:top-0 group-data-[pinned]/case-studies:min-h-svh">
         <div ref={contentRef} className="w-full min-w-0 py-8 sm:py-10">
           <div className="mx-auto max-w-6xl px-4 sm:px-5">{heading}</div>
 
@@ -35,7 +27,7 @@ export function CaseStudyRail({ heading, children }: CaseStudyRailProps) {
           >
             <ul
               ref={trackRef}
-              className="flex w-max gap-4 px-4 pb-2 sm:gap-6 sm:px-5 lg:px-10"
+              className="flex w-max gap-4 px-4 pb-2 sm:gap-6 sm:px-5"
             >
               {children}
             </ul>

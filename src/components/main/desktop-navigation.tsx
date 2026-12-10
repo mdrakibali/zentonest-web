@@ -22,14 +22,17 @@ export function DesktopNavigation() {
     <NavigationMenu
       aria-label="Main navigation"
       align="center"
+      anchor={() => document.getElementById("site-header-container")}
       className="hidden lg:flex"
     >
       <NavigationMenuList className="gap-0.5 xl:gap-2">
         <NavigationMenuItem>
           <NavigationMenuTrigger
             className={cn(
-              "text-brand-surface-foreground hover:bg-brand-surface-border focus:bg-brand-surface-border data-popup-open:bg-brand-surface-border data-popup-open:hover:bg-brand-surface-border data-open:bg-brand-surface-border data-open:hover:bg-brand-surface-border data-open:focus:bg-brand-surface-border focus-visible:outline-brand-surface-accent",
-              pathname?.startsWith("/services") && "text-brand-surface-accent",
+              "cursor-pointer text-brand-surface-foreground hover:bg-brand-surface-accent hover:text-cta-foreground focus:bg-brand-surface-accent focus:text-cta-foreground data-popup-open:bg-brand-surface-accent data-popup-open:text-cta-foreground data-popup-open:hover:bg-brand-surface-accent data-open:bg-brand-surface-accent data-open:text-cta-foreground data-open:hover:bg-brand-surface-accent data-open:focus:bg-brand-surface-accent focus-visible:outline-brand-surface-accent",
+              (pathname === "/services" ||
+                pathname?.startsWith("/services/")) &&
+                "bg-brand-surface-accent text-cta-foreground",
             )}
           >
             Services
@@ -48,9 +51,9 @@ export function DesktopNavigation() {
                 />
               }
               className={cn(
-                "h-9 px-2.5 font-medium whitespace-nowrap text-brand-surface-foreground hover:bg-brand-surface-border focus:bg-brand-surface-border focus-visible:outline-brand-surface-accent",
+                "h-9 px-2.5 font-medium whitespace-nowrap text-brand-surface-foreground hover:bg-brand-surface-accent hover:text-cta-foreground focus:bg-brand-surface-accent focus:text-cta-foreground focus-visible:outline-brand-surface-accent",
                 (pathname === href || pathname?.startsWith(`${href}/`)) &&
-                  "text-brand-surface-accent",
+                  "bg-brand-surface-accent text-cta-foreground",
               )}
             >
               {label}

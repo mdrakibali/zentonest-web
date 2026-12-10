@@ -1,18 +1,22 @@
-import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { StatusPage } from "@/components/shared/status-page";
+import { LinkButton } from "@/components/ui/button";
 
 export default function NotFoundPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-      <p className="text-sm font-medium text-muted-foreground">404</p>
-      <h1 className="text-2xl font-semibold tracking-tight">Page not found</h1>
-      <p className="max-w-md text-sm text-muted-foreground">
-        The page you requested does not exist or has been moved.
-      </p>
-      <Button nativeButton={false} render={<Link href="/" />}>
-        Back to home
-      </Button>
-    </main>
+    <StatusPage
+      label="404 · Page not found"
+      imageSrc="/images/studio-hero.webp"
+      title="We couldn’t find that page"
+      description="The address may have changed. Head back home or explore the websites and software we build."
+    >
+      <LinkButton href="/" variant="cta" className="rounded-full">
+        <ArrowLeft aria-hidden="true" /> Back to home
+      </LinkButton>
+      <LinkButton href="/services" variant="outline" className="rounded-full">
+        Explore services
+      </LinkButton>
+    </StatusPage>
   );
 }

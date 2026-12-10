@@ -1,32 +1,34 @@
 "use client";
 
+import { RefreshCw } from "lucide-react";
 import { useEffect } from "react";
 
-import { Button } from "@/components/ui/button";
+import { StatusPage } from "@/components/shared/status-page";
+import { Button, LinkButton } from "@/components/ui/button";
 
-type GlobalErrorPageProps = {
+type RouteErrorProps = {
   error: Error & { digest?: string };
   reset: () => void;
 };
 
-export default function GlobalErrorPage({
-  error,
-  reset,
-}: GlobalErrorPageProps) {
+export default function RouteError({ error, reset }: RouteErrorProps) {
   useEffect(() => {
-    console.error("Zentonest route error:", error);
+    console.error("ZentoNest route error:", error);
   }, [error]);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
-      <p className="text-sm font-medium text-muted-foreground">Error</p>
-      <h1 className="text-2xl font-semibold tracking-tight">
-        Something went wrong
-      </h1>
-      <p className="max-w-md text-sm text-muted-foreground">
-        An unexpected error occurred while rendering this page.
-      </p>
-      <Button onClick={reset}>Try again</Button>
-    </main>
+    <StatusPage
+      label="Page error"
+      imageSrc="/images/about-studio.webp"
+      title="We couldn’t load this page"
+      description="Give it another try. You can also go back to the home page and continue from there."
+    >
+      <Button onClick={reset} variant="cta" className="rounded-full">
+        <RefreshCw aria-hidden="true" /> Try again
+      </Button>
+      <LinkButton href="/" variant="outline" className="rounded-full">
+        Back to home
+      </LinkButton>
+    </StatusPage>
   );
 }

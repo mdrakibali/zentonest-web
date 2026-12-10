@@ -9,8 +9,6 @@ export const TECHNOLOGIES = {
   nodejs: "Node.js",
   tailwindcss: "Tailwind CSS",
   vitejs: "Vite",
-  django: "Django",
-  dotnetcore: ".NET",
   python: "Python",
   pandas: "pandas",
   numpy: "NumPy",
@@ -18,7 +16,15 @@ export const TECHNOLOGIES = {
   tensorflow: "TensorFlow",
   scikitlearn: "scikit-learn",
   java: "Java",
-  csharp: "C#",
+  swift: "Swift",
+  flutter: "Flutter",
+  dart: "Dart",
+  hono: "Hono",
+  express: "Express.js",
+  bullmq: "BullMQ",
+  prisma: "Prisma",
+  drizzle: "Drizzle ORM",
+  neon: "Neon",
   amazonwebservices: "AWS",
   azure: "Azure",
   googlecloud: "Google Cloud",
@@ -51,14 +57,17 @@ export const TECHNOLOGY_CATEGORIES = [
       "nodejs",
       "tailwindcss",
       "vitejs",
-      "django",
-      "dotnetcore",
     ],
   },
   {
     id: "mobile",
     label: "Mobile",
-    tools: ["reactnative"],
+    tools: ["reactnative", "swift", "flutter", "dart", "java"],
+  },
+  {
+    id: "backend",
+    label: "Backend",
+    tools: ["nodejs", "hono", "express", "bullmq"],
   },
   {
     id: "data",
@@ -71,11 +80,6 @@ export const TECHNOLOGY_CATEGORIES = [
       "tensorflow",
       "scikitlearn",
     ],
-  },
-  {
-    id: "enterprise",
-    label: "Enterprise",
-    tools: ["java", "dotnetcore", "csharp"],
   },
   {
     id: "cloud",
@@ -96,10 +100,22 @@ export const TECHNOLOGY_CATEGORIES = [
   {
     id: "databases",
     label: "Databases",
-    tools: ["postgresql", "mysql", "mongodb", "redis", "sqlite", "supabase"],
+    tools: [
+      "postgresql",
+      "neon",
+      "drizzle",
+      "prisma",
+      "mysql",
+      "mongodb",
+      "redis",
+      "sqlite",
+      "supabase",
+    ],
   },
-] satisfies {
+] as const satisfies readonly {
   id: string;
   label: string;
-  tools: (keyof typeof TECHNOLOGIES)[];
+  tools: readonly (keyof typeof TECHNOLOGIES)[];
 }[];
+
+export type TechnologyCategory = (typeof TECHNOLOGY_CATEGORIES)[number]["id"];

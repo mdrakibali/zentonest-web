@@ -46,7 +46,7 @@ export function MobileNavigation() {
           <ul className="grid gap-1">
             <li>
               <details className="group/services">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 font-semibold hover:bg-cta hover:text-cta-foreground aria-[current=page]:bg-cta aria-[current=page]:text-cta-foreground focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
                   Services
                   <ChevronDown
                     aria-hidden="true"
@@ -63,7 +63,7 @@ export function MobileNavigation() {
                           aria-current={
                             pathname === "/services" ? "page" : undefined
                           }
-                          className="block rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-muted"
+                          className="block rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-cta hover:text-cta-foreground aria-[current=page]:bg-cta aria-[current=page]:text-cta-foreground"
                         />
                       }
                     >
@@ -82,7 +82,7 @@ export function MobileNavigation() {
                                 ? "page"
                                 : undefined
                             }
-                            className="block rounded-md px-2 py-2 text-sm hover:bg-muted"
+                            className="block rounded-md px-2 py-2 text-sm hover:bg-cta hover:text-cta-foreground aria-[current=page]:bg-cta aria-[current=page]:text-cta-foreground"
                           />
                         }
                       >
@@ -101,7 +101,7 @@ export function MobileNavigation() {
                     <Link
                       href={href}
                       aria-current={pathname === href ? "page" : undefined}
-                      className="flex min-h-11 items-center rounded-md px-3 font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                      className="flex min-h-11 items-center rounded-md px-3 font-semibold hover:bg-cta hover:text-cta-foreground aria-[current=page]:bg-cta aria-[current=page]:text-cta-foreground focus-visible:outline-2 focus-visible:outline-ring"
                     />
                   }
                 >
