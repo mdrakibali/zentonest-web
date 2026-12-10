@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
-const services = ["Web design", "Web development", "UI/UX design"];
+import { SERVICES } from "@/constants/services.constant";
 
 export function HomeHero() {
   return (
@@ -20,7 +21,7 @@ export function HomeHero() {
               aria-hidden="true"
               className="size-1.5 rounded-full bg-brand-surface-accent"
             />
-            Digital design agency
+            Software design & development studio
           </p>
 
           <h1
@@ -29,26 +30,27 @@ export function HomeHero() {
           >
             We design and build{" "}
             <span className="block text-brand-surface-accent">
-              websites with purpose.
+              websites, apps & software.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-[47ch] text-sm leading-relaxed text-pretty text-brand-surface-muted sm:text-base">
-            ZentoNest brings design and development together to create websites
-            that make it easier for customers to understand what you do.
+          <p className="mt-5 max-w-[53ch] text-sm leading-relaxed text-pretty text-brand-surface-muted sm:text-base">
+            ZentoNest helps startups and growing teams take digital products
+            from the first prototype to launch and keep them running afterward.
           </p>
 
           <ul
-            id="services"
             aria-label="Services"
-            className="mt-6 flex scroll-mt-6 flex-wrap justify-center gap-2"
+            className="mt-6 flex max-w-3xl flex-wrap justify-center gap-2"
           >
-            {services.map((service) => (
-              <li
-                key={service}
-                className="rounded-full border border-brand-surface-border px-3 py-1.5 text-xs font-medium text-brand-surface-foreground sm:px-4"
-              >
-                {service}
+            {SERVICES.map(({ id, shortTitle }) => (
+              <li key={id}>
+                <Link
+                  href={`#${id}`}
+                  className="inline-flex min-h-8 items-center rounded-full border border-brand-surface-border px-3 py-1.5 text-xs font-medium transition-colors hover:border-brand-surface-accent hover:text-brand-surface-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent sm:px-4"
+                >
+                  {shortTitle}
+                </Link>
               </li>
             ))}
           </ul>
