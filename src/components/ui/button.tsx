@@ -11,6 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-forest",
         accent: "bg-accent text-accent-foreground hover:bg-accent/85",
+        cta: "bg-cta text-cta-foreground hover:bg-cta/90",
         outline:
           "border-border bg-transparent text-foreground hover:bg-muted aria-expanded:bg-muted aria-expanded:text-foreground",
         "outline-dark":
