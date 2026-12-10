@@ -112,7 +112,7 @@ function AdminNavigation({
             <SidebarTrigger
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="hidden hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring md:inline-flex"
+              className="hidden text-brand-surface-foreground hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring aria-expanded:bg-transparent aria-expanded:hover:bg-brand-surface-border md:inline-flex"
             />
             <Button
               type="button"
