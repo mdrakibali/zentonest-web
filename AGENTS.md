@@ -1,8 +1,8 @@
 # ZentoNest agent guide
 
-ZentoNest is a frontend starter using vinext's Next.js-compatible App Router, Vite, React, strict TypeScript, Tailwind CSS v4, shadcn/ui Base Nova and Cloudflare Workers. Use npm and the existing lockfile.
+ZentoNest is a studio website and admin workspace using vinext's Next.js-compatible App Router, Vite, React, strict TypeScript, Tailwind CSS v4, shadcn/ui Base Nova and Cloudflare Workers. Use npm and the existing lockfile.
 
-The current routes are `/`, `/login` and `/dashboard`. Each is a starter page. Check the implementation and the task brief before assuming product requirements, an authentication flow or a backend contract.
+The public routes, admin authentication, content management, inquiry flow and Cloudflare data bindings are implemented. Check the implementation and the task brief before changing their contracts.
 
 Read the [project overview](.agents/rules/00-overview.md) and the rules relevant to the task. Inspect nearby code, existing UI primitives, the current branch and working tree before editing. Use the worktree and scope the user provided.
 

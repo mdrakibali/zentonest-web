@@ -133,15 +133,27 @@ export async function saveContent(
     eq(siteContent.kind, kind),
     eq(siteContent.slug, common.data.slug),
   );
-  const [current] = await db
-    .select({
-      revision: siteContent.revision,
-      imageKey: siteContent.imageKey,
-      imagePath: siteContent.imagePath,
-    })
-    .from(siteContent)
-    .where(target)
-    .limit(1);
+  let current:
+    | {
+        revision: string;
+        imageKey: string | null;
+        imagePath: string | null;
+      }
+    | undefined;
+  try {
+    [current] = await db
+      .select({
+        revision: siteContent.revision,
+        imageKey: siteContent.imageKey,
+        imagePath: siteContent.imagePath,
+      })
+      .from(siteContent)
+      .where(target)
+      .limit(1);
+  } catch {
+    console.error("CMS save preflight failed");
+    return { error: "Could not load this entry. Try again.", values };
+  }
   if ((current?.revision ?? null) !== revision)
     return { error: "This entry changed. Reload before saving again.", values };
 

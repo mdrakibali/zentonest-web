@@ -11,6 +11,7 @@ import {
   FolderKanban,
   Inbox,
   LayoutGrid,
+  PanelLeft,
   Wrench,
   X,
 } from "lucide-react";
@@ -81,51 +82,41 @@ function AdminNavigation({
   return (
     <Sidebar collapsible="icon" className="border-brand-surface-border">
       <SidebarHeader className="flex-row items-center justify-between gap-2 px-4 py-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
-        {isCollapsed ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Expand sidebar"
-            title="Expand sidebar"
-            aria-expanded={false}
-            onClick={toggleSidebar}
-            className="hover:bg-brand-surface-border focus-visible:ring-sidebar-ring"
-          >
-            <StudioLogo />
-          </Button>
-        ) : (
-          <>
-            <Link
-              href="/dashboard"
-              className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sidebar-ring"
-              onNavigate={() => setOpenMobile(false)}
-            >
-              <StudioLogo />
-              <span className="min-w-0 text-sm font-bold">
-                ZentoNest
-                <span className="block text-xs font-medium text-brand-surface-muted">
-                  Studio admin
-                </span>
-              </span>
-            </Link>
-            <SidebarTrigger
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              className="hidden text-brand-surface-foreground hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring aria-expanded:bg-transparent aria-expanded:hover:bg-brand-surface-border md:inline-flex"
-            />
-            <Button
-              type="button"
-              aria-label="Close sidebar"
-              variant="ghost"
-              size="icon-sm"
-              onClick={() => setOpenMobile(false)}
-              className="hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring md:hidden"
-            >
-              <X aria-hidden="true" />
-            </Button>
-          </>
-        )}
+        <Link
+          href="/dashboard"
+          className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sidebar-ring group-data-[collapsible=icon]:hidden"
+          onNavigate={() => setOpenMobile(false)}
+        >
+          <StudioLogo />
+          <span className="min-w-0 text-sm font-bold">
+            ZentoNest
+            <span className="block text-xs font-medium text-brand-surface-muted">
+              Studio admin
+            </span>
+          </span>
+        </Link>
+        <Button
+          type="button"
+          variant="ghost"
+          size={isCollapsed ? "icon" : "icon-sm"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!isCollapsed}
+          onClick={toggleSidebar}
+          className="hidden text-brand-surface-foreground hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring md:inline-flex"
+        >
+          {isCollapsed ? <StudioLogo /> : <PanelLeft aria-hidden="true" />}
+        </Button>
+        <Button
+          type="button"
+          aria-label="Close sidebar"
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setOpenMobile(false)}
+          className="hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:ring-sidebar-ring md:hidden"
+        >
+          <X aria-hidden="true" />
+        </Button>
       </SidebarHeader>
       <SidebarContent className="px-3 pb-5 group-data-[collapsible=icon]:px-2">
         <nav

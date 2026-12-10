@@ -61,9 +61,14 @@ Provision a private `zentonest-studio-media` bucket, a private `zentonest-conten
 | `ZENTONEST_RESET_FROM` | Sender address on the Cloudflare Email Sending domain |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for public page metadata |
 
-Sign in with `npx cf auth login` and export the production variables above. Store `ADMIN_EMAIL` and `ADMIN_PASSWORD` for initial account creation in a private ignored file such as `.env.production-admin`. Admin passwords are hashed before writing to D1. The provisioning file is needed only to create the account, and rerunning the command preserves its existing password. Password resets invalidate earlier sessions.
+Sign in with `npx cf auth login` and put the four production variables above in a private ignored `.env.zentonest-cloudflare` file. `npm run predeploy` and `npm run deploy` load it automatically. Store `ADMIN_EMAIL` and `ADMIN_PASSWORD` for initial account creation in a separate private ignored file such as `.env.production-admin`. Admin passwords are hashed before writing to D1. The provisioning file is needed only to create the account, and rerunning the command preserves its existing password. Password resets invalidate earlier sessions.
+
+`npm run deploy` validates the four production variables before uploading the app Worker. It stops if the reset sender is a placeholder or the public URL differs from the app origin.
 
 ```sh
+set -a
+. ./.env.zentonest-cloudflare
+set +a
 npx cf d1 migrations apply "$ZENTONEST_D1_ID" --dir migrations
 npm run admin:create -- --remote --env-file .env.production-admin
 npm run build

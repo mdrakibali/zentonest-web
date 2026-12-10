@@ -66,8 +66,8 @@ export async function saveProject(
         .returning({ id: projects.id });
       if (!project) return { error: "This project was deleted.", values };
     }
-  } catch (error) {
-    console.error("Project save failed", error);
+  } catch {
+    console.error("Project save failed");
     return { error: "Could not save the project. Try again.", values };
   }
 
@@ -83,8 +83,8 @@ export async function removeProject(id: string): Promise<StudioActionState> {
 
   try {
     await studioDb().delete(projects).where(eq(projects.id, id));
-  } catch (error) {
-    console.error("Project deletion failed", error);
+  } catch {
+    console.error("Project deletion failed");
     return { error: "Could not delete the project. Try again." };
   }
   refreshProjects();
@@ -121,8 +121,8 @@ export async function submitInquiry(
         id: crypto.randomUUID(),
         createdAt: Date.now(),
       });
-  } catch (error) {
-    console.error("Inquiry submission failed", error);
+  } catch {
+    console.error("Inquiry submission failed");
     return { error: "Could not send your brief. Try again.", values };
   }
 
@@ -147,8 +147,8 @@ export async function updateInquiry(
       .where(eq(inquiries.id, id))
       .returning({ id: inquiries.id });
     if (!inquiry) return { error: "This inquiry was deleted." };
-  } catch (error) {
-    console.error("Inquiry update failed", error);
+  } catch {
+    console.error("Inquiry update failed");
     return { error: "Could not update the inquiry. Try again." };
   }
 
@@ -164,8 +164,8 @@ export async function removeInquiry(id: string): Promise<StudioActionState> {
 
   try {
     await studioDb().delete(inquiries).where(eq(inquiries.id, id));
-  } catch (error) {
-    console.error("Inquiry deletion failed", error);
+  } catch {
+    console.error("Inquiry deletion failed");
     return { error: "Could not delete the inquiry. Try again." };
   }
   refreshInquiries();

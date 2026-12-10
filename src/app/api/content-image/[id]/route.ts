@@ -9,7 +9,7 @@ import { recordIdSchema } from "@/validators/studio.validator";
 export const dynamic = "force-dynamic";
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
@@ -33,8 +33,12 @@ export async function GET(
   if (!object || !contentType?.startsWith("image/"))
     return new Response(null, { status: 404, headers });
 
-  if (entry.status === "published")
+  if (entry.status === "published") {
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    headers.set("ETag", object.httpEtag);
+    if (request.headers.get("if-none-match") === object.httpEtag)
+      return new Response(null, { status: 304, headers });
+  }
   headers.set("Content-Type", contentType);
   headers.set("Content-Length", String(object.size));
   return new Response(object.body, { headers });
