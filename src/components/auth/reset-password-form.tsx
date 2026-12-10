@@ -6,14 +6,8 @@ import { useActionState } from "react";
 import { changeForgottenPassword } from "@/actions/admin-session.action";
 import { StudioFeedback } from "@/components/shared/studio-fields";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { FormInput } from "@/components/shared/common/form-input";
+import { FieldGroup } from "@/components/ui/field";
 
 const passwordFields = [
   { name: "password", label: "New password" },
@@ -31,38 +25,22 @@ export function ResetPasswordForm() {
       }}
     >
       <FieldGroup>
-        {passwordFields.map(({ name, label }) => {
-          const error = state.fields?.[name]?.[0];
-          const descriptionId = error
-            ? `${name}-error`
-            : name === "password"
-              ? "password-length"
-              : undefined;
-          return (
-            <Field key={name} data-invalid={Boolean(error)}>
-              <FieldLabel htmlFor={name}>{label}</FieldLabel>
-              <Input
-                id={name}
-                name={name}
-                type="password"
-                autoComplete="new-password"
-                aria-invalid={Boolean(error)}
-                aria-describedby={descriptionId}
-                required
-                minLength={15}
-                maxLength={128}
-              />
-              {error ? (
-                <FieldError id={`${name}-error`}>{error}</FieldError>
-              ) : null}
-              {name === "password" ? (
-                <FieldDescription id="password-length">
-                  Use at least 15 characters.
-                </FieldDescription>
-              ) : null}
-            </Field>
-          );
-        })}
+        {passwordFields.map(({ name, label }) => (
+          <FormInput
+            key={name}
+            name={name}
+            label={label}
+            type="password"
+            autoComplete="new-password"
+            error={state.fields?.[name]?.[0]}
+            hint={
+              name === "password" ? "Use at least 15 characters." : undefined
+            }
+            required
+            minLength={15}
+            maxLength={128}
+          />
+        ))}
         <StudioFeedback state={state} />
         <Button type="submit" disabled={pending}>
           {pending ? "Updating…" : "Update password"}

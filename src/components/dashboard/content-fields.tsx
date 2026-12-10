@@ -1,12 +1,5 @@
-import type { ReactNode } from "react";
-
+import { FormSelect } from "@/components/shared/common/form-select";
 import { StudioField } from "@/components/shared/studio-fields";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field";
 import {
   INDUSTRY_PLACEMENTS,
   SERVICE_GROUPS,
@@ -29,30 +22,24 @@ export function ContentSelect({
   defaultValue,
   options,
 }: ContentInputProps & { options: readonly (string | [string, string])[] }) {
-  const error = state.fields?.[name]?.[0];
+  const selected = state.values?.[name] || defaultValue;
   return (
-    <Field data-invalid={Boolean(error)}>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
-      <select
-        id={name}
-        name={name}
-        defaultValue={state.values?.[name] || defaultValue}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${name}-error` : undefined}
-        className="h-9 w-full cursor-pointer rounded-lg border bg-background px-2.5 text-sm capitalize focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        {options.map((option) => {
-          const [value, text] =
-            typeof option === "string" ? [option, option] : option;
-          return (
-            <option key={value} value={value}>
-              {text}
-            </option>
-          );
-        })}
-      </select>
-      {error ? <FieldError id={`${name}-error`}>{error}</FieldError> : null}
-    </Field>
+    <FormSelect
+      key={selected}
+      id={name}
+      name={name}
+      label={label}
+      defaultValue={selected}
+      error={state.fields?.[name]?.[0]}
+      required
+      options={options.map((option) => {
+        const [value, text] =
+          typeof option === "string"
+            ? [option, option.charAt(0).toUpperCase() + option.slice(1)]
+            : option;
+        return { value, label: text };
+      })}
+    />
   );
 }
 
@@ -64,17 +51,15 @@ function ContentText({
   hint,
 }: ContentInputProps & { hint?: string }) {
   return (
-    <div className="flex flex-col gap-1">
-      <StudioField
-        name={name}
-        label={label}
-        state={state}
-        defaultValue={defaultValue}
-        maxLength={6000}
-        multiline
-      />
-      {hint ? <FieldDescription>{hint}</FieldDescription> : null}
-    </div>
+    <StudioField
+      name={name}
+      label={label}
+      state={state}
+      defaultValue={defaultValue}
+      maxLength={6000}
+      hint={hint}
+      multiline
+    />
   );
 }
 
@@ -267,21 +252,5 @@ export function IndustryEditorFields({
         hint="Shown on education and featured cards."
       />
     </>
-  );
-}
-
-export function EditorField({
-  children,
-  name,
-  state,
-  label,
-}: ContentInputProps & { children: ReactNode }) {
-  const error = state.fields?.[name]?.[0];
-  return (
-    <Field data-invalid={Boolean(error)}>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
-      {children}
-      {error ? <FieldError id={`${name}-error`}>{error}</FieldError> : null}
-    </Field>
   );
 }

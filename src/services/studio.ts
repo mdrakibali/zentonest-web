@@ -1,4 +1,3 @@
-import { env } from "cloudflare:workers";
 import { count, desc, eq } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
@@ -65,18 +64,9 @@ export const getInquiry = cache(async (id: string) => {
   return inquiry;
 });
 
-export const getMedia = cache(async (cursor?: string) => {
-  await requireAdmin();
-  return env.MEDIA.list({
-    cursor,
-    limit: STUDIO_PAGE_SIZE,
-    include: ["httpMetadata", "customMetadata"],
-  });
-});
-
 export const getOverview = cache(async () => {
   await requireAdmin();
-  const [contentCounts, [newInquiries], latest, media] = await Promise.all([
+  const [contentCounts, [newInquiries], latest] = await Promise.all([
     studioDb()
       .select({ kind: siteContent.kind, total: count() })
       .from(siteContent)
@@ -86,7 +76,6 @@ export const getOverview = cache(async () => {
       .from(inquiries)
       .where(eq(inquiries.status, "new")),
     getInquiries(1),
-    getMedia(),
   ]);
   return {
     caseStudies:
@@ -95,7 +84,6 @@ export const getOverview = cache(async () => {
     industries:
       contentCounts.find(({ kind }) => kind === "industries")?.total ?? 0,
     inquiries: newInquiries.total,
-    media: media.truncated ? `${media.objects.length}+` : media.objects.length,
     latest: latest.slice(0, 5),
   };
 });

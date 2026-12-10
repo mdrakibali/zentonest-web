@@ -31,5 +31,19 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["src/**/*.{jsx,tsx}"],
+    ignores: ["src/components/ui/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "JSXOpeningElement[name.name=/^(input|select|textarea|option|optgroup|button|label|fieldset|legend)$/]",
+          message: "Use a shared form component or a UI primitive.",
+        },
+      ],
+    },
+  },
   eslintConfigPrettier,
 );

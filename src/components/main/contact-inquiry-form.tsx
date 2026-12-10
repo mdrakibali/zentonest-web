@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 
 import { submitInquiry } from "@/actions/studio.action";
+import { FormInput } from "@/components/shared/common/form-input";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
@@ -45,8 +46,12 @@ export function ContactInquiryForm() {
           required
         />
         <div hidden>
-          <label htmlFor="website">Website</label>
-          <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+          <FormInput
+            name="website"
+            label="Website"
+            tabIndex={-1}
+            autoComplete="off"
+          />
         </div>
         <StudioFeedback state={state} />
         <Button type="submit" className="self-start" disabled={pending}>

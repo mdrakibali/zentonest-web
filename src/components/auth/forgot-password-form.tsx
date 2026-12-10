@@ -5,13 +5,8 @@ import { useActionState } from "react";
 import { requestPasswordReset } from "@/actions/admin-session.action";
 import { StudioFeedback } from "@/components/shared/studio-fields";
 import { Button } from "@/components/ui/button";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { FormInput } from "@/components/shared/common/form-input";
+import { FieldGroup } from "@/components/ui/field";
 
 export function ForgotPasswordForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, {});
@@ -21,20 +16,15 @@ export function ForgotPasswordForm() {
   return (
     <form action={action}>
       <FieldGroup>
-        <Field data-invalid={Boolean(error)}>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="username"
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? "email-error" : undefined}
-            required
-            maxLength={254}
-          />
-          {error ? <FieldError id="email-error">{error}</FieldError> : null}
-        </Field>
+        <FormInput
+          name="email"
+          label="Email"
+          type="email"
+          autoComplete="username"
+          error={error}
+          required
+          maxLength={254}
+        />
         <StudioFeedback state={state} />
         <Button type="submit" disabled={pending}>
           {pending ? "Requesting…" : "Email me a reset link"}

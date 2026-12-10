@@ -9,7 +9,6 @@ import {
   Building2,
   FilePenLine,
   FolderKanban,
-  Images,
   Inbox,
   LayoutGrid,
   Wrench,
@@ -45,7 +44,6 @@ const contentLinks = [
 
 const workspaceLinks = [
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
-  { href: "/dashboard/media", label: "Media Library", icon: Images },
 ];
 
 const overview = { href: "/dashboard", label: "Overview", icon: LayoutGrid };

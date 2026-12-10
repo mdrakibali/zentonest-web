@@ -5,11 +5,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
-import {
-  MAX_MEDIA_BYTES,
-  MEDIA_TYPES,
-  PROJECTS_CACHE_TAG,
-} from "@/constants/admin.constant";
+import { PROJECTS_CACHE_TAG } from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { inquiries, projects } from "@/db/schema";
 import { requestClientKey, requireAdmin } from "@/services/admin-session";
@@ -30,11 +26,6 @@ function refreshProjects() {
 function refreshInquiries() {
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/inquiries");
-}
-
-function refreshMedia() {
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/media");
 }
 
 function formText(form: FormData, name: string) {
@@ -180,50 +171,4 @@ export async function removeInquiry(id: string): Promise<StudioActionState> {
   refreshInquiries();
   revalidatePath(`/dashboard/inquiries/${id}`);
   redirect("/dashboard/inquiries");
-}
-
-export async function uploadMedia(
-  _state: StudioActionState,
-  form: FormData,
-): Promise<StudioActionState> {
-  await requireAdmin();
-  const file = form.get("file");
-  if (
-    !(file instanceof File) ||
-    file.size === 0 ||
-    file.size > MAX_MEDIA_BYTES ||
-    !MEDIA_TYPES.includes(file.type)
-  ) {
-    return { error: "Choose a supported image or PDF up to 5 MB." };
-  }
-
-  const name =
-    file.name.replace(/[^\p{L}\p{N} ._-]/gu, "_").slice(0, 150) || "file";
-  try {
-    await env.MEDIA.put(crypto.randomUUID(), file, {
-      httpMetadata: { contentType: file.type },
-      customMetadata: { name },
-    });
-  } catch (error) {
-    console.error("Media upload failed", error);
-    return { error: "Could not upload the file. Try again." };
-  }
-
-  refreshMedia();
-  return { success: "File uploaded." };
-}
-
-export async function removeMedia(id: string): Promise<StudioActionState> {
-  await requireAdmin();
-  if (!recordIdSchema.safeParse(id).success)
-    return { error: "Invalid media file." };
-
-  try {
-    await env.MEDIA.delete(id);
-  } catch (error) {
-    console.error("Media deletion failed", error);
-    return { error: "Could not delete the file. Try again." };
-  }
-  refreshMedia();
-  redirect("/dashboard/media");
 }

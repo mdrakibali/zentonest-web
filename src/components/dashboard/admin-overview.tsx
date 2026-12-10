@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FolderKanban, Images, Plus } from "lucide-react";
+import { ArrowUpRight, FolderKanban, Plus } from "lucide-react";
 
 import { AdminHeading } from "@/components/dashboard/admin-heading";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +18,6 @@ type AdminOverviewProps = {
   services: number;
   industries: number;
   inquiries: number;
-  media: number | string;
   latest: { id: string; name: string; subject: string }[];
 };
 
@@ -27,7 +26,6 @@ export function AdminOverview({
   services,
   industries,
   inquiries,
-  media,
   latest,
 }: AdminOverviewProps) {
   const sections = [
@@ -158,32 +156,14 @@ export function AdminOverview({
             <CardTitle>Studio tools</CardTitle>
           </CardHeader>
           <CardContent>
-            <ul className="divide-y">
-              <li>
-                <Link
-                  href="/dashboard/media"
-                  className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <Images className="size-4" aria-hidden="true" /> Media Library
-                  <span className="ms-auto text-xs font-medium text-muted-foreground">
-                    {media} files
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/dashboard/projects"
-                  className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
-                >
-                  <FolderKanban className="size-4" aria-hidden="true" /> Studio
-                  Pipeline
-                  <ArrowUpRight
-                    className="ms-auto size-3.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            </ul>
+            <Link
+              href="/dashboard/projects"
+              className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <FolderKanban className="size-4" aria-hidden="true" /> Studio
+              Pipeline
+              <ArrowUpRight className="ms-auto size-3.5" aria-hidden="true" />
+            </Link>
           </CardContent>
         </Card>
       </div>

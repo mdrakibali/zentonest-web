@@ -9,7 +9,7 @@ ZentoNest is a software design and development studio website with an admin work
 | Surface | What it does |
 | --- | --- |
 | Public website | Presents the studio, its services, industries and case studies. The contact form sends briefs to the admin inbox. |
-| Studio dashboard | Manages Case Studies, Services, Industries, Inquiries, the Studio Pipeline and a private Media Library. |
+| Studio dashboard | Manages Case Studies, Services, Industries, Inquiries and the Studio Pipeline. |
 | Editorial workflow | Saves drafts, publishes entries and uploads cover images. The original catalog ships as a D1 data migration with its existing URLs. |
 
 ## Stack
@@ -48,7 +48,7 @@ Open [the public site](http://localhost:5173) or [studio sign-in](http://localho
 3. Complete the publishing fields. Case studies need a cover image with alt text. Images may be JPEG, PNG, WebP, AVIF or GIF and up to 5 MB.
 4. Set visibility to **Published** and save. Return it to **Draft** to take it off the public site. Lower display order values appear first.
 
-Case studies use structured sections for the brief, audience, challenges, features, scope, tools and results. Services update the home page, public directory, detail page and site navigation. Industry cards can appear in the industry grid, education cards or featured section. The Media Library is for private downloads, while published covers are served through the site.
+Case studies use structured sections for the brief, audience, challenges, features, scope, tools and results. Services update the home page, public directory, detail page and site navigation. Industry cards can appear in the industry grid, education cards or featured section. Upload covers and industry logos from their content editors. The site serves these images when their entries are published.
 
 ## Deploy to Cloudflare
 

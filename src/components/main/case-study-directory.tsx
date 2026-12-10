@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { PortfolioCard } from "@/components/main/portfolio-card";
+import { Button } from "@/components/ui/button";
 import { PORTFOLIO_FILTERS } from "@/constants/portfolio.constant";
 import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/types/case-study.type";
@@ -27,7 +28,8 @@ export function CaseStudyDirectory({
         className="mb-6 flex flex-wrap gap-2 border-b border-border pb-5 sm:mb-8"
       >
         {PORTFOLIO_FILTERS.map(({ id, label }) => (
-          <button
+          <Button
+            variant="ghost"
             key={id}
             type="button"
             aria-pressed={filter === id}
@@ -40,7 +42,7 @@ export function CaseStudyDirectory({
             )}
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
       <p role="status" className="sr-only">

@@ -7,20 +7,15 @@ import { saveContent } from "@/actions/content.action";
 import {
   CaseStudyEditorFields,
   ContentSelect,
-  EditorField,
   IndustryEditorFields,
   ServiceEditorFields,
 } from "@/components/dashboard/content-fields";
+import { FormInput } from "@/components/shared/common/form-input";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { MEDIA_TYPES } from "@/constants/admin.constant";
 import { CONTENT_STATUSES } from "@/constants/content.constant";
 import type { ContentEntry, ContentKind } from "@/types/content.type";
@@ -38,7 +33,6 @@ export function ContentEditor({
     saveContent.bind(null, kind, entry?.slug ?? null, entry?.revision ?? null),
     {},
   );
-  const imageError = state.fields?.image?.[0];
   const assetLabel = kind === "industries" ? "logo" : "cover";
 
   return (
@@ -86,20 +80,15 @@ export function ContentEditor({
             </CardHeader>
             <CardContent>
               <FieldGroup>
-                <EditorField name="slug" label="URL slug" state={state}>
-                  <Input
-                    id="slug"
-                    name="slug"
-                    maxLength={80}
-                    defaultValue={state.values?.slug ?? entry?.slug}
-                    readOnly={Boolean(entry)}
-                    required
-                    aria-describedby={
-                      state.fields?.slug ? "slug-error" : undefined
-                    }
-                    aria-invalid={Boolean(state.fields?.slug)}
-                  />
-                </EditorField>
+                <FormInput
+                  name="slug"
+                  label="URL slug"
+                  error={state.fields?.slug?.[0]}
+                  maxLength={80}
+                  defaultValue={state.values?.slug ?? entry?.slug}
+                  readOnly={Boolean(entry)}
+                  required
+                />
                 <ContentSelect
                   name="status"
                   label="Visibility"
@@ -107,34 +96,25 @@ export function ContentEditor({
                   defaultValue={entry?.status ?? "draft"}
                   options={CONTENT_STATUSES}
                 />
-                <EditorField
+                <FormInput
                   name="position"
                   label="Display order"
-                  state={state}
-                >
-                  <Input
-                    id="position"
-                    name="position"
-                    type="number"
-                    min={0}
-                    max={9999}
-                    defaultValue={
-                      state.values?.position ?? entry?.position ?? 100
-                    }
-                    required
-                    aria-describedby={
-                      state.fields?.position ? "position-error" : undefined
-                    }
-                    aria-invalid={Boolean(state.fields?.position)}
-                  />
-                </EditorField>
+                  error={state.fields?.position?.[0]}
+                  type="number"
+                  min={0}
+                  max={9999}
+                  defaultValue={
+                    state.values?.position ?? entry?.position ?? 100
+                  }
+                  required
+                />
                 {kind === "case-studies" ? (
                   <Field orientation="horizontal">
-                    <input
-                      type="checkbox"
+                    <Checkbox
+                      value="on"
                       name="featured"
                       id="featured"
-                      className="size-4 cursor-pointer accent-cta"
+                      className="cursor-pointer"
                       defaultChecked={
                         state.values
                           ? state.values.featured === "on"
@@ -170,32 +150,18 @@ export function ContentEditor({
                     }
                   />
                 ) : null}
-                <EditorField
+                <FormInput
                   name="image"
+                  type="file"
                   label={
                     image ? `Replace ${assetLabel}` : `Upload ${assetLabel}`
                   }
-                  state={state}
-                >
-                  <Input
-                    id="image"
-                    name="image"
-                    type="file"
-                    accept={MEDIA_TYPES.filter((type) =>
-                      type.startsWith("image/"),
-                    ).join(",")}
-                    aria-describedby={
-                      imageError ? "image-error" : "image-formats"
-                    }
-                    aria-invalid={Boolean(imageError)}
-                  />
-                  <FieldDescription id="image-formats">
-                    {kind === "industries"
-                      ? "Optional. A square image works best. "
-                      : null}
-                    JPEG, PNG, WebP, AVIF or GIF. Up to 5 MB.
-                  </FieldDescription>
-                </EditorField>
+                  error={state.fields?.image?.[0]}
+                  accept={MEDIA_TYPES.filter((type) =>
+                    type.startsWith("image/"),
+                  ).join(",")}
+                  hint={`${kind === "industries" ? "Optional. A square image works best. " : ""}JPEG, PNG, WebP, AVIF or GIF. Up to 5 MB.`}
+                />
                 <StudioField
                   name="imageAlt"
                   label="Image alt text"
