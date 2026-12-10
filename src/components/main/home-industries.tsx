@@ -4,6 +4,7 @@ import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { IndustryIcon } from "@/components/main/industry-icon";
 import { LinkButton } from "@/components/ui/button";
 import {
+  contentImage,
   getPublishedContent,
   getPublicServices,
 } from "@/services/site-content";
@@ -50,12 +51,19 @@ export async function HomeIndustries({
           aria-label="Industries we serve"
           className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:grid-cols-3 lg:grid-cols-6"
         >
-          {industries.map(({ slug, title, data: { icon } }) => (
+          {industries.map(({ slug, title, data: { icon }, ...entry }) => (
             <li
               key={slug}
               className="flex min-w-0 flex-col items-start justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-card-foreground"
             >
-              <IndustryIcon icon={icon} />
+              <IndustryIcon
+                icon={icon}
+                image={
+                  entry.imageKey || entry.imagePath
+                    ? contentImage(entry)
+                    : undefined
+                }
+              />
               <span className="text-sm font-bold leading-snug text-heading">
                 {title}
               </span>
@@ -74,12 +82,19 @@ export async function HomeIndustries({
                 className="grid gap-4 sm:grid-cols-2"
               >
                 {education.map(
-                  ({ slug, title, data: { icon, description } }) => (
+                  ({ slug, title, data: { icon, description }, ...entry }) => (
                     <li
                       key={slug}
                       className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-5"
                     >
-                      <IndustryIcon icon={icon} />
+                      <IndustryIcon
+                        icon={icon}
+                        image={
+                          entry.imageKey || entry.imagePath
+                            ? contentImage(entry)
+                            : undefined
+                        }
+                      />
                       <div>
                         <CardHeading className="text-base font-extrabold text-heading">
                           {title}
@@ -96,12 +111,24 @@ export async function HomeIndustries({
               {featured.length ? (
                 <div className="grid gap-4">
                   {featured.map(
-                    ({ slug, title, data: { icon, description } }) => (
+                    ({
+                      slug,
+                      title,
+                      data: { icon, description },
+                      ...entry
+                    }) => (
                       <div
                         key={slug}
                         className="flex flex-col items-start rounded-2xl bg-brand-surface p-5 text-brand-surface-foreground sm:p-6"
                       >
-                        <IndustryIcon icon={icon} />
+                        <IndustryIcon
+                          icon={icon}
+                          image={
+                            entry.imageKey || entry.imagePath
+                              ? contentImage(entry)
+                              : undefined
+                          }
+                        />
                         <CardHeading className="mt-4 text-2xl font-extrabold tracking-tight">
                           {title}
                         </CardHeading>

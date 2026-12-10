@@ -1,7 +1,8 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
+import type { INDUSTRY_GLYPHS } from "@/constants/industry-glyphs.constant";
 import { SITE_CONTENT_TAG } from "@/constants/content.constant";
 import { studioDb } from "@/db/client";
 import { siteContent } from "@/db/schema";
@@ -41,6 +42,12 @@ export const getAdminContent = cache(async (kind: ContentKind) => {
       title: siteContent.title,
       slug: siteContent.slug,
       status: siteContent.status,
+      imageKey: siteContent.imageKey,
+      imagePath: siteContent.imagePath,
+      imageAlt: siteContent.imageAlt,
+      icon: sql<
+        keyof typeof INDUSTRY_GLYPHS | null
+      >`json_extract(${siteContent.data}, '$.icon')`,
     })
     .from(siteContent)
     .where(eq(siteContent.kind, kind))
@@ -59,7 +66,9 @@ export const getAdminContentEntry = cache(
   },
 );
 
-export function contentImage(entry: ContentEntry) {
+export function contentImage(
+  entry: Pick<ContentEntry, "imageKey" | "imagePath" | "imageAlt">,
+) {
   return {
     src: entry.imageKey
       ? `/api/content-image/${entry.imageKey}`

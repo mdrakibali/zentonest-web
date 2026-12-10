@@ -147,7 +147,7 @@ export async function saveContent(
 
   const file = form.get("image");
   let uploaded: string | null = null;
-  if (kind !== "industries" && file instanceof File && file.size > 0) {
+  if (file instanceof File && file.size > 0) {
     if (
       file.size > MAX_MEDIA_BYTES ||
       !file.type.startsWith("image/") ||

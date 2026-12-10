@@ -39,6 +39,7 @@ export function ContentEditor({
     {},
   );
   const imageError = state.fields?.image?.[0];
+  const assetLabel = kind === "industries" ? "logo" : "cover";
 
   return (
     <form action={action} className="flex flex-col gap-4">
@@ -148,54 +149,63 @@ export function ContentEditor({
               </FieldGroup>
             </CardContent>
           </Card>
-          {kind !== "industries" ? (
-            <Card>
-              <CardHeader>
-                <CardTitle>Cover image</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <FieldGroup>
-                  {image ? (
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={320}
-                      height={180}
-                      className="aspect-video w-full rounded-lg object-cover"
-                    />
-                  ) : null}
-                  <EditorField
-                    name="image"
-                    label={image ? "Replace cover" : "Upload cover"}
-                    state={state}
-                  >
-                    <Input
-                      id="image"
-                      name="image"
-                      type="file"
-                      accept={MEDIA_TYPES.filter((type) =>
-                        type.startsWith("image/"),
-                      ).join(",")}
-                      aria-describedby={
-                        imageError ? "image-error" : "image-formats"
-                      }
-                      aria-invalid={Boolean(imageError)}
-                    />
-                    <FieldDescription id="image-formats">
-                      JPEG, PNG, WebP, AVIF or GIF. Up to 5 MB.
-                    </FieldDescription>
-                  </EditorField>
-                  <StudioField
-                    name="imageAlt"
-                    label="Image alt text"
-                    state={state}
-                    defaultValue={entry?.imageAlt}
-                    maxLength={240}
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {kind === "industries" ? "Industry logo" : "Cover image"}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <FieldGroup>
+                {image ? (
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={320}
+                    height={180}
+                    className={
+                      kind === "industries"
+                        ? "size-20 rounded-lg border bg-secondary object-contain p-2"
+                        : "aspect-video w-full rounded-lg object-cover"
+                    }
                   />
-                </FieldGroup>
-              </CardContent>
-            </Card>
-          ) : null}
+                ) : null}
+                <EditorField
+                  name="image"
+                  label={
+                    image ? `Replace ${assetLabel}` : `Upload ${assetLabel}`
+                  }
+                  state={state}
+                >
+                  <Input
+                    id="image"
+                    name="image"
+                    type="file"
+                    accept={MEDIA_TYPES.filter((type) =>
+                      type.startsWith("image/"),
+                    ).join(",")}
+                    aria-describedby={
+                      imageError ? "image-error" : "image-formats"
+                    }
+                    aria-invalid={Boolean(imageError)}
+                  />
+                  <FieldDescription id="image-formats">
+                    {kind === "industries"
+                      ? "Optional. A square image works best. "
+                      : null}
+                    JPEG, PNG, WebP, AVIF or GIF. Up to 5 MB.
+                  </FieldDescription>
+                </EditorField>
+                <StudioField
+                  name="imageAlt"
+                  label="Image alt text"
+                  state={state}
+                  defaultValue={entry?.imageAlt}
+                  maxLength={240}
+                />
+              </FieldGroup>
+            </CardContent>
+          </Card>
           <div className="flex flex-col items-start gap-3">
             <StudioFeedback state={state} />
             {Object.keys(state.fields ?? {}).length > 0 ? (
