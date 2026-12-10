@@ -1,12 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SERVICES } from "@/constants/services.constant";
 
-export function HomeServices() {
+export function HomeServices({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="services"
@@ -17,13 +18,14 @@ export function HomeServices() {
         <HomeSectionHeading
           id="services-title"
           label="Our services"
+          level={standalone ? 1 : 2}
           title="What we can build for you"
           description="Explore our services, from designing your first product to improving the software your customers already use."
           className="mb-8 sm:mb-11"
         />
 
         <ul className="grid gap-3 sm:gap-4">
-          {SERVICES.map(({ id, title, capabilities, description }) => (
+          {SERVICES.map(({ id, slug, title, capabilities, description }) => (
             <li key={id} id={id} className="scroll-mt-5">
               <Card size="sm" className="bg-muted py-0">
                 <details className="group/service">
@@ -64,9 +66,16 @@ export function HomeServices() {
                       <ArrowRight className="size-4 transition-transform group-open/service:rotate-90 motion-reduce:transition-none" />
                     </span>
                   </summary>
-                  <p className="border-t border-border px-4 py-3 leading-relaxed text-muted-foreground sm:px-5 sm:py-4 lg:px-6">
-                    {description}
-                  </p>
+                  <div className="space-y-2 border-t border-border px-4 py-3 leading-relaxed text-muted-foreground sm:px-5 sm:py-4 lg:px-6">
+                    <p>{description}</p>
+                    <Link
+                      href={`/services/${slug}`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-link underline-offset-4 hover:underline"
+                    >
+                      Explore this service
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
+                  </div>
                 </details>
               </Card>
             </li>

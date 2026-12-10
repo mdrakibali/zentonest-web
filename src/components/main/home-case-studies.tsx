@@ -8,7 +8,7 @@ export function HomeCaseStudies() {
     <section
       id="case-studies"
       aria-labelledby="case-studies-title"
-      className="bg-brand-surface text-brand-surface-foreground"
+      className="bg-background py-10 sm:py-14"
     >
       <CaseStudyRail
         heading={
@@ -16,7 +16,7 @@ export function HomeCaseStudies() {
             id="case-studies-title"
             label="Our case studies"
             title="Software ideas, made tangible"
-            description="Concept studies for retail, logistics, and learning software."
+            description="Explore concept studies for retail, logistics, education, healthcare, and hospitality."
             variant="brand"
           />
         }

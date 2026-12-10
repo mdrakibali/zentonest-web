@@ -3,7 +3,11 @@ import { IndustryIcon } from "@/components/main/industry-icon";
 import { Card, CardHeader } from "@/components/ui/card";
 import { INDUSTRIES } from "@/constants/industries.constant";
 
-export function HomeIndustries() {
+export function HomeIndustries({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
   return (
     <section
       id="industries"
@@ -14,6 +18,7 @@ export function HomeIndustries() {
         <HomeSectionHeading
           id="industries-title"
           label="Industry focus"
+          level={standalone ? 1 : 2}
           title={
             <>
               Custom software for{" "}

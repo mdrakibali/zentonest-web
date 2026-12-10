@@ -1,6 +1,7 @@
 import { Asterisk } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { HeadingReveal } from "@/components/main/heading-reveal";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +11,8 @@ type HomeSectionHeadingProps = {
   title: ReactNode;
   description?: string;
   variant?: "standard" | "hero" | "brand";
+  level?: 1 | 2;
+  align?: "start" | "center";
   className?: string;
 };
 
@@ -19,16 +22,29 @@ export function HomeSectionHeading({
   title,
   description,
   variant = "standard",
+  level = variant === "hero" ? 1 : 2,
+  align = variant === "brand" ? "start" : "center",
   className,
 }: HomeSectionHeadingProps) {
-  const Heading = variant === "hero" ? "h1" : "h2";
+  const Heading = level === 1 ? "h1" : "h2";
   const onBrandSurface = variant !== "standard";
 
   return (
-    <header
+    <HeadingReveal
+      direction={
+        variant === "hero"
+          ? "top"
+          : variant === "brand"
+            ? align === "start"
+              ? "right"
+              : "bottom"
+            : align === "start"
+              ? "left"
+              : "bottom"
+      }
       className={cn(
         "flex min-w-0 flex-col gap-3",
-        variant === "brand"
+        align === "start"
           ? "items-start text-start"
           : "items-center text-center",
         className,
@@ -72,6 +88,6 @@ export function HomeSectionHeading({
           {description}
         </p>
       )}
-    </header>
+    </HeadingReveal>
   );
 }

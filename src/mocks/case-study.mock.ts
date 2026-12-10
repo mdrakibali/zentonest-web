@@ -34,4 +34,26 @@ export const CASE_STUDY_CONCEPTS = [
       alt: "Laptop and tablet showing a course catalog and lesson progress",
     },
   },
-] satisfies CaseStudy[];
+  {
+    id: "clinic-flow",
+    title: "Clinic Flow",
+    category: "Healthcare",
+    summary:
+      "A scheduling workspace for managing appointments and sharing the day’s calendar across a clinic.",
+    image: {
+      src: "/images/case-study-clinic.webp",
+      alt: "Desktop and mobile screens showing a clinic appointment calendar",
+    },
+  },
+  {
+    id: "staybook",
+    title: "Staybook",
+    category: "Travel & hospitality",
+    summary:
+      "A booking experience that helps guests compare rooms, check availability, and plan a stay.",
+    image: {
+      src: "/images/case-study-staybook.webp",
+      alt: "Laptop and phone displaying a boutique hotel booking interface",
+    },
+  },
+] as const satisfies readonly CaseStudy[];

@@ -6,7 +6,7 @@ import { ServiceMarquee } from "@/components/main/service-marquee";
 import { LinkButton } from "@/components/ui/button";
 import { PROJECT_STAGES } from "@/constants/project-process.constant";
 
-export function HomeAbout() {
+export function HomeAbout({ standalone = false }: { standalone?: boolean }) {
   return (
     <section
       id="about"
@@ -28,6 +28,7 @@ export function HomeAbout() {
           <HomeSectionHeading
             id="about-title"
             label="About us"
+            level={standalone ? 1 : 2}
             title={
               <>
                 Why work with{" "}
@@ -55,7 +56,7 @@ export function HomeAbout() {
           </ol>
 
           <LinkButton
-            href="/#services"
+            href="/services"
             variant="cta"
             className="mt-7 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent"
           >

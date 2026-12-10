@@ -1,9 +1,10 @@
 "use client";
 
-import { MenuIcon } from "lucide-react";
+import { ChevronDown, MenuIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { Button, LinkButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -13,12 +14,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
+import { SERVICES } from "@/constants/services.constant";
 
-type MobileNavigationProps = {
-  links: readonly { href: string; label: string }[];
-};
+export function MobileNavigation() {
+  const pathname = usePathname();
 
-export function MobileNavigation({ links }: MobileNavigationProps) {
   return (
     <Sheet>
       <SheetTrigger
@@ -27,30 +28,79 @@ export function MobileNavigation({ links }: MobileNavigationProps) {
             aria-label="Open navigation"
             size="icon"
             variant="ghost"
-            className="text-brand-surface-foreground hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent md:hidden"
+            className="text-brand-surface-foreground hover:bg-brand-surface-border hover:text-brand-surface-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent lg:hidden"
           />
         }
       >
         <MenuIcon />
       </SheetTrigger>
 
-      <SheetContent side="right">
+      <SheetContent side="right" className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle>Navigation</SheetTitle>
           <SheetDescription className="sr-only">
             Browse the ZentoNest website.
           </SheetDescription>
         </SheetHeader>
-        <nav aria-label="Mobile navigation" className="px-4">
+        <nav aria-label="Mobile navigation" className="px-4 pb-4">
           <ul className="grid gap-1">
-            {links.map(({ href, label }) => (
+            <li>
+              <details className="group/services">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                  Services
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 group-open/services:rotate-180"
+                  />
+                </summary>
+                <ul className="ml-3 grid gap-1 border-s border-border pl-2">
+                  <li>
+                    <SheetClose
+                      nativeButton={false}
+                      render={
+                        <Link
+                          href="/services"
+                          aria-current={
+                            pathname === "/services" ? "page" : undefined
+                          }
+                          className="block rounded-md px-2 py-2 text-sm font-semibold text-link hover:bg-muted"
+                        />
+                      }
+                    >
+                      All services
+                    </SheetClose>
+                  </li>
+                  {SERVICES.map(({ slug, shortTitle }) => (
+                    <li key={slug}>
+                      <SheetClose
+                        nativeButton={false}
+                        render={
+                          <Link
+                            href={`/services/${slug}`}
+                            aria-current={
+                              pathname === `/services/${slug}`
+                                ? "page"
+                                : undefined
+                            }
+                            className="block rounded-md px-2 py-2 text-sm hover:bg-muted"
+                          />
+                        }
+                      >
+                        {shortTitle}
+                      </SheetClose>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+            {MAIN_NAVIGATION_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <SheetClose
                   nativeButton={false}
                   render={
                     <Link
                       href={href}
-                      aria-current={href === "/" ? "page" : undefined}
+                      aria-current={pathname === href ? "page" : undefined}
                       className="flex min-h-11 items-center rounded-md px-3 font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
                     />
                   }
@@ -59,14 +109,6 @@ export function MobileNavigation({ links }: MobileNavigationProps) {
                 </SheetClose>
               </li>
             ))}
-            <li className="mt-2">
-              <SheetClose
-                nativeButton={false}
-                render={<LinkButton href="/#services" variant="cta" />}
-              >
-                Explore services
-              </SheetClose>
-            </li>
           </ul>
         </nav>
       </SheetContent>

@@ -28,9 +28,9 @@ export function ServiceMarquee() {
           }
         >
           <ul className="mx-auto flex max-w-6xl gap-7 overflow-x-auto px-4 py-2 sm:px-5 lg:justify-between">
-            {SERVICES.map(({ id, shortTitle }) => (
+            {SERVICES.map(({ id, slug, shortTitle }) => (
               <li key={id} className="shrink-0">
-                <Link href={`#${id}`} className={serviceLinkClass}>
+                <Link href={`/services/${slug}`} className={serviceLinkClass}>
                   <ServiceMark />
                   {shortTitle}
                 </Link>
@@ -50,10 +50,10 @@ export function ServiceMarquee() {
             speed={32}
             className="py-2"
           >
-            {SERVICES.map(({ id, shortTitle }) => (
+            {SERVICES.map(({ id, slug, shortTitle }) => (
               <Link
                 key={id}
-                href={`#${id}`}
+                href={`/services/${slug}`}
                 className={cn(serviceLinkClass, "mx-4 sm:mx-5")}
                 onMouseDown={(event) => event.preventDefault()}
                 tabIndex={-1}
