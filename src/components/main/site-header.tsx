@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/ui/button";
 const navigationLinks = [
   { href: "/", label: "Home" },
   { href: "/#studio", label: "Studio" },
+  { href: "/#about", label: "About" },
 ];
 
 export function SiteHeader() {
