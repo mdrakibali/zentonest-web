@@ -4,12 +4,7 @@ import Image from "next/image";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { ServiceMarquee } from "@/components/main/service-marquee";
 import { LinkButton } from "@/components/ui/button";
-
-const projectStages = [
-  { title: "Plan", description: "Agree on scope and priorities." },
-  { title: "Build", description: "Design, develop, and test together." },
-  { title: "Support", description: "Launch, monitor, and improve." },
-];
+import { PROJECT_STAGES } from "@/constants/project-process.constant";
 
 export function HomeAbout() {
   return (
@@ -40,11 +35,11 @@ export function HomeAbout() {
               </>
             }
             description="We help startups and growing teams turn ideas into software. Work with one team from the first prototype through launch and ongoing improvements."
-            variant="about"
+            variant="brand"
           />
 
           <ol className="mt-6 grid grid-cols-1 gap-3 border-t border-brand-surface-border pt-4 min-[360px]:grid-cols-3 min-[360px]:gap-0">
-            {projectStages.map(({ title, description }) => (
+            {PROJECT_STAGES.map(({ title, description }) => (
               <li
                 key={title}
                 className="min-w-0 min-[360px]:border-s min-[360px]:border-brand-surface-border min-[360px]:px-2.5 min-[360px]:first:border-0 min-[360px]:first:ps-0 lg:px-4"

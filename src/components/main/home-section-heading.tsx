@@ -9,7 +9,7 @@ type HomeSectionHeadingProps = {
   label: string;
   title: ReactNode;
   description?: string;
-  variant?: "standard" | "hero" | "about";
+  variant?: "standard" | "hero" | "brand";
   className?: string;
 };
 
@@ -28,7 +28,7 @@ export function HomeSectionHeading({
     <header
       className={cn(
         "flex min-w-0 flex-col gap-3",
-        variant === "about"
+        variant === "brand"
           ? "items-start text-start"
           : "items-center text-center",
         className,

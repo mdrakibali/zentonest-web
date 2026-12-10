@@ -1,4 +1,5 @@
 import { HomeAbout } from "@/components/main/home-about";
+import { HomeCaseStudies } from "@/components/main/home-case-studies";
 import { HomeHero } from "@/components/main/home-hero";
 import { HomeIndustries } from "@/components/main/home-industries";
 import { HomeProcess } from "@/components/main/home-process";
@@ -11,6 +12,7 @@ export default function HomePage() {
       <HomeServices />
       <HomeIndustries />
       <HomeAbout />
+      <HomeCaseStudies />
       <HomeProcess />
     </main>
   );

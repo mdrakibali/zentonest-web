@@ -4,12 +4,7 @@ import Link from "next/link";
 
 import { MobileNavigation } from "@/components/main/mobile-navigation";
 import { LinkButton } from "@/components/ui/button";
-
-const navigationLinks = [
-  { href: "/", label: "Home" },
-  { href: "/#studio", label: "Studio" },
-  { href: "/#about", label: "About" },
-];
+import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
 
 export function SiteHeader() {
   return (
@@ -29,7 +24,7 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden md:block">
           <ul className="flex items-center gap-8">
-            {navigationLinks.map(({ href, label }) => (
+            {MAIN_NAVIGATION_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
@@ -53,7 +48,7 @@ export function SiteHeader() {
           <ArrowUpRightIcon data-icon="inline-end" />
         </LinkButton>
 
-        <MobileNavigation links={navigationLinks} />
+        <MobileNavigation links={MAIN_NAVIGATION_LINKS} />
       </div>
     </header>
   );

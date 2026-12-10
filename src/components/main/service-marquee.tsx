@@ -2,35 +2,14 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Marquee from "react-fast-marquee";
 
+import { ServiceMark } from "@/components/main/service-mark";
 import { SERVICES } from "@/constants/services.constant";
+import { MarqueeTrack } from "@/lib/marquee";
 import { cn } from "@/lib/utils";
-
-// vinext SSR can wrap the package's CommonJS default export.
-const MarqueeTrack =
-  "default" in Marquee ? (Marquee.default as typeof Marquee) : Marquee;
 
 const serviceLinkClass =
   "inline-flex min-h-8 shrink-0 items-center gap-2.5 rounded-sm text-xs font-bold whitespace-nowrap hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta-foreground sm:text-sm";
-
-function ServiceMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="size-3.5 shrink-0"
-    >
-      <path
-        d="M12 3.5v17M4.64 7.75l14.72 8.5M4.64 16.25l14.72-8.5"
-        stroke="currentColor"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 export function ServiceMarquee() {
   const [isReady, setIsReady] = useState(false);

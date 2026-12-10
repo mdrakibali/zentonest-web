@@ -1,3 +1,9 @@
+import type { ReactElement } from "react";
+
+import type { INDUSTRIES } from "@/constants/industries.constant";
+
+type IndustryIconName = (typeof INDUSTRIES)[number]["icon"];
+
 const artwork = {
   travel: (
     <>
@@ -175,9 +181,7 @@ const artwork = {
       />
     </>
   ),
-};
-
-export type IndustryIconName = keyof typeof artwork;
+} satisfies Record<IndustryIconName, ReactElement>;
 
 export function IndustryIcon({ name }: { name: IndustryIconName }) {
   return (

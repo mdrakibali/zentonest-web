@@ -1,30 +1,7 @@
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
-import {
-  IndustryIcon,
-  type IndustryIconName,
-} from "@/components/main/industry-icon";
+import { IndustryIcon } from "@/components/main/industry-icon";
 import { Card, CardHeader } from "@/components/ui/card";
-
-const industries = [
-  { name: "Travel & Hospitality", icon: "travel" },
-  { name: "Media & Entertainment", icon: "media" },
-  { name: "Logistics & Shipping", icon: "logistics" },
-  { name: "Energy & Utilities", icon: "energy" },
-  { name: "Mortgage & Lending", icon: "mortgage" },
-  { name: "Food & Beverage", icon: "food" },
-  { name: "Automotive", icon: "automotive" },
-  { name: "Sports", icon: "sports" },
-  { name: "Finance", icon: "finance" },
-  { name: "Banking & Payment", icon: "banking" },
-  { name: "Aviation", icon: "aviation" },
-  { name: "Construction", icon: "construction" },
-  { name: "E-learning & Education", icon: "education" },
-  { name: "Oil & Gas", icon: "oil" },
-  { name: "Fintech", icon: "fintech" },
-  { name: "Real Estate", icon: "realEstate" },
-  { name: "Healthcare", icon: "health" },
-  { name: "Retail/FMCG", icon: "retail" },
-] satisfies { name: string; icon: IndustryIconName }[];
+import { INDUSTRIES } from "@/constants/industries.constant";
 
 export function HomeIndustries() {
   return (
@@ -46,7 +23,7 @@ export function HomeIndustries() {
         />
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 lg:grid-cols-6">
-          {industries.map(({ icon, name }) => (
+          {INDUSTRIES.map(({ icon, name }) => (
             <li key={name}>
               <Card
                 size="sm"
