@@ -196,6 +196,10 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    overflow-x: clip;
+  }
+
   html,
   [data-sidebar="content"] {
     scrollbar-color: var(--input) transparent;

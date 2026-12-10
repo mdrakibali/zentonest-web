@@ -18,7 +18,7 @@ export function HomeTechStack() {
         />
 
         <Tabs defaultValue="web" className="mt-7 gap-5 sm:mt-9 sm:gap-8">
-          <div className="overflow-x-auto px-1 py-2 max-sm:no-scrollbar">
+          <div className="no-scrollbar overflow-x-auto px-1 py-2">
             <TabsList
               aria-label="Technology categories"
               variant="line"

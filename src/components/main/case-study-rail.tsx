@@ -23,7 +23,7 @@ export function CaseStudyRail({ heading, children }: CaseStudyRailProps) {
             role="region"
             aria-label="Case study cards"
             tabIndex={0}
-            className="mt-6 overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-surface-accent sm:mt-8 group-data-[pinned]/case-studies:overflow-x-hidden"
+            className="mt-6 no-scrollbar overflow-x-auto overscroll-x-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-surface-accent sm:mt-8 group-data-[pinned]/case-studies:overflow-x-hidden"
           >
             <ul
               ref={trackRef}

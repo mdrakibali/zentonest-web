@@ -27,7 +27,7 @@ export function ServiceMarquee() {
               : undefined
           }
         >
-          <ul className="mx-auto flex max-w-6xl gap-7 overflow-x-auto px-4 py-2 sm:px-5 lg:justify-between">
+          <ul className="mx-auto flex max-w-6xl gap-7 no-scrollbar overflow-x-auto px-4 py-2 sm:px-5 lg:justify-between">
             {SERVICES.map(({ id, slug, shortTitle }) => (
               <li key={id} className="shrink-0">
                 <Link href={`/services/${slug}`} className={serviceLinkClass}>

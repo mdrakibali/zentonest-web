@@ -1,6 +1,7 @@
 import { CalendarDays, Phone } from "lucide-react";
 import Link from "next/link";
 
+import { ContactInquiryForm } from "@/components/main/contact-inquiry-form";
 import { HomeFaq } from "@/components/main/home-faq";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -72,6 +73,20 @@ export default function ContactPage() {
         >
           Read answers to common project questions
         </Link>
+      </section>
+      <section
+        aria-labelledby="brief-title"
+        className="mx-auto max-w-6xl px-4 pt-10 sm:px-5 sm:pt-14"
+      >
+        <div className="max-w-2xl rounded-2xl border bg-card p-5 sm:p-7">
+          <h2
+            id="brief-title"
+            className="mb-5 text-2xl font-extrabold text-heading"
+          >
+            Send a project brief
+          </h2>
+          <ContactInquiryForm />
+        </div>
       </section>
       <HomeFaq />
     </main>

@@ -28,6 +28,20 @@ export default defineConfig({
       ...responseStore.applicationWorker.env,
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      DB: bindings.d1({
+        name: "zentonest-studio",
+        id: process.env.ZENTONEST_D1_ID,
+      }),
+      MEDIA: bindings.r2({ name: "zentonest-studio-media" }),
+      ADMIN_ACCESS_KEY: bindings.secret(),
+      LOGIN_LIMIT: bindings.rateLimit({
+        namespace: "1001",
+        simple: { limit: 5, period: 60 },
+      }),
+      INQUIRY_LIMIT: bindings.rateLimit({
+        namespace: "1002",
+        simple: { limit: 5, period: 60 },
+      }),
     },
   }),
 });

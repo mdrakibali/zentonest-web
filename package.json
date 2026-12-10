@@ -10,6 +10,7 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.87.0",
     "motion": "^15.0.2",
     "react": "latest",
@@ -32,6 +33,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitejs/plugin-rsc": "^0.5.41",
     "cf": "^1.0.0-rc.7",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -52,6 +54,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "deploy": "vinext-cloudflare deploy --warm-cache",
-    "deploy:response-store": "cf deploy --prebuilt --mode production --worker zentonest-response-store"
+    "deploy:response-store": "cf deploy --prebuilt --mode production --worker zentonest-response-store",
+    "db:generate": "drizzle-kit generate"
   }
 }
