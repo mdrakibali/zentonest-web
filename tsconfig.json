@@ -1,0 +1,64 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "types": ["vinext/types", "node"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "next": ["./node_modules/@vinext/types/next/upstream/index.d.ts"],
+      "next/image": ["./node_modules/vinext/dist/shims/image.d.ts"],
+      "next/legacy/image": [
+        "./node_modules/vinext/dist/shims/legacy-image.d.ts"
+      ],
+      "next/link": ["./node_modules/vinext/dist/shims/link.d.ts"],
+      "next/navigation": ["./node_modules/vinext/dist/shims/navigation.d.ts"],
+      "next/router": ["./node_modules/vinext/dist/shims/router.d.ts"],
+      "next/compat/router": [
+        "./node_modules/vinext/dist/shims/compat-router.d.ts"
+      ],
+      "next/headers": ["./node_modules/vinext/dist/shims/headers.d.ts"],
+      "next/server": ["./node_modules/vinext/dist/shims/server.d.ts"],
+      "next/script": ["./node_modules/vinext/dist/shims/script.d.ts"],
+      "next/dynamic": ["./node_modules/vinext/dist/shims/dynamic.d.ts"],
+      "next/cache": ["./node_modules/vinext/dist/shims/cache.d.ts"],
+      "next/head": ["./node_modules/vinext/dist/shims/head.d.ts"],
+      "next/form": ["./node_modules/vinext/dist/shims/form.d.ts"],
+      "next/og": ["./node_modules/vinext/dist/shims/og.d.ts"],
+      "next/error": ["./node_modules/vinext/dist/shims/error.d.ts"],
+      "next/constants": ["./node_modules/vinext/dist/shims/constants.d.ts"],
+      "next/config": ["./node_modules/vinext/dist/shims/config.d.ts"],
+      "next/amp": ["./node_modules/vinext/dist/shims/amp.d.ts"],
+      "next/web-vitals": ["./node_modules/vinext/dist/shims/web-vitals.d.ts"],
+      "next/app": ["./node_modules/vinext/dist/shims/app.d.ts"],
+      "next/document": ["./node_modules/vinext/dist/shims/document.d.ts"],
+      "next/font/google": [
+        "./node_modules/@vinext/types/next/upstream/font/google/index.d.ts"
+      ],
+      "next/font/local": [
+        "./node_modules/@vinext/types/next/upstream/font/local/index.d.ts"
+      ],
+      "next/*": ["./node_modules/vinext/dist/shims/*.d.ts"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "vinext-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".cloudflare/types"
+  ],
+  "exclude": ["node_modules"]
+}

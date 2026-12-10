@@ -1,0 +1,12 @@
+node_modules
+dist
+.vinext
+.next
+.cloudflare
+coverage
+package-lock.json
+tsconfig.tsbuildinfo
+.agents
+docs
+*.md
+
