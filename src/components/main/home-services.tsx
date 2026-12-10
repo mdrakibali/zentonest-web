@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 
+import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { SERVICES } from "@/constants/services.constant";
@@ -13,18 +14,13 @@ export function HomeServices() {
       className="scroll-mt-6 bg-background px-4 pt-5 pb-16 text-foreground sm:px-5 sm:pt-8 sm:pb-24"
     >
       <div className="mx-auto max-w-[1112px]">
-        <header className="mx-auto mb-8 max-w-xl text-center sm:mb-11">
-          <h2
-            id="services-title"
-            className="text-3xl leading-tight font-extrabold tracking-tight text-heading sm:text-5xl"
-          >
-            What we can build for you
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
-            Explore our services, from designing your first product to improving
-            the software your customers already use.
-          </p>
-        </header>
+        <HomeSectionHeading
+          id="services-title"
+          label="Our services"
+          title="What we can build for you"
+          description="Explore our services, from designing your first product to improving the software your customers already use."
+          className="mb-8 sm:mb-11"
+        />
 
         <ul className="grid gap-3 sm:gap-4">
           {SERVICES.map(({ id, title, capabilities, description }) => (

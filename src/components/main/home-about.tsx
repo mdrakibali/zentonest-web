@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
+import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { ServiceMarquee } from "@/components/main/service-marquee";
 import { LinkButton } from "@/components/ui/button";
 
@@ -29,21 +30,18 @@ export function HomeAbout() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold tracking-wide text-brand-surface-accent">
-            About us
-          </p>
-          <h2
+          <HomeSectionHeading
             id="about-title"
-            className="mt-3 max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.06] font-extrabold tracking-[-0.045em] text-balance"
-          >
-            Why work with{" "}
-            <span className="text-brand-surface-accent">ZentoNest?</span>
-          </h2>
-          <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-pretty text-brand-surface-muted sm:text-base">
-            We help startups and growing teams turn ideas into software. Work
-            with one team from the first prototype through launch and ongoing
-            improvements.
-          </p>
+            label="About us"
+            title={
+              <>
+                Why work with{" "}
+                <span className="text-brand-surface-accent">ZentoNest?</span>
+              </>
+            }
+            description="We help startups and growing teams turn ideas into software. Work with one team from the first prototype through launch and ongoing improvements."
+            variant="about"
+          />
 
           <ol className="mt-6 grid grid-cols-1 gap-3 border-t border-brand-surface-border pt-4 min-[360px]:grid-cols-3 min-[360px]:gap-0">
             {projectStages.map(({ title, description }) => (

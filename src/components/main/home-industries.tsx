@@ -1,8 +1,8 @@
+import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import {
   IndustryIcon,
   type IndustryIconName,
 } from "@/components/main/industry-icon";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 
 const industries = [
@@ -34,20 +34,16 @@ export function HomeIndustries() {
       className="scroll-mt-6 bg-background bg-linear-to-b from-secondary/65 to-background to-60% py-14 text-foreground sm:py-18 lg:py-24"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-5">
-        <header className="text-center">
-          <Badge
-            variant="outline"
-            className="rounded-full border-success/60 px-3 font-medium text-success"
-          >
-            Custom software
-          </Badge>
-          <h2
-            id="industries-title"
-            className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-balance text-heading sm:text-5xl"
-          >
-            Industries We Build For
-          </h2>
-        </header>
+        <HomeSectionHeading
+          id="industries-title"
+          label="Industry focus"
+          title={
+            <>
+              Custom software for{" "}
+              <span className="sm:block">the way your industry works</span>
+            </>
+          }
+        />
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 lg:grid-cols-6">
           {industries.map(({ icon, name }) => (

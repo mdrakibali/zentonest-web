@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { SERVICES } from "@/constants/services.constant";
 
 export function HomeHero() {
@@ -16,28 +17,20 @@ export function HomeHero() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <div className="flex flex-col items-center px-1 pt-12 pb-10 text-center sm:pt-16 sm:pb-12 lg:pt-20">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-brand-surface-muted sm:text-sm">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-brand-surface-accent"
-            />
-            Software design & development studio
-          </p>
-
-          <h1
+          <HomeSectionHeading
             id="hero-title"
-            className="mt-4 max-w-4xl text-[clamp(2.25rem,5.8vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.06em] text-balance"
-          >
-            We design and build{" "}
-            <span className="block text-brand-surface-accent">
-              websites, apps & software.
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-[53ch] text-sm leading-relaxed text-pretty text-brand-surface-muted sm:text-base">
-            ZentoNest helps startups and growing teams take digital products
-            from the first prototype to launch and keep them running afterward.
-          </p>
+            label="Software design & development studio"
+            title={
+              <>
+                We design and build{" "}
+                <span className="block text-brand-surface-accent">
+                  websites, apps & software.
+                </span>
+              </>
+            }
+            description="ZentoNest helps startups and growing teams take digital products from the first prototype to launch and keep them running afterward."
+            variant="hero"
+          />
 
           <ul
             aria-label="Services"
