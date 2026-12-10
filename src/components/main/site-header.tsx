@@ -24,6 +24,7 @@ export async function SiteHeader() {
             alt="ZentoNest home"
             width={144}
             height={48}
+            className="h-auto w-30 sm:w-36"
           />
         </Link>
 

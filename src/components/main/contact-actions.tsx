@@ -7,11 +7,10 @@ export function ContactActions() {
     <LinkButton
       href="/contact"
       variant="cta"
-      size="sm"
-      className="rounded-full"
+      className="rounded-full px-3 lg:h-9"
     >
       Let’s talk
-      <ArrowUpRight aria-hidden="true" />
+      <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
     </LinkButton>
   );
 }

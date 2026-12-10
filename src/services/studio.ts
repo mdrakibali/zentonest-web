@@ -92,6 +92,7 @@ export const getOverview = cache(async () => {
     caseStudies:
       contentCounts.find(({ kind }) => kind === "case-studies")?.total ?? 0,
     services: contentCounts.find(({ kind }) => kind === "services")?.total ?? 0,
+    industries: contentCounts.find(({ kind }) => kind === "industries")?.total ?? 0,
     inquiries: newInquiries.total,
     media: media.truncated ? `${media.objects.length}+` : media.objects.length,
     latest: latest.slice(0, 5),

@@ -25,6 +25,7 @@ export function AdminLoginForm({
             id="email"
             name="email"
             type="email"
+            className="h-12 text-base"
             autoComplete="username"
             defaultValue={state.values?.email}
             required
@@ -45,6 +46,7 @@ export function AdminLoginForm({
             id="password"
             name="password"
             type="password"
+            className="h-12 text-base"
             autoComplete="current-password"
             required
             maxLength={128}
@@ -57,7 +59,7 @@ export function AdminLoginForm({
               : { success: "Password updated. Sign in with your new password." }
           }
         />
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" size="lg" disabled={pending}>
           {pending ? "Signing in…" : "Sign in"}
         </Button>
       </FieldGroup>

@@ -27,9 +27,9 @@ export function AdminAuthCard({
 }: AdminAuthCardProps) {
   return (
     <main className="grid min-h-svh place-items-center bg-brand-surface px-4 py-10">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-md sm:[--card-spacing:--spacing(7)]">
         <CardHeader>
-          <div className="mb-3 w-fit rounded-lg bg-brand-surface px-3 py-1.5">
+          <div className="mb-3 w-fit mx-auto rounded-lg bg-brand-surface px-3 py-1.5">
             <Image
               src="/images/zentonest-wordmark.webp"
               alt="ZentoNest"
@@ -38,7 +38,9 @@ export function AdminAuthCard({
             />
           </div>
           <CardTitle>
-            <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              {title}
+            </h1>
           </CardTitle>
           <CardDescription>{description}</CardDescription>
         </CardHeader>

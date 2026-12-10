@@ -196,6 +196,16 @@
     @apply border-border outline-ring/50;
   }
 
+  [data-sidebar="sidebar"] {
+    --sidebar: var(--brand-surface);
+    --sidebar-foreground: var(--brand-surface-foreground);
+    --sidebar-accent: var(--brand--lime);
+    --sidebar-accent-foreground: var(--brand--ink-green);
+    --sidebar-border: var(--brand-surface-border);
+    --sidebar-ring: var(--brand-surface-accent);
+    color: var(--sidebar-foreground);
+  }
+
   html {
     overflow-x: clip;
   }

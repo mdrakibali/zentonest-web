@@ -1,6 +1,8 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersResponseStoreServiceBindingConfig } from "@vinext/cloudflare/cache/config";
 
+import { DEFAULT_LOCAL_D1_ID } from "./scripts/local-d1.ts";
+
 const resetSender =
   process.env.ZENTONEST_RESET_FROM ?? "studio@zentonest.example";
 
@@ -31,7 +33,7 @@ const responseStore = await createWorkersResponseStoreServiceBindingConfig({
 
 export const responseStoreServiceBinding = responseStore.serviceBindingWorker;
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   worker: defineWorker({
     ...responseStore.applicationWorker,
     name: "zentonest",
@@ -50,7 +52,9 @@ export default defineConfig({
       IMAGES: bindings.images(),
       DB: bindings.d1({
         name: "zentonest-studio",
-        id: process.env.ZENTONEST_D1_ID,
+        id:
+          process.env.ZENTONEST_D1_ID ??
+          (mode === "development" ? DEFAULT_LOCAL_D1_ID : undefined),
       }),
       MEDIA: bindings.r2({ name: "zentonest-studio-media" }),
       CONTENT_MEDIA: bindings.r2({ name: "zentonest-content-media" }),
@@ -77,4 +81,4 @@ export default defineConfig({
       }),
     },
   }),
-});
+}));

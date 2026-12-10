@@ -25,23 +25,21 @@ Use a Node.js release supported by the Cloudflare CLI, such as Node.js 22.23.5, 
 
 ```sh
 npm ci
-export ZENTONEST_D1_ID=00000000-0000-4000-8000-000000000001
-npx cf workers types
-npx cf d1 migrations apply "$ZENTONEST_D1_ID" --local --dir migrations
-npm run db:seed
+npm run dev
 ```
 
-Create a private `.env.local-admin` file, set `ADMIN_EMAIL` to a local test address and use a password of 15–128 characters for `ADMIN_PASSWORD`. You can generate the values without printing the password.
+`npm run dev` creates the local D1 database and applies pending migrations, including the website catalog. To set up the studio dashboard, create a private `.env.local-admin` file, set `ADMIN_EMAIL` to a local test address and use a password of 15–128 characters for `ADMIN_PASSWORD`. You can generate the values without printing the password.
 
 ```sh
 node --input-type=module -e 'import { randomBytes } from "node:crypto"; import { writeFileSync } from "node:fs"; writeFileSync(".env.local-admin", "ADMIN_EMAIL=admin@zentonest.example\nADMIN_PASSWORD=" + randomBytes(24).toString("base64url") + "\n", { flag: "wx", mode: 0o600 });'
+npm run db:migrate:local
 npm run admin:create -- --local
-npm run dev
+npm run db:seed
 ```
 
 Open [the public site](http://localhost:5173) or [studio sign-in](http://localhost:5173/login). The local Workers runtime saves password-reset emails to temporary files and reports their paths in the dev server log. Use the link from the simulated email to test the reset flow. Keep `ZENTONEST_APP_ORIGIN` aligned with your dev server if you change its port.
 
-The catalog migration installs the existing published content. `npm run db:seed` adds local demo projects and inquiries and preserves any edits when rerun.
+`npm run db:migrate:local` also prepares the database without starting Vite. Set `ZENTONEST_D1_ID` before running each local command if you use a different local database ID. The seed command adds demo projects and inquiries and preserves any edits when rerun.
 
 ## Publish website content
 

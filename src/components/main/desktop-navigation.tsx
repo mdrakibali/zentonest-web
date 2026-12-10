@@ -17,6 +17,9 @@ import { cn } from "@/lib/utils";
 
 import type { ServiceNavEntry } from "@/types/content.type";
 
+const headerNavItemClass =
+  "h-9 px-2.5 text-sm font-medium whitespace-nowrap text-brand-surface-foreground hover:bg-brand-surface-accent hover:text-cta-foreground focus:bg-brand-surface-accent focus:text-cta-foreground focus-visible:outline-brand-surface-accent";
+
 export function DesktopNavigation({
   services,
 }: {
@@ -36,7 +39,8 @@ export function DesktopNavigation({
         <NavigationMenuItem>
           <NavigationMenuTrigger
             className={cn(
-              "cursor-pointer text-brand-surface-foreground hover:bg-brand-surface-accent hover:text-cta-foreground focus:bg-brand-surface-accent focus:text-cta-foreground data-popup-open:bg-brand-surface-accent data-popup-open:text-cta-foreground data-popup-open:hover:bg-brand-surface-accent data-open:bg-brand-surface-accent data-open:text-cta-foreground data-open:hover:bg-brand-surface-accent data-open:focus:bg-brand-surface-accent focus-visible:outline-brand-surface-accent",
+              headerNavItemClass,
+              "cursor-pointer data-popup-open:bg-brand-surface-accent data-popup-open:text-cta-foreground data-popup-open:hover:bg-brand-surface-accent data-open:bg-brand-surface-accent data-open:text-cta-foreground data-open:hover:bg-brand-surface-accent data-open:focus:bg-brand-surface-accent",
               (pathname === "/services" ||
                 pathname?.startsWith("/services/")) &&
                 "bg-brand-surface-accent text-cta-foreground",
@@ -58,7 +62,7 @@ export function DesktopNavigation({
                 />
               }
               className={cn(
-                "h-9 px-2.5 font-medium whitespace-nowrap text-brand-surface-foreground hover:bg-brand-surface-accent hover:text-cta-foreground focus:bg-brand-surface-accent focus:text-cta-foreground focus-visible:outline-brand-surface-accent",
+                headerNavItemClass,
                 (pathname === href || pathname?.startsWith(`${href}/`)) &&
                   "bg-brand-surface-accent text-cta-foreground",
               )}

@@ -21,7 +21,7 @@ export default async function DashboardLayout({
     <AdminShell
       account={
         <form action={signOut}>
-          <Button type="submit" variant="outline" size="sm">
+          <Button type="submit" variant="outline-dark" size="sm">
             Sign out
           </Button>
         </form>

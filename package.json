@@ -57,7 +57,9 @@
     "deploy:response-store": "cf deploy --prebuilt --mode production --worker zentonest-response-store",
     "db:generate": "drizzle-kit generate",
     "admin:create": "node --disable-warning=ExperimentalWarning scripts/create-admin.ts",
-    "db:seed": "cf d1 raw \"$ZENTONEST_D1_ID\" --local --batch @seeds/studio.json",
-    "deploy:password": "cf deploy --prebuilt --mode production --worker zentonest-password"
+    "db:seed": "node --disable-warning=ExperimentalWarning scripts/setup-local-d1.ts seed",
+    "deploy:password": "cf deploy --prebuilt --mode production --worker zentonest-password",
+    "predev": "npm run db:migrate:local",
+    "db:migrate:local": "node --disable-warning=ExperimentalWarning scripts/setup-local-d1.ts migrate"
   }
 }

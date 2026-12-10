@@ -12,6 +12,8 @@ import {
   adminPasswordSchema,
 } from "../src/validators/admin.validator.ts";
 
+import { DEFAULT_LOCAL_D1_ID } from "./local-d1.ts";
+
 const { values } = parseArgs({
   options: {
     local: { type: "boolean" },
@@ -32,7 +34,9 @@ if (
 loadEnvFile(values["env-file"] ?? ".env.local-admin");
 const email = adminEmailSchema.safeParse(process.env.ADMIN_EMAIL);
 const password = adminPasswordSchema.safeParse(process.env.ADMIN_PASSWORD);
-const databaseId = process.env.ZENTONEST_D1_ID;
+const databaseId =
+  process.env.ZENTONEST_D1_ID ??
+  (values.local ? DEFAULT_LOCAL_D1_ID : undefined);
 
 if (!email.success || !password.success) {
   throw new Error(
