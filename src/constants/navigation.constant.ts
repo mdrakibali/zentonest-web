@@ -1,3 +1,5 @@
+export const SIDEBAR_COOKIE_NAME = "sidebar_state";
+
 export const MAIN_NAVIGATION_LINKS = [
   { href: "/case-studies", label: "Case Studies" },
   { href: "/about", label: "About Us" },

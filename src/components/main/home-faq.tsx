@@ -17,8 +17,8 @@ export function HomeFaq() {
           id="faq-title"
           label="Project questions"
           title="Frequently asked questions"
-          align="start"
-          className="md:col-start-1 md:row-start-1"
+          align="center"
+          className="md:col-start-1 md:row-start-1 md:items-start md:text-start"
         />
 
         <Accordion
