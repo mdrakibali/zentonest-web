@@ -19,7 +19,7 @@ export function StatusPage({
 }: StatusPageProps) {
   return (
     <main className="bg-background text-foreground">
-      <div className="border-b border-brand-surface-border bg-brand-surface">
+      <div className="border-b border-brand-surface-border bg-brand-surface [body:has(#site-header-container)_&]:hidden">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center px-4 sm:px-5">
           <Link
             href="/"

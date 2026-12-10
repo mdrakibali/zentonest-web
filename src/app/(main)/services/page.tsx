@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function ServicesPage() {
   return (
     <main>
-      <header className="bg-secondary px-4 py-12 sm:px-5 sm:py-18">
+      <div className="bg-secondary px-4 py-12 sm:px-5 sm:py-18">
         <div className="mx-auto max-w-6xl">
           <HomeSectionHeading
             id="services-page-title"
@@ -25,7 +25,7 @@ export default function ServicesPage() {
             align="start"
           />
         </div>
-      </header>
+      </div>
       <ul className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:grid-cols-2 sm:px-5 sm:py-14 lg:grid-cols-3">
         {SERVICES.map((service) => (
           <ServiceDirectoryCard key={service.id} service={service} />

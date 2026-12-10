@@ -24,6 +24,7 @@ export function DesktopNavigation() {
       align="center"
       anchor={() => document.getElementById("site-header-container")}
       className="hidden lg:flex"
+      positionerClassName="hidden lg:block"
     >
       <NavigationMenuList className="gap-0.5 xl:gap-2">
         <NavigationMenuItem>

@@ -1,5 +1,4 @@
 export const MAIN_NAVIGATION_LINKS = [
-  { href: "/projects", label: "Projects" },
   { href: "/case-studies", label: "Case Studies" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact Us" },
@@ -29,7 +28,6 @@ export const FOOTER_NAVIGATION = [
       { href: "/services", label: "Services" },
       { href: "/case-studies", label: "Case Studies" },
       { href: "/about#tech-stack", label: "Tech stack" },
-      { href: "/projects", label: "Latest projects" },
     ],
   },
 ] as const;

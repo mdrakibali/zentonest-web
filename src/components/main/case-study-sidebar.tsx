@@ -9,7 +9,7 @@ type CaseStudySidebarProps = {
 
 export function CaseStudySidebar({ category, scope }: CaseStudySidebarProps) {
   return (
-    <aside className="min-w-0 rounded-2xl border border-border bg-muted p-5 md:sticky md:top-6">
+    <aside className="min-w-0 rounded-2xl border border-border bg-muted p-5 md:sticky md:top-6 md:max-h-[calc(100dvh-3rem)] md:overflow-y-auto">
       <p className="font-extrabold text-heading">Project at a glance</p>
       <dl className="mt-3 grid grid-cols-2 gap-3 text-sm md:grid-cols-1">
         <div>

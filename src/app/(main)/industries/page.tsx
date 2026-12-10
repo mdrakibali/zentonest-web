@@ -2,9 +2,9 @@ import { HomeIndustries } from "@/components/main/home-industries";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
-  title: "Education & Portfolio Websites",
+  title: "Industries We Serve",
   description:
-    "ZentoNest designs and builds websites for schools, colleges, madrasas, universities, and professional portfolios.",
+    "Explore the industries ZentoNest serves with websites, apps, and custom software, including education, healthcare, retail, finance, and logistics.",
   path: "/industries",
 });
 

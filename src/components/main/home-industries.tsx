@@ -1,16 +1,20 @@
-import { ArrowUpRight, PanelsTopLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { IndustryIcon } from "@/components/main/industry-icon";
 import { LinkButton } from "@/components/ui/button";
-import { EDUCATION_WEBSITES } from "@/constants/industries.constant";
+import {
+  EDUCATION_WEBSITES,
+  INDUSTRIES,
+} from "@/constants/industries.constant";
 
 export function HomeIndustries({
   standalone = false,
 }: {
   standalone?: boolean;
 }) {
-  const CardHeading = standalone ? "h2" : "h3";
+  const Subheading = standalone ? "h2" : "h3";
+  const CardHeading = standalone ? "h3" : "h4";
 
   return (
     <section
@@ -21,14 +25,34 @@ export function HomeIndustries({
       <div className="mx-auto max-w-6xl">
         <HomeSectionHeading
           id="industries-title"
-          label="What we build"
+          label="Industries we serve"
           level={standalone ? 1 : 2}
-          title="Websites for education and portfolios"
-          description="Help families find the right programme, make admissions easier to navigate, or give your work a home of its own."
+          title="Websites and software for your industry"
+          description="We design websites, mobile apps, and custom tools around what your customers and teams need to do."
           align="start"
         />
 
-        <div className="mt-7 grid gap-4 sm:mt-9 lg:grid-cols-[1.6fr_1fr]">
+        <ul
+          aria-label="Industries we serve"
+          className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:grid-cols-3 lg:grid-cols-6"
+        >
+          {INDUSTRIES.map(({ icon, name }) => (
+            <li
+              key={name}
+              className="flex min-w-0 flex-col items-start justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-card-foreground"
+            >
+              <IndustryIcon icon={icon} />
+              <span className="text-sm font-bold leading-snug text-heading">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <Subheading className="mt-9 text-2xl font-extrabold tracking-tight text-heading sm:mt-12">
+          Education and portfolio websites
+        </Subheading>
+        <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[1.6fr_1fr]">
           <ul
             aria-label="Education websites"
             className="grid gap-4 sm:grid-cols-2"
@@ -52,13 +76,7 @@ export function HomeIndustries({
           </ul>
 
           <div className="flex flex-col items-start rounded-2xl bg-brand-surface p-5 text-brand-surface-foreground sm:p-6">
-            <span className="grid size-11 place-items-center rounded-xl bg-brand-surface-accent text-cta-foreground">
-              <PanelsTopLeft
-                aria-hidden="true"
-                className="size-5"
-                strokeWidth={1.8}
-              />
-            </span>
+            <IndustryIcon icon="portfolio" />
             <CardHeading className="mt-4 text-2xl font-extrabold tracking-tight">
               Portfolio websites
             </CardHeading>
