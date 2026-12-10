@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { Geist_Mono, Manrope, Noto_Sans_Bengali } from "next/font/google";
 
 import "@/app/globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { RootLayoutProps } from "@/types/layout.type";
 
-const geistSans = Geist({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       className={cn(
         "font-sans",
-        geistSans.variable,
+        manrope.variable,
         geistMono.variable,
         notoSansBengali.variable,
       )}
