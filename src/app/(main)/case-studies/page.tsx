@@ -1,6 +1,6 @@
 import { CaseStudyDirectory } from "@/components/main/case-study-directory";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
-import { CASE_STUDIES } from "@/lib/case-studies";
+import { getPublicCaseStudies } from "@/services/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata = pageMetadata({
@@ -10,7 +10,8 @@ export const metadata = pageMetadata({
   path: "/case-studies",
 });
 
-export default function CaseStudiesPage() {
+export default async function CaseStudiesPage() {
+  const studies = (await getPublicCaseStudies()).map(({ id, title, category, format, summary, image }) => ({ id, title, category, format, summary, image }));
   return (
     <main className="bg-background pb-12 sm:pb-20">
       <div className="border-b border-border bg-secondary px-4 py-12 sm:px-5 sm:py-17">
@@ -26,7 +27,7 @@ export default function CaseStudiesPage() {
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-5 sm:pt-10">
-        <CaseStudyDirectory studies={CASE_STUDIES} />
+        <CaseStudyDirectory studies={studies} />
       </div>
     </main>
   );

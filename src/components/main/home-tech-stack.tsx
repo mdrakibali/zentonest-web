@@ -18,23 +18,17 @@ export function HomeTechStack() {
         />
 
         <Tabs defaultValue="web" className="mt-7 gap-5 sm:mt-9 sm:gap-8">
-          <div className="no-scrollbar overflow-x-auto px-1 py-2">
-            <TabsList
-              aria-label="Technology categories"
-              variant="line"
-              className="mx-auto flex min-h-10 min-w-max gap-1.5 sm:gap-4"
-            >
-              {TECHNOLOGY_CATEGORIES.map(({ id, label }) => (
-                <TabsTrigger
-                  key={id}
-                  value={id}
-                  className="px-2.5 after:bg-link data-active:text-link sm:px-4"
-                >
-                  {label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
+          <TabsList
+            aria-label="Technology categories"
+            variant="navigation"
+            className="mx-auto max-w-full"
+          >
+            {TECHNOLOGY_CATEGORIES.map(({ id, label }) => (
+              <TabsTrigger key={id} value={id}>
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
           {TECHNOLOGY_CATEGORIES.map(({ id, tools }) => (
             <TabsContent

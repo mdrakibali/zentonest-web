@@ -1,6 +1,9 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
 import { createWorkersResponseStoreServiceBindingConfig } from "@vinext/cloudflare/cache/config";
 
+const resetSender =
+  process.env.ZENTONEST_RESET_FROM ?? "studio@zentonest.example";
+
 const responseStore = await createWorkersResponseStoreServiceBindingConfig({
   worker: {
     name: "zentonest-response-store",
@@ -33,10 +36,21 @@ export default defineConfig({
         id: process.env.ZENTONEST_D1_ID,
       }),
       MEDIA: bindings.r2({ name: "zentonest-studio-media" }),
-      ADMIN_ACCESS_KEY: bindings.secret(),
+      CONTENT_MEDIA: bindings.r2({ name: "zentonest-content-media" }),
+      RESET_EMAIL: bindings.sendEmail({
+        allowedSenderAddresses: [resetSender],
+      }),
+      RESET_FROM: bindings.text(resetSender),
+      APP_ORIGIN: bindings.text(
+        process.env.ZENTONEST_APP_ORIGIN ?? "http://localhost:5173",
+      ),
       LOGIN_LIMIT: bindings.rateLimit({
         namespace: "1001",
         simple: { limit: 5, period: 60 },
+      }),
+      RESET_LIMIT: bindings.rateLimit({
+        namespace: "1003",
+        simple: { limit: 3, period: 60 },
       }),
       INQUIRY_LIMIT: bindings.rateLimit({
         namespace: "1002",

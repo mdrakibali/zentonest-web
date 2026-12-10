@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/services/admin-session";
 import type { DashboardLayoutProps } from "@/types/layout.type";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Studio admin",
   robots: { index: false, follow: false },

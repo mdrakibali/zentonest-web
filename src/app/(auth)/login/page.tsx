@@ -1,49 +1,33 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Orbit } from "lucide-react";
 
+import { AdminAuthCard } from "@/components/auth/admin-auth-card";
 import { AdminLoginForm } from "@/components/auth/admin-login-form";
-import { LinkButton } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { hasAdminSession } from "@/services/admin-session";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Studio sign-in",
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reset?: string | string[] }>;
+}) {
   if (await hasAdminSession()) redirect("/dashboard");
+  const passwordChanged = (await searchParams).reset === "success";
 
   return (
-    <main className="grid min-h-svh place-items-center bg-brand-surface px-4 py-10">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <span className="mb-2 grid size-10 place-items-center rounded-xl bg-cta text-cta-foreground">
-            <Orbit className="size-5" aria-hidden="true" />
-          </span>
-          <CardTitle>
-            <h1 className="text-2xl font-extrabold tracking-tight">
-              Studio sign-in
-            </h1>
-          </CardTitle>
-          <CardDescription>
-            Sign in to manage the ZentoNest workspace.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <AdminLoginForm />
-          <LinkButton href="/" variant="link" className="mt-4 px-0">
-            Back to website
-          </LinkButton>
-        </CardContent>
-      </Card>
-    </main>
+    <AdminAuthCard
+      title="Studio sign-in"
+      description="Sign in to manage the ZentoNest workspace."
+      backHref="/"
+      backLabel="Back to website"
+    >
+      <AdminLoginForm passwordChanged={passwordChanged} />
+    </AdminAuthCard>
   );
 }

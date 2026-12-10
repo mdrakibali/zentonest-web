@@ -15,9 +15,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
-import { SERVICES } from "@/constants/services.constant";
 
-export function MobileNavigation() {
+
+import type { ServiceNavEntry } from "@/types/content.type";
+
+export function MobileNavigation({ services }: { services: ServiceNavEntry[] }) {
   const pathname = usePathname();
 
   return (
@@ -70,7 +72,7 @@ export function MobileNavigation() {
                       All services
                     </SheetClose>
                   </li>
-                  {SERVICES.map(({ slug, shortTitle }) => (
+                  {services.map(({ slug, shortTitle }) => (
                     <li key={slug}>
                       <SheetClose
                         nativeButton={false}

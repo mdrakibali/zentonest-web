@@ -5,19 +5,16 @@ import { CaseStudySidebar } from "@/components/main/case-study-sidebar";
 import { DetailHero } from "@/components/main/detail-hero";
 import { NextStudyLink } from "@/components/main/next-study-link";
 import { ProjectInquiry } from "@/components/main/project-inquiry";
-import { CASE_STUDIES, findCaseStudy } from "@/lib/case-studies";
+import { getPublicCaseStudies } from "@/services/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
-import { CASE_STUDY_DETAILS } from "@/mocks/case-study-details.mock";
+
 
 type CaseStudyPageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return CASE_STUDIES.map(({ id }) => ({ slug: id }));
-}
-
 export async function generateMetadata({ params }: CaseStudyPageProps) {
   const { slug } = await params;
-  const study = findCaseStudy(slug);
+  const studies = await getPublicCaseStudies();
+  const study = studies.find((item) => item.id === slug);
 
   if (!study) notFound();
 
@@ -31,13 +28,12 @@ export async function generateMetadata({ params }: CaseStudyPageProps) {
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
-  const study = findCaseStudy(slug);
+  const studies = await getPublicCaseStudies();
+  const study = studies.find((item) => item.id === slug);
 
   if (!study) notFound();
 
-  const details = CASE_STUDY_DETAILS[study.id];
-  const nextStudy =
-    CASE_STUDIES[(CASE_STUDIES.indexOf(study) + 1) % CASE_STUDIES.length];
+  const nextStudy = studies.length > 1 ? studies[(studies.indexOf(study) + 1) % studies.length] : null;
 
   return (
     <main>
@@ -50,11 +46,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           jumpLink={{ href: "#study-overview", label: "Read the study" }}
         />
         <div className="mx-auto grid max-w-5xl items-start gap-8 px-4 py-10 sm:px-5 sm:py-14 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10">
-          <CaseStudySidebar category={study.category} scope={details.scope} />
-          <CaseStudyContent {...details} />
+          <CaseStudySidebar category={study.category} scope={study.scope} />
+          <CaseStudyContent {...study} />
         </div>
         <div className="px-4 sm:px-5">
-          <NextStudyLink study={nextStudy} />
+          {nextStudy ? <NextStudyLink study={nextStudy} /> : null}
         </div>
       </article>
       <ProjectInquiry />

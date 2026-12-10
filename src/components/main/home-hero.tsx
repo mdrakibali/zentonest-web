@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
-import { SERVICES } from "@/constants/services.constant";
 
-export function HomeHero() {
+
+import type { ServiceNavEntry } from "@/types/content.type";
+
+export function HomeHero({ services }: { services: ServiceNavEntry[] }) {
   return (
     <section
       aria-labelledby="hero-title"
@@ -36,7 +38,7 @@ export function HomeHero() {
             aria-label="Services"
             className="mt-6 flex max-w-3xl flex-wrap justify-center gap-2"
           >
-            {SERVICES.map(({ id, shortTitle }) => (
+            {services.map(({ id, shortTitle }) => (
               <li key={id}>
                 <Link
                   href={`#${id}`}

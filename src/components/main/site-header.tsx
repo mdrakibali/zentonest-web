@@ -5,7 +5,10 @@ import { ContactActions } from "@/components/main/contact-actions";
 import { DesktopNavigation } from "@/components/main/desktop-navigation";
 import { MobileNavigation } from "@/components/main/mobile-navigation";
 
-export function SiteHeader() {
+import { getServiceNavigation } from "@/services/site-content";
+
+export async function SiteHeader() {
+  const services = await getServiceNavigation();
   return (
     <header className="relative z-40 border-b border-brand-surface-border/60 bg-brand-surface text-brand-surface-foreground">
       <div
@@ -24,10 +27,10 @@ export function SiteHeader() {
           />
         </Link>
 
-        <DesktopNavigation />
+        <DesktopNavigation services={services} />
         <div className="flex shrink-0 items-center gap-1.5">
           <ContactActions />
-          <MobileNavigation />
+          <MobileNavigation services={services} />
         </div>
       </div>
     </header>

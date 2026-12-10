@@ -1,0 +1,103 @@
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { env } from "cloudflare:workers";
+import { and, eq, gt } from "drizzle-orm";
+
+import { studioDb } from "@/db/client";
+import { admins } from "@/db/schema";
+import { hashAdminPassword, verifyAdminPassword } from "@/lib/admin-password";
+
+const resetLifetimeMs = 30 * 60 * 1000;
+
+export function newAdminToken() {
+  return randomBytes(32).toString("hex");
+}
+
+export function hashAdminToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export async function authenticateAdmin(email: string, password: string) {
+  const [admin] = await studioDb()
+    .select({
+      id: admins.id,
+      passwordHash: admins.passwordHash,
+      credentialVersion: admins.credentialVersion,
+    })
+    .from(admins)
+    .where(eq(admins.email, email))
+    .limit(1);
+
+  const valid = await verifyAdminPassword(password, admin?.passwordHash);
+  return admin && valid
+    ? { id: admin.id, credentialVersion: admin.credentialVersion }
+    : null;
+}
+
+export async function sendAdminPasswordReset(email: string) {
+  const origin = new URL(env.APP_ORIGIN);
+  if (
+    origin.protocol !== "https:" &&
+    !(
+      origin.protocol === "http:" &&
+      ["localhost", "127.0.0.1"].includes(origin.hostname)
+    )
+  ) {
+    throw new Error("Password reset requires a trusted app origin.");
+  }
+
+  const token = newAdminToken();
+  const resetTokenHash = hashAdminToken(token);
+  const db = studioDb();
+  const [admin] = await db
+    .update(admins)
+    .set({ resetTokenHash, resetExpiresAt: Date.now() + resetLifetimeMs })
+    .where(eq(admins.email, email))
+    .returning({ email: admins.email });
+  if (!admin) return;
+
+  const link = new URL("/reset-password", origin);
+  link.hash = token;
+  try {
+    await env.RESET_EMAIL.send({
+      from: { email: env.RESET_FROM, name: "ZentoNest Studio" },
+      to: admin.email,
+      subject: "Reset your ZentoNest admin password",
+      text: `Open this link to reset your ZentoNest admin password. It expires in 30 minutes.\n\n${link.href}\n\nIf you did not request a reset, you can ignore this email.`,
+    });
+  } catch {
+    await db
+      .update(admins)
+      .set({ resetTokenHash: null, resetExpiresAt: null })
+      .where(eq(admins.resetTokenHash, resetTokenHash));
+    throw new Error("Password reset email could not be sent.");
+  }
+}
+
+export async function resetAdminPassword(token: string, password: string) {
+  const tokenHash = hashAdminToken(token);
+  const db = studioDb();
+  const validReset = () =>
+    and(
+      eq(admins.resetTokenHash, tokenHash),
+      gt(admins.resetExpiresAt, Date.now()),
+    );
+  const [candidate] = await db
+    .select({ id: admins.id })
+    .from(admins)
+    .where(validReset())
+    .limit(1);
+  if (!candidate) return false;
+
+  const passwordHash = await hashAdminPassword(password);
+  const [updated] = await db
+    .update(admins)
+    .set({
+      passwordHash,
+      credentialVersion: randomUUID(),
+      resetTokenHash: null,
+      resetExpiresAt: null,
+    })
+    .where(validReset())
+    .returning({ id: admins.id });
+  return Boolean(updated);
+}

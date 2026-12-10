@@ -8,6 +8,27 @@
       "when": 1796897798648,
       "tag": "0000_studio",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796898704207,
+      "tag": "0001_admin_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796899192562,
+      "tag": "0002_site_content",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796899193528,
+      "tag": "0003_initial_site_content",
+      "breakpoints": true
     }
   ]
 }

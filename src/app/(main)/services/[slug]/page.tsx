@@ -4,18 +4,15 @@ import { notFound } from "next/navigation";
 
 import { DetailHero } from "@/components/main/detail-hero";
 import { ProjectInquiry } from "@/components/main/project-inquiry";
-import { SERVICES } from "@/constants/services.constant";
+import { getPublicServices } from "@/services/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return SERVICES.map(({ slug }) => ({ slug }));
-}
-
 export async function generateMetadata({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = SERVICES.find((item) => item.slug === slug);
+  const services = await getPublicServices();
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) notFound();
 
@@ -23,13 +20,14 @@ export async function generateMetadata({ params }: ServicePageProps) {
     title: service.title,
     description: service.description,
     path: `/services/${service.slug}`,
-    image: { src: `/images/${service.id}.webp`, alt: service.title },
+    image: service.image,
   });
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
-  const service = SERVICES.find((item) => item.slug === slug);
+  const services = await getPublicServices();
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) notFound();
 
@@ -43,7 +41,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
           href: "#service-capabilities",
           label: "Explore capabilities",
         }}
-        image={{ src: `/images/${service.id}.webp`, alt: "" }}
+        image={service.image}
       />
       <div className="mx-auto grid max-w-5xl gap-9 px-4 py-10 sm:px-5 sm:py-14 md:grid-cols-[1fr_18rem]">
         <section
@@ -79,7 +77,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
             Explore other services
           </h2>
           <ul className="mt-2 divide-y divide-border">
-            {SERVICES.filter((item) => item.slug !== slug).map((item) => (
+            {services.filter((item) => item.slug !== slug).map((item) => (
               <li key={item.id}>
                 <Link
                   href={`/services/${item.slug}`}

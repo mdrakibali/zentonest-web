@@ -61,11 +61,7 @@ export default async function InquiryPage({
         </Card>
         <Card>
           <CardContent>
-            <InquiryStatusForm
-              key={inquiry.status}
-              id={id}
-              status={inquiry.status}
-            />
+            <InquiryStatusForm key={id} id={id} status={inquiry.status} />
           </CardContent>
           <CardFooter className="border-t pt-4">
             <DeleteRecord

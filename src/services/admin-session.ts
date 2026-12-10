@@ -1,50 +1,33 @@
-import { timingSafeEqual } from "node:crypto";
-import { env } from "cloudflare:workers";
 import { and, eq, gt, lte } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
 import { studioDb } from "@/db/client";
-import { sessions } from "@/db/schema";
+import { admins, sessions } from "@/db/schema";
+import { hashAdminToken, newAdminToken } from "@/services/admin-credentials";
 
 const sessionCookieName = "zentonest-admin";
 const sessionLifetime = 8 * 60 * 60;
-const encoder = new TextEncoder();
 const sessionTokenPattern = /^[a-f0-9]{64}$/;
-
-async function hash(value: string) {
-  return new Uint8Array(
-    await crypto.subtle.digest("SHA-256", encoder.encode(value)),
-  );
-}
-
-function hex(bytes: Uint8Array) {
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(
-    "",
-  );
-}
 
 export async function requestClientKey() {
   return (await headers()).get("cf-connecting-ip") ?? "local";
 }
 
-export async function verifyAdminKey(candidate: string) {
-  const key = env.ADMIN_ACCESS_KEY;
-  if (!key || key.length < 32 || candidate.length > 512) return false;
-
-  const [actual, expected] = await Promise.all([hash(candidate), hash(key)]);
-  return timingSafeEqual(actual, expected);
-}
-
-export async function startAdminSession() {
-  const token = hex(crypto.getRandomValues(new Uint8Array(32)));
+export async function startAdminSession(admin: {
+  id: string;
+  credentialVersion: string;
+}) {
+  const token = newAdminToken();
   const now = Date.now();
   const db = studioDb();
   await db.batch([
     db.delete(sessions).where(lte(sessions.expiresAt, now)),
     db.insert(sessions).values({
-      tokenHash: hex(await hash(token)),
+      tokenHash: hashAdminToken(token),
+      adminId: admin.id,
+      credentialVersion: admin.credentialVersion,
       expiresAt: now + sessionLifetime * 1000,
     }),
   ]);
@@ -65,9 +48,16 @@ export const hasAdminSession = cache(async () => {
   const [session] = await studioDb()
     .select({ tokenHash: sessions.tokenHash })
     .from(sessions)
+    .innerJoin(
+      admins,
+      and(
+        eq(sessions.adminId, admins.id),
+        eq(sessions.credentialVersion, admins.credentialVersion),
+      ),
+    )
     .where(
       and(
-        eq(sessions.tokenHash, hex(await hash(token))),
+        eq(sessions.tokenHash, hashAdminToken(token)),
         gt(sessions.expiresAt, Date.now()),
       ),
     )
@@ -86,7 +76,7 @@ export async function endAdminSession() {
   if (token && sessionTokenPattern.test(token)) {
     await studioDb()
       .delete(sessions)
-      .where(eq(sessions.tokenHash, hex(await hash(token))));
+      .where(eq(sessions.tokenHash, hashAdminToken(token)));
   }
   cookieStore.delete(sessionCookieName);
 }

@@ -1,9 +1,6 @@
 import { Check, Flag } from "lucide-react";
 
-import type { CASE_STUDY_DETAILS } from "@/mocks/case-study-details.mock";
-
-type StudyContent =
-  (typeof CASE_STUDY_DETAILS)[keyof typeof CASE_STUDY_DETAILS];
+import type { CaseStudyFields } from "@/types/content.type";
 
 export function CaseStudyContent({
   brief,
@@ -13,7 +10,7 @@ export function CaseStudyContent({
   features,
   stack,
   validation,
-}: StudyContent) {
+}: CaseStudyFields) {
   return (
     <div className="flex min-w-0 flex-col gap-8 sm:gap-10">
       <section id="study-overview" className="scroll-mt-8">

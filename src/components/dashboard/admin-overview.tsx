@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, FolderKanban, Images, Inbox } from "lucide-react";
 
 import { AdminHeading } from "@/components/dashboard/admin-heading";
@@ -105,13 +106,15 @@ export function AdminOverview({
                   key={id}
                   className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
                 >
-                  <LinkButton
-                    variant="link"
+                  <Link
+                    className="min-w-0 font-semibold text-link wrap-anywhere hover:underline"
                     href={`/dashboard/inquiries/${id}`}
                   >
                     {subject}
-                  </LinkButton>
-                  <span className="text-muted-foreground">{name}</span>
+                  </Link>
+                  <span className="min-w-0 text-muted-foreground wrap-anywhere">
+                    {name}
+                  </span>
                 </li>
               ))}
             </ul>

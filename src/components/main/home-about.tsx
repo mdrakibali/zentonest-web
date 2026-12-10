@@ -6,7 +6,11 @@ import { ServiceMarquee } from "@/components/main/service-marquee";
 import { LinkButton } from "@/components/ui/button";
 import { PROJECT_STAGES } from "@/constants/project-process.constant";
 
-export function HomeAbout({ standalone = false }: { standalone?: boolean }) {
+import { getServiceNavigation } from "@/services/site-content";
+
+export async function HomeAbout({ standalone = false }: { standalone?: boolean }) {
+  const services = await getServiceNavigation();
+
   return (
     <section
       id="about"
@@ -66,7 +70,7 @@ export function HomeAbout({ standalone = false }: { standalone?: boolean }) {
         </div>
       </div>
 
-      <ServiceMarquee />
+      {services.length ? <ServiceMarquee services={services} /> : null}
     </section>
   );
 }

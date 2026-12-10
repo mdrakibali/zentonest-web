@@ -5,9 +5,11 @@ import Link from "next/link";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { SERVICES } from "@/constants/services.constant";
 
-export function HomeServices({ standalone = false }: { standalone?: boolean }) {
+
+import type { PublicService } from "@/types/content.type";
+
+export function HomeServices({ services }: { services: PublicService[] }) {
   return (
     <section
       id="services"
@@ -18,14 +20,14 @@ export function HomeServices({ standalone = false }: { standalone?: boolean }) {
         <HomeSectionHeading
           id="services-title"
           label="Our services"
-          level={standalone ? 1 : 2}
+          level={2}
           title="What we can build for you"
           description="Explore our services, from designing your first product to improving the software your customers already use."
           className="mb-8 sm:mb-11"
         />
 
         <ul className="grid gap-3 sm:gap-4">
-          {SERVICES.map(({ id, slug, title, capabilities, description }) => (
+          {services.map(({ id, slug, title, capabilities, description, image }) => (
             <li key={id} id={id} className="scroll-mt-5">
               <Card size="sm" className="bg-muted py-0">
                 <details className="group/service">
@@ -35,8 +37,8 @@ export function HomeServices({ standalone = false }: { standalone?: boolean }) {
                   >
                     <span className="relative col-span-2 block aspect-[23/10] overflow-hidden rounded-lg sm:col-span-1">
                       <Image
-                        src={`/images/${id}.webp`}
-                        alt=""
+                        src={image.src}
+                        alt={image.alt}
                         fill
                         sizes="(min-width: 1152px) 300px, (min-width: 640px) 28vw, calc(100vw - 58px)"
                         className="object-cover"

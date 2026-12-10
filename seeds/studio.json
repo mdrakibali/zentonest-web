@@ -1,0 +1,8 @@
+[
+  {
+    "sql": "INSERT INTO projects (id, name, client, description, status, updated_at) VALUES ('d2105b30-0b1b-4e3a-9f10-349e37bf1f01', 'Studio booking portal', 'Demo Northstar Studio', 'Prototype booking, cancellations and availability for a design studio.', 'active', unixepoch() * 1000), ('d2105b30-0b1b-4e3a-9f10-349e37bf1f02', 'Inventory operations', 'Demo Pine Supply', 'Plan a stock intake and reconciliation workflow.', 'planned', unixepoch() * 1000 - 1000), ('d2105b30-0b1b-4e3a-9f10-349e37bf1f03', 'Product launch site', 'Demo Ember Labs', 'Deliver a responsive product site and handoff guide.', 'delivered', unixepoch() * 1000 - 2000) ON CONFLICT(id) DO NOTHING"
+  },
+  {
+    "sql": "INSERT INTO inquiries (id, name, email, subject, message, status, created_at) VALUES ('d2105b30-0b1b-4e3a-9f10-349e37bf1f04', 'Demo Mira Hale', 'mira@example.test', 'Customer portal discovery', 'We are exploring a self-service portal for B2B customers to track orders and download invoices.', 'new', unixepoch() * 1000), ('d2105b30-0b1b-4e3a-9f10-349e37bf1f05', 'Demo Idris Liu', 'idris@example.test', 'Service scheduling brief', 'We need a scheduling workflow for site visits with dispatch visibility and client reminders.', 'reviewed', unixepoch() * 1000 - 1000), ('d2105b30-0b1b-4e3a-9f10-349e37bf1f06', 'Demo Sam Rivera', 'sam@example.test', 'Marketing site refresh', 'We would like to update the layout, publish service pages and improve mobile navigation.', 'closed', unixepoch() * 1000 - 2000) ON CONFLICT(id) DO NOTHING"
+  }
+]

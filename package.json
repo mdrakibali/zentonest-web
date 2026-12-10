@@ -55,6 +55,8 @@
     "format:check": "prettier --check .",
     "deploy": "vinext-cloudflare deploy --warm-cache",
     "deploy:response-store": "cf deploy --prebuilt --mode production --worker zentonest-response-store",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "admin:create": "node --disable-warning=ExperimentalWarning scripts/create-admin.ts",
+    "db:seed": "cf d1 raw \"$ZENTONEST_D1_ID\" --local --batch @seeds/studio.json"
   }
 }

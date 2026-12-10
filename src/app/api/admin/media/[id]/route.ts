@@ -3,6 +3,8 @@ import { env } from "cloudflare:workers";
 import { hasAdminSession } from "@/services/admin-session";
 import { recordIdSchema } from "@/validators/studio.validator";
 
+export const dynamic = "force-dynamic";
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },

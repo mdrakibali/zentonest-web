@@ -15,7 +15,9 @@ import {
 import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
 import { cn } from "@/lib/utils";
 
-export function DesktopNavigation() {
+import type { ServiceNavEntry } from "@/types/content.type";
+
+export function DesktopNavigation({ services }: { services: ServiceNavEntry[] }) {
   const pathname = usePathname();
 
   return (
@@ -39,7 +41,7 @@ export function DesktopNavigation() {
             Services
           </NavigationMenuTrigger>
           <NavigationMenuContent className="p-0 motion-reduce:animate-none motion-reduce:transition-none">
-            <ServiceMenu />
+            <ServiceMenu entries={services} />
           </NavigationMenuContent>
         </NavigationMenuItem>
         {MAIN_NAVIGATION_LINKS.map(({ href, label }) => (

@@ -2,12 +2,14 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import type { SERVICES } from "@/constants/services.constant";
+
+
+import type { PublicService } from "@/types/content.type";
 
 export function ServiceDirectoryCard({
   service,
 }: {
-  service: (typeof SERVICES)[number];
+  service: PublicService;
 }) {
   return (
     <li>
@@ -17,8 +19,8 @@ export function ServiceDirectoryCard({
       >
         <div className="relative aspect-[16/9] bg-muted">
           <Image
-            src={`/images/${service.id}.webp`}
-            alt=""
+            src={service.image.src}
+            alt={service.image.alt}
             fill
             sizes="(min-width: 1152px) 355px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, calc(100vw - 32px)"
             className="object-cover"

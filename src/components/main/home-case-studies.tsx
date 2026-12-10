@@ -2,9 +2,9 @@ import { CaseStudyCard } from "@/components/main/case-study-card";
 import { CaseStudyRail } from "@/components/main/case-study-rail";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { LinkButton } from "@/components/ui/button";
-import { CASE_STUDY_CONCEPTS } from "@/mocks/case-study.mock";
+import type { CaseStudy } from "@/types/case-study.type";
 
-export function HomeCaseStudies() {
+export function HomeCaseStudies({ studies }: { studies: readonly CaseStudy[] }) {
   return (
     <section
       id="case-studies"
@@ -31,7 +31,7 @@ export function HomeCaseStudies() {
           </div>
         }
       >
-        {CASE_STUDY_CONCEPTS.map((study) => (
+        {studies.map((study) => (
           <CaseStudyCard key={study.id} study={study} />
         ))}
       </CaseStudyRail>
