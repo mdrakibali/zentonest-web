@@ -31,7 +31,7 @@ export default async function ProjectsPage({
   return (
     <>
       <AdminHeading
-        title="Projects"
+        title="Studio pipeline"
         description="Track internal studio work from planning to delivery."
         action={
           <LinkButton href="/dashboard/projects/new" variant="cta">

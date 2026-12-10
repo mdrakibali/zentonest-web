@@ -17,7 +17,11 @@ import { cn } from "@/lib/utils";
 
 import type { ServiceNavEntry } from "@/types/content.type";
 
-export function DesktopNavigation({ services }: { services: ServiceNavEntry[] }) {
+export function DesktopNavigation({
+  services,
+}: {
+  services: ServiceNavEntry[];
+}) {
   const pathname = usePathname();
 
   return (

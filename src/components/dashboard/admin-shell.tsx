@@ -6,6 +6,9 @@ import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   FolderKanban,
+  FilePenLine,
+  Building2,
+  Wrench,
   Images,
   Inbox,
   LayoutGrid,
@@ -28,7 +31,18 @@ import {
 
 const links = [
   { href: "/dashboard", label: "Overview", icon: LayoutGrid },
-  { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
+  {
+    href: "/dashboard/content/case-studies",
+    label: "Case Studies",
+    icon: FilePenLine,
+  },
+  { href: "/dashboard/content/services", label: "Services", icon: Wrench },
+  {
+    href: "/dashboard/content/industries",
+    label: "Industries",
+    icon: Building2,
+  },
+  { href: "/dashboard/projects", label: "Studio pipeline", icon: FolderKanban },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/dashboard/media", label: "Media library", icon: Images },
 ];

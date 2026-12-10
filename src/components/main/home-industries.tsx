@@ -3,18 +3,30 @@ import { ArrowUpRight } from "lucide-react";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { IndustryIcon } from "@/components/main/industry-icon";
 import { LinkButton } from "@/components/ui/button";
-import { getPublishedContent, getPublicServices } from "@/services/site-content";
+import {
+  getPublishedContent,
+  getPublicServices,
+} from "@/services/site-content";
 
 export async function HomeIndustries({
   standalone = false,
 }: {
   standalone?: boolean;
 }) {
-  const [entries, services] = await Promise.all([getPublishedContent("industries"), getPublicServices()]);
-  const industries = entries.filter(({ data }) => data.placement === "industry");
-  const education = entries.filter(({ data }) => data.placement === "education");
+  const [entries, services] = await Promise.all([
+    getPublishedContent("industries"),
+    getPublicServices(),
+  ]);
+  const industries = entries.filter(
+    ({ data }) => data.placement === "industry",
+  );
+  const education = entries.filter(
+    ({ data }) => data.placement === "education",
+  );
   const featured = entries.filter(({ data }) => data.placement === "featured");
-  const webDevelopment = services.find((service) => service.slug === "web-development");
+  const webDevelopment = services.find(
+    (service) => service.slug === "web-development",
+  );
   const Subheading = standalone ? "h2" : "h3";
   const CardHeading = standalone ? "h3" : "h4";
 
@@ -51,48 +63,73 @@ export async function HomeIndustries({
           ))}
         </ul>
 
-        {education.length || featured.length ? <>
-        <Subheading className="mt-9 text-2xl font-extrabold tracking-tight text-heading sm:mt-12">
-          Education and portfolio websites
-        </Subheading>
-        <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[1.6fr_1fr]">
-          <ul
-            aria-label="Education websites"
-            className="grid gap-4 sm:grid-cols-2"
-          >
-            {education.map(({ slug, title, data: { icon, description } }) => (
-              <li
-                key={slug}
-                className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-5"
+        {education.length || featured.length ? (
+          <>
+            <Subheading className="mt-9 text-2xl font-extrabold tracking-tight text-heading sm:mt-12">
+              Education and portfolio websites
+            </Subheading>
+            <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[1.6fr_1fr]">
+              <ul
+                aria-label="Education websites"
+                className="grid gap-4 sm:grid-cols-2"
               >
-                <IndustryIcon icon={icon} />
-                <div>
-                  <CardHeading className="text-base font-extrabold text-heading">
-                    {title}
-                  </CardHeading>
-                  <p className="mt-1.5 text-sm leading-relaxed text-pretty text-muted-foreground">
-                    {description}
-                  </p>
+                {education.map(
+                  ({ slug, title, data: { icon, description } }) => (
+                    <li
+                      key={slug}
+                      className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-5"
+                    >
+                      <IndustryIcon icon={icon} />
+                      <div>
+                        <CardHeading className="text-base font-extrabold text-heading">
+                          {title}
+                        </CardHeading>
+                        <p className="mt-1.5 text-sm leading-relaxed text-pretty text-muted-foreground">
+                          {description}
+                        </p>
+                      </div>
+                    </li>
+                  ),
+                )}
+              </ul>
+
+              {featured.length ? (
+                <div className="grid gap-4">
+                  {featured.map(
+                    ({ slug, title, data: { icon, description } }) => (
+                      <div
+                        key={slug}
+                        className="flex flex-col items-start rounded-2xl bg-brand-surface p-5 text-brand-surface-foreground sm:p-6"
+                      >
+                        <IndustryIcon icon={icon} />
+                        <CardHeading className="mt-4 text-2xl font-extrabold tracking-tight">
+                          {title}
+                        </CardHeading>
+                        <p className="mt-2 max-w-md text-sm leading-relaxed text-pretty text-brand-surface-muted">
+                          {description}
+                        </p>
+                        <LinkButton
+                          href={
+                            webDevelopment
+                              ? "/services/web-development"
+                              : "/services"
+                          }
+                          variant="cta"
+                          className="mt-5 rounded-full"
+                        >
+                          {webDevelopment
+                            ? "Explore web development"
+                            : "Explore services"}{" "}
+                          <ArrowUpRight aria-hidden="true" />
+                        </LinkButton>
+                      </div>
+                    ),
+                  )}
                 </div>
-              </li>
-            ))}
-          </ul>
-
-          {featured.length ? <div className="grid gap-4">
-            {featured.map(({ slug, title, data: { icon, description } }) => (
-              <div key={slug} className="flex flex-col items-start rounded-2xl bg-brand-surface p-5 text-brand-surface-foreground sm:p-6">
-                <IndustryIcon icon={icon} />
-                <CardHeading className="mt-4 text-2xl font-extrabold tracking-tight">{title}</CardHeading>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-pretty text-brand-surface-muted">{description}</p>
-                <LinkButton href={webDevelopment ? "/services/web-development" : "/services"} variant="cta" className="mt-5 rounded-full">
-                  {webDevelopment ? "Explore web development" : "Explore services"} <ArrowUpRight aria-hidden="true" />
-                </LinkButton>
-              </div>
-            ))}
-          </div> : null}
-
-        </div>
-        </> : null}
+              ) : null}
+            </div>
+          </>
+        ) : null}
       </div>
     </section>
   );

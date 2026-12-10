@@ -13,7 +13,6 @@ import {
   SERVICE_MENU_ICONS,
 } from "@/constants/service-menu.constant";
 
-
 import type { ServiceNavEntry } from "@/types/content.type";
 
 type ServiceFilter = (typeof SERVICE_NAVIGATION_FILTERS)[number]["id"];
@@ -62,7 +61,9 @@ export function ServiceMenu({ entries }: { entries: ServiceNavEntry[] }) {
         </p>
         <ul id="navigation-service-list" className="grid gap-2">
           {services.map(({ id, slug, shortTitle, menuDescription }) => {
-            const Icon = SERVICE_MENU_ICONS[slug as keyof typeof SERVICE_MENU_ICONS] ?? SERVICE_FILTER_ICONS.all;
+            const Icon =
+              SERVICE_MENU_ICONS[slug as keyof typeof SERVICE_MENU_ICONS] ??
+              SERVICE_FILTER_ICONS.all;
             return (
               <li key={id}>
                 <NavigationMenuLink

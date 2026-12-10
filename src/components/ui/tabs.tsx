@@ -29,7 +29,8 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-muted",
         line: "gap-1 bg-transparent",
-        navigation: "h-auto flex-wrap gap-x-1 gap-y-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto",
+        navigation:
+          "h-auto flex-wrap gap-x-1 gap-y-2 bg-transparent p-0 group-data-horizontal/tabs:h-auto",
       },
     },
     defaultVariants: {

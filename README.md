@@ -1,45 +1,85 @@
-# Zentonest
+<p align="center">
+  <img src="public/images/logo.png" width="280" alt="ZentoNest logo" />
+</p>
 
-Frontend application built with **vinext**, **Vite**, **Cloudflare Workers**, **Tailwind CSS v4**, and **shadcn/ui** (`base-nova`).
+# ZentoNest
 
-## Scripts
+ZentoNest is a software design and development studio website with an admin workspace for publishing case studies, managing services and industry cards, and reviewing project inquiries.
 
-- `npm run dev` — Start local Vite dev server
-- `npm run build` — Build for production
-- `npm run start` — Preview production build
-- `npm run typecheck` — Run TypeScript type checking
-- `npm run lint` — Run vinext linter
-- `npm run format` — Format codebase with Prettier
-- `npm run deploy` — Deploy to Cloudflare Workers
+| Surface | What it does |
+| --- | --- |
+| Public website | Presents the studio, its services, industries and case studies. The contact form sends briefs to the admin inbox. |
+| Studio dashboard | Manages Case Studies, Services, Industries, Inquiries, the Studio Pipeline and a private Media Library. |
+| Editorial workflow | Saves drafts, publishes entries and uploads cover images. The original catalog ships as a D1 data migration with its existing URLs. |
 
+## Stack
 
-## Studio admin
+- **Application** React, TypeScript, vinext App Router and Vite
+- **Design system** Tailwind CSS v4, shadcn/ui Base Nova and Lucide
+- **Data and storage** Cloudflare D1 with Drizzle, private R2 buckets and a Workers Response Store
+- **Authentication** Email and password, scrypt in a private Durable Object, revocable sessions and Cloudflare Email Service for recovery
 
-`/login` opens the studio workspace at `/dashboard`. Projects are internal pipeline records. The public contact form creates inquiries. The media library stores images and PDFs up to 5 MB in a private R2 bucket. Sign-in uses a single studio access key and a revocable eight-hour session.
+## Run locally
 
-### Local Workers setup
-
-Use Node.js 22.23 or a newer version supported by the installed Cloudflare CLI.
-
-Create an ignored `.dev.vars` file with `ADMIN_ACCESS_KEY` set to a random value of at least 32 characters. The following command creates it with restricted permissions and preserves an existing file.
+Use a Node.js release supported by the Cloudflare CLI, such as Node.js 22.23.5, and install dependencies with the npm lockfile.
 
 ```sh
-node --input-type=module -e 'import { writeFileSync } from "node:fs"; import { randomBytes } from "node:crypto"; writeFileSync(".dev.vars", "ADMIN_ACCESS_KEY=" + randomBytes(32).toString("hex") + "\n", { flag: "wx", mode: 0o600 });'
+npm ci
+export ZENTONEST_D1_ID=00000000-0000-4000-8000-000000000001
+npx cf workers types
+npx cf d1 migrations apply "$ZENTONEST_D1_ID" --local --dir migrations
+npm run db:seed
 ```
 
-Use a fixed UUID for the D1 emulator. Keep the same value when applying migrations and starting Vite so both commands use the same database.
+Create a private `.env.local-admin` file, set `ADMIN_EMAIL` to a local test address and use a password of 15–128 characters for `ADMIN_PASSWORD`. You can generate the values without printing the password.
 
 ```sh
-export ZENTONEST_D1_ID=00000000-0000-4000-8000-000000000001
-npx cf d1 migrations apply "$ZENTONEST_D1_ID" --local --dir migrations
+node --input-type=module -e 'import { randomBytes } from "node:crypto"; import { writeFileSync } from "node:fs"; writeFileSync(".env.local-admin", "ADMIN_EMAIL=admin@zentonest.example\nADMIN_PASSWORD=" + randomBytes(24).toString("base64url") + "\n", { flag: "wx", mode: 0o600 });'
+npm run admin:create -- --local
 npm run dev
 ```
 
-Open `/login` and enter the local access key. After changing the Drizzle schema, generate a migration with `npm run db:generate -- --name=<description>`, then apply it using Cloudflare's migration command above. After a clean install, run `npx cf workers types` before standalone type checking.
+Open [the public site](http://localhost:5173) or [studio sign-in](http://localhost:5173/login). The local Workers runtime saves password-reset emails to temporary files and reports their paths in the dev server log. Use the link from the simulated email to test the reset flow. Keep `ZENTONEST_APP_ORIGIN` aligned with your dev server if you change its port.
 
-### Production Workers setup
+The catalog migration installs the existing published content. `npm run db:seed` adds local demo projects and inquiries and preserves any edits when rerun.
 
-1. Sign in to Cloudflare. Create or select the `zentonest-studio` D1 database and export its database UUID as `ZENTONEST_D1_ID` in the build and deployment environment.
-2. Apply migrations with `npx cf d1 migrations apply "$ZENTONEST_D1_ID" --dir migrations`. Ensure R2 is enabled and the private `zentonest-studio-media` bucket is available. Keep its public URL disabled.
-3. Set `ADMIN_ACCESS_KEY` in the `zentonest` Worker's **Settings → Variables and Secrets** as a Secret, using a fresh random value. For a first deployment, Cloudflare CLI also accepts an ignored secrets file with `cf deploy --prebuilt --mode production --secrets-file <path>` after building. The D1 and R2 bindings use the Worker's resource permissions.
-4. Deploy the existing response-store Worker if the account has not been set up for it yet, then deploy the app using `npm run deploy`. Verify sign-in, contact submission and media download on the deployed origin.
+## Publish website content
+
+1. Sign in and choose **Case Studies**, **Services** or **Industries** from the sidebar.
+2. Enter a title, choose a unique URL slug and save a draft. Slugs remain fixed after creation so published links keep working.
+3. Complete the publishing fields. Case studies need a cover image with alt text. Images may be JPEG, PNG, WebP, AVIF or GIF and up to 5 MB.
+4. Set visibility to **Published** and save. Return it to **Draft** to take it off the public site. Lower display order values appear first.
+
+Case studies use structured sections for the brief, audience, challenges, features, scope, tools and results. Services update the home page, public directory, detail page and site navigation. Industry cards can appear in the industry grid, education cards or featured section. The Media Library is for private downloads, while published covers are served through the site.
+
+## Deploy to Cloudflare
+
+Provision a private `zentonest-studio-media` bucket, a private `zentonest-content-media` bucket, and the `zentonest-response-store-cache-bodies` cache bucket. Enable Cloudflare Email Sending for the sender domain and verify the admin destination if the account restricts delivery to verified recipients.
+
+| Variable | Use |
+| --- | --- |
+| `ZENTONEST_D1_ID` | UUID of the deployed `zentonest-studio` D1 database |
+| `ZENTONEST_APP_ORIGIN` | Canonical HTTPS origin for password-reset links and the Worker’s custom domain |
+| `ZENTONEST_RESET_FROM` | Sender address on the Cloudflare Email Sending domain |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL for public page metadata |
+
+Sign in with `npx cf auth login` and export the production variables above. Store `ADMIN_EMAIL` and `ADMIN_PASSWORD` for initial account creation in a private ignored file such as `.env.production-admin`. Admin passwords are hashed before writing to D1. The provisioning file is needed only to create the account, and rerunning the command preserves its existing password. Password resets invalidate earlier sessions.
+
+```sh
+npx cf d1 migrations apply "$ZENTONEST_D1_ID" --dir migrations
+npm run admin:create -- --remote --env-file .env.production-admin
+npm run build
+npm run deploy:password
+npm run deploy:response-store
+npm run deploy -- --skip-build
+```
+
+## Verification
+
+| Command | Purpose |
+| --- | --- |
+| `npm run format:check` | Check formatting |
+| `npm run typecheck` | Check strict TypeScript |
+| `npm run lint` | Run the project lint rules |
+| `npm run build` | Build the application and auxiliary Workers |
+| `npm run db:generate -- --name=<description>` | Generate a Drizzle migration after a schema change |

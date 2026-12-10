@@ -53,16 +53,12 @@
       "indexes": {
         "admins_email_unique": {
           "name": "admins_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         },
         "admins_reset_token_hash_unique": {
           "name": "admins_reset_token_hash_unique",
-          "columns": [
-            "reset_token_hash"
-          ],
+          "columns": ["reset_token_hash"],
           "isUnique": true
         }
       },
@@ -128,17 +124,12 @@
       "indexes": {
         "inquiries_created_idx": {
           "name": "inquiries_created_idx",
-          "columns": [
-            "created_at",
-            "id"
-          ],
+          "columns": ["created_at", "id"],
           "isUnique": false
         },
         "inquiries_status_idx": {
           "name": "inquiries_status_idx",
-          "columns": [
-            "status"
-          ],
+          "columns": ["status"],
           "isUnique": false
         }
       },
@@ -197,10 +188,7 @@
       "indexes": {
         "projects_updated_idx": {
           "name": "projects_updated_idx",
-          "columns": [
-            "updated_at",
-            "id"
-          ],
+          "columns": ["updated_at", "id"],
           "isUnique": false
         }
       },
@@ -244,9 +232,7 @@
       "indexes": {
         "sessions_expiry_idx": {
           "name": "sessions_expiry_idx",
-          "columns": [
-            "expires_at"
-          ],
+          "columns": ["expires_at"],
           "isUnique": false
         }
       },
@@ -254,13 +240,9 @@
         "admin_sessions_admin_id_admins_id_fk": {
           "name": "admin_sessions_admin_id_admins_id_fk",
           "tableFrom": "admin_sessions",
-          "columnsFrom": [
-            "admin_id"
-          ],
+          "columnsFrom": ["admin_id"],
           "tableTo": "admins",
-          "columnsTo": [
-            "id"
-          ],
+          "columnsTo": ["id"],
           "onUpdate": "no action",
           "onDelete": "cascade"
         }
@@ -346,19 +328,14 @@
       "indexes": {
         "site_content_image_idx": {
           "name": "site_content_image_idx",
-          "columns": [
-            "image_key"
-          ],
+          "columns": ["image_key"],
           "isUnique": true
         }
       },
       "foreignKeys": {},
       "compositePrimaryKeys": {
         "site_content_kind_slug_pk": {
-          "columns": [
-            "kind",
-            "slug"
-          ],
+          "columns": ["kind", "slug"],
           "name": "site_content_kind_slug_pk"
         }
       },

@@ -29,7 +29,7 @@ if (
   );
 }
 
-loadEnvFile(values["env-file"] ?? ".dev.vars");
+loadEnvFile(values["env-file"] ?? ".env.local-admin");
 const email = adminEmailSchema.safeParse(process.env.ADMIN_EMAIL);
 const password = adminPasswordSchema.safeParse(process.env.ADMIN_PASSWORD);
 const databaseId = process.env.ZENTONEST_D1_ID;
@@ -82,7 +82,9 @@ try {
     throw new Error(
       "Cloudflare D1 account creation failed. Check the database ID, migrations and account access.",
     );
-  const response = JSON.parse(result.stdout) as { results?: { rows?: unknown[] } }[];
+  const response = JSON.parse(result.stdout) as {
+    results?: { rows?: unknown[] };
+  }[];
   console.log(
     response.some((entry) => entry.results?.rows?.length)
       ? "Admin account created."

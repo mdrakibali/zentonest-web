@@ -8,7 +8,6 @@ import { ProjectInquiry } from "@/components/main/project-inquiry";
 import { getPublicCaseStudies } from "@/services/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
 
-
 type CaseStudyPageProps = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: CaseStudyPageProps) {
@@ -33,7 +32,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   if (!study) notFound();
 
-  const nextStudy = studies.length > 1 ? studies[(studies.indexOf(study) + 1) % studies.length] : null;
+  const nextStudy =
+    studies.length > 1
+      ? studies[(studies.indexOf(study) + 1) % studies.length]
+      : null;
 
   return (
     <main>

@@ -16,10 +16,13 @@ import {
 } from "@/components/ui/sheet";
 import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
 
-
 import type { ServiceNavEntry } from "@/types/content.type";
 
-export function MobileNavigation({ services }: { services: ServiceNavEntry[] }) {
+export function MobileNavigation({
+  services,
+}: {
+  services: ServiceNavEntry[];
+}) {
   const pathname = usePathname();
 
   return (

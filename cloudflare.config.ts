@@ -4,6 +4,22 @@ import { createWorkersResponseStoreServiceBindingConfig } from "@vinext/cloudfla
 const resetSender =
   process.env.ZENTONEST_RESET_FROM ?? "studio@zentonest.example";
 
+const appOrigin = process.env.ZENTONEST_APP_ORIGIN;
+const appDomain =
+  appOrigin && new URL(appOrigin).protocol === "https:"
+    ? new URL(appOrigin).hostname
+    : undefined;
+
+export const adminPasswordWorker = defineWorker({
+  name: "zentonest-password",
+  entrypoint: "./src/workers/admin-password.worker.ts",
+  compatibilityDate: "2026-12-03",
+  workersDev: false,
+  exports: {
+    AdminPasswordHasher: { type: "durable-object", storage: "sqlite" },
+  },
+});
+
 const responseStore = await createWorkersResponseStoreServiceBindingConfig({
   worker: {
     name: "zentonest-response-store",
@@ -19,6 +35,7 @@ export default defineConfig({
   worker: defineWorker({
     ...responseStore.applicationWorker,
     name: "zentonest",
+    domains: appDomain ? [appDomain] : undefined,
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-03",
     compatibilityFlags: ["nodejs_compat"],
@@ -41,9 +58,11 @@ export default defineConfig({
         allowedSenderAddresses: [resetSender],
       }),
       RESET_FROM: bindings.text(resetSender),
-      APP_ORIGIN: bindings.text(
-        process.env.ZENTONEST_APP_ORIGIN ?? "http://localhost:5173",
-      ),
+      APP_ORIGIN: bindings.text(appOrigin ?? "http://localhost:5173"),
+      PASSWORD_HASHER: bindings.durableObject({
+        worker: adminPasswordWorker,
+        exportName: "AdminPasswordHasher",
+      }),
       LOGIN_LIMIT: bindings.rateLimit({
         namespace: "1001",
         simple: { limit: 5, period: 60 },

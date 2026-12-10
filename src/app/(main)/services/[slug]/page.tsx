@@ -77,20 +77,22 @@ export default async function ServicePage({ params }: ServicePageProps) {
             Explore other services
           </h2>
           <ul className="mt-2 divide-y divide-border">
-            {services.filter((item) => item.slug !== slug).map((item) => (
-              <li key={item.id}>
-                <Link
-                  href={`/services/${item.slug}`}
-                  className="flex items-center justify-between gap-2 py-2.5 text-sm font-semibold text-link hover:underline"
-                >
-                  {item.shortTitle}{" "}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                  />
-                </Link>
-              </li>
-            ))}
+            {services
+              .filter((item) => item.slug !== slug)
+              .map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={`/services/${item.slug}`}
+                    className="flex items-center justify-between gap-2 py-2.5 text-sm font-semibold text-link hover:underline"
+                  >
+                    {item.shortTitle}{" "}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    />
+                  </Link>
+                </li>
+              ))}
           </ul>
         </aside>
       </div>

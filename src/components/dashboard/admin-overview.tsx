@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FolderKanban, Images, Inbox } from "lucide-react";
+import { ArrowUpRight, FilePenLine, Images, Inbox, Wrench } from "lucide-react";
 
 import { AdminHeading } from "@/components/dashboard/admin-heading";
 import { LinkButton } from "@/components/ui/button";
@@ -12,25 +12,34 @@ import {
 } from "@/components/ui/card";
 
 type AdminOverviewProps = {
-  projects: number;
+  caseStudies: number;
+  services: number;
   inquiries: number;
   media: number | string;
   latest: { id: string; name: string; subject: string }[];
 };
 
 export function AdminOverview({
-  projects,
+  caseStudies,
+  services,
   inquiries,
   media,
   latest,
 }: AdminOverviewProps) {
   const sections = [
     {
-      label: "Projects",
-      count: projects,
-      description: "Projects in the studio pipeline",
-      href: "/dashboard/projects",
-      icon: FolderKanban,
+      label: "Case Studies",
+      count: caseStudies,
+      description: "Published and draft studies",
+      href: "/dashboard/content/case-studies",
+      icon: FilePenLine,
+    },
+    {
+      label: "Services",
+      count: services,
+      description: "Published and draft services",
+      href: "/dashboard/content/services",
+      icon: Wrench,
     },
     {
       label: "New inquiries",
@@ -52,22 +61,20 @@ export function AdminOverview({
     <>
       <AdminHeading
         title="Overview"
-        description="Manage the studio’s project pipeline, incoming briefs and media library."
+        description="Manage case studies, services, incoming briefs and media."
       />
       <section className="mb-5 flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-brand-surface p-5 text-brand-surface-foreground sm:p-7">
         <div>
-          <h2 className="text-xl font-extrabold sm:text-2xl">
-            Project pipeline
-          </h2>
+          <h2 className="text-xl font-extrabold sm:text-2xl">Case Studies</h2>
           <p className="mt-1 text-sm text-brand-surface-muted">
-            Start a project and track it through delivery.
+            Write a case study and publish it when it’s ready.
           </p>
         </div>
-        <LinkButton href="/dashboard/projects/new" variant="cta">
-          New project <ArrowUpRight data-icon="inline-end" />
+        <LinkButton href="/dashboard/content/case-studies/new" variant="cta">
+          New case study <ArrowUpRight data-icon="inline-end" />
         </LinkButton>
       </section>
-      <div className="mb-5 grid gap-3 sm:grid-cols-3">
+      <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {sections.map(({ label, description, href, count, icon: Icon }) => (
           <Card key={href}>
             <CardHeader>

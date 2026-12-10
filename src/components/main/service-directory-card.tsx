@@ -2,15 +2,9 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-
-
 import type { PublicService } from "@/types/content.type";
 
-export function ServiceDirectoryCard({
-  service,
-}: {
-  service: PublicService;
-}) {
+export function ServiceDirectoryCard({ service }: { service: PublicService }) {
   return (
     <li>
       <Link

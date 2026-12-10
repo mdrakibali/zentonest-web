@@ -1,4 +1,11 @@
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  index,
+  integer,
+  primaryKey,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
 
 import {
   INQUIRY_STATUSES,
@@ -59,18 +66,22 @@ export const sessions = sqliteTable(
   (table) => [index("sessions_expiry_idx").on(table.expiresAt)],
 );
 
-export const siteContent = sqliteTable("site_content", {
-  kind: text({ enum: CONTENT_KINDS }).notNull(),
-  slug: text().notNull(),
-  title: text().notNull(),
-  status: text({ enum: CONTENT_STATUSES }).notNull(),
-  position: integer().notNull(),
-  imageKey: text("image_key"),
-  imageAlt: text("image_alt").notNull(),
-  imagePath: text("image_path"),
-  revision: text().notNull(),
-  data: text({ mode: "json" }).$type<ContentEntry["data"]>().notNull(),
-}, (table) => [
-  primaryKey({ columns: [table.kind, table.slug] }),
-  uniqueIndex("site_content_image_idx").on(table.imageKey),
-]);
+export const siteContent = sqliteTable(
+  "site_content",
+  {
+    kind: text({ enum: CONTENT_KINDS }).notNull(),
+    slug: text().notNull(),
+    title: text().notNull(),
+    status: text({ enum: CONTENT_STATUSES }).notNull(),
+    position: integer().notNull(),
+    imageKey: text("image_key"),
+    imageAlt: text("image_alt").notNull(),
+    imagePath: text("image_path"),
+    revision: text().notNull(),
+    data: text({ mode: "json" }).$type<ContentEntry["data"]>().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.kind, table.slug] }),
+    uniqueIndex("site_content_image_idx").on(table.imageKey),
+  ],
+);

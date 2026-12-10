@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 
-
 import type { ServiceNavEntry } from "@/types/content.type";
 
 export function HomeHero({ services }: { services: ServiceNavEntry[] }) {

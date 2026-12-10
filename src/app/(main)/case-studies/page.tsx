@@ -11,7 +11,16 @@ export const metadata = pageMetadata({
 });
 
 export default async function CaseStudiesPage() {
-  const studies = (await getPublicCaseStudies()).map(({ id, title, category, format, summary, image }) => ({ id, title, category, format, summary, image }));
+  const studies = (await getPublicCaseStudies()).map(
+    ({ id, title, category, format, summary, image }) => ({
+      id,
+      title,
+      category,
+      format,
+      summary,
+      image,
+    }),
+  );
   return (
     <main className="bg-background pb-12 sm:pb-20">
       <div className="border-b border-border bg-secondary px-4 py-12 sm:px-5 sm:py-17">

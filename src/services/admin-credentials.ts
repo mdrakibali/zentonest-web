@@ -4,7 +4,7 @@ import { and, eq, gt } from "drizzle-orm";
 
 import { studioDb } from "@/db/client";
 import { admins } from "@/db/schema";
-import { hashAdminPassword, verifyAdminPassword } from "@/lib/admin-password";
+import type { AdminPasswordHasher } from "@/workers/admin-password.worker";
 
 const resetLifetimeMs = 30 * 60 * 1000;
 
@@ -14,6 +14,12 @@ export function newAdminToken() {
 
 export function hashAdminToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
+}
+
+function passwordHasher(key: string) {
+  return env.PASSWORD_HASHER.getByName(
+    key,
+  ) as DurableObjectStub<AdminPasswordHasher>;
 }
 
 export async function authenticateAdmin(email: string, password: string) {
@@ -27,7 +33,10 @@ export async function authenticateAdmin(email: string, password: string) {
     .where(eq(admins.email, email))
     .limit(1);
 
-  const valid = await verifyAdminPassword(password, admin?.passwordHash);
+  const valid = await passwordHasher(hashAdminToken(email)).verifyPassword(
+    password,
+    admin?.passwordHash,
+  );
   return admin && valid
     ? { id: admin.id, credentialVersion: admin.credentialVersion }
     : null;
@@ -88,7 +97,9 @@ export async function resetAdminPassword(token: string, password: string) {
     .limit(1);
   if (!candidate) return false;
 
-  const passwordHash = await hashAdminPassword(password);
+  const passwordHash = await passwordHasher(candidate.id).hashPassword(
+    password,
+  );
   const [updated] = await db
     .update(admins)
     .set({

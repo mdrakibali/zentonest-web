@@ -1,7 +1,14 @@
 import type { z } from "zod";
 
-import type { CONTENT_KINDS, CONTENT_STATUSES } from "@/constants/content.constant";
-import type { caseStudyFieldsSchema, serviceFieldsSchema, industryFieldsSchema } from "@/validators/content.validator";
+import type {
+  CONTENT_KINDS,
+  CONTENT_STATUSES,
+} from "@/constants/content.constant";
+import type {
+  caseStudyFieldsSchema,
+  serviceFieldsSchema,
+  industryFieldsSchema,
+} from "@/validators/content.validator";
 
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
@@ -26,11 +33,17 @@ type ContentPayload =
   | { kind: "industries"; data: IndustryFields };
 
 export type ContentEntry = EntryFields & ContentPayload;
-export type ContentEntryOf<K extends ContentKind> = Extract<ContentEntry, { kind: K }>;
+export type ContentEntryOf<K extends ContentKind> = Extract<
+  ContentEntry,
+  { kind: K }
+>;
 export type PublicService = ServiceFields & {
   id: string;
   slug: string;
   title: string;
   image: { src: string; alt: string };
 };
-export type ServiceNavEntry = Pick<PublicService, "id" | "slug" | "group" | "shortTitle" | "menuDescription">;
+export type ServiceNavEntry = Pick<
+  PublicService,
+  "id" | "slug" | "group" | "shortTitle" | "menuDescription"
+>;

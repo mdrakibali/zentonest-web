@@ -8,7 +8,11 @@ import { PROJECT_STAGES } from "@/constants/project-process.constant";
 
 import { getServiceNavigation } from "@/services/site-content";
 
-export async function HomeAbout({ standalone = false }: { standalone?: boolean }) {
+export async function HomeAbout({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
   const services = await getServiceNavigation();
 
   return (

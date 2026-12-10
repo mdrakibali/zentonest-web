@@ -84,7 +84,7 @@ export function CaseStudyContent({
         className="scroll-mt-8 border-t border-border pt-7"
       >
         <h2 className="text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
-          Proposed tech stack
+          Technology
         </h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           {stack.map(({ label, tools }) => (
@@ -104,7 +104,7 @@ export function CaseStudyContent({
       >
         <Flag aria-hidden="true" className="mb-3 size-5" />
         <h2 className="text-xl font-extrabold tracking-tight sm:text-2xl">
-          How we’d measure success
+          Results and validation
         </h2>
         <p className="mt-2 max-w-prose leading-relaxed">{validation}</p>
       </section>

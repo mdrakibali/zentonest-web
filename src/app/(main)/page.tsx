@@ -8,7 +8,10 @@ import { HomeServices } from "@/components/main/home-services";
 import { HomeTechStack } from "@/components/main/home-tech-stack";
 import { pageMetadata } from "@/lib/page-metadata";
 
-import { getPublicCaseStudies, getPublicServices } from "@/services/site-content";
+import {
+  getPublicCaseStudies,
+  getPublicServices,
+} from "@/services/site-content";
 
 export const metadata = pageMetadata({
   title: "Software Design & Development Studio",
@@ -22,7 +25,10 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [services, studies] = await Promise.all([getPublicServices(), getPublicCaseStudies()]);
+  const [services, studies] = await Promise.all([
+    getPublicServices(),
+    getPublicCaseStudies(),
+  ]);
   const featured = studies.filter((study) => study.featured);
   return (
     <main>

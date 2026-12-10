@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
 import { studioDb } from "@/db/client";
-import { inquiries, projects } from "@/db/schema";
+import { inquiries, projects, siteContent } from "@/db/schema";
 import {
   STUDIO_PAGE_SIZE,
   PROJECTS_CACHE_TAG,
@@ -21,15 +21,6 @@ const readProjects = unstable_cache(
       .offset((page - 1) * STUDIO_PAGE_SIZE);
   },
   ["studio-projects"],
-  { tags: [PROJECTS_CACHE_TAG], revalidate: 60 },
-);
-
-const countProjects = unstable_cache(
-  async () => {
-    const [row] = await studioDb().select({ total: count() }).from(projects);
-    return row.total;
-  },
-  ["studio-project-count"],
   { tags: [PROJECTS_CACHE_TAG], revalidate: 60 },
 );
 
@@ -85,8 +76,11 @@ export const getMedia = cache(async (cursor?: string) => {
 
 export const getOverview = cache(async () => {
   await requireAdmin();
-  const [projectCount, [newInquiries], latest, media] = await Promise.all([
-    countProjects(),
+  const [contentCounts, [newInquiries], latest, media] = await Promise.all([
+    studioDb()
+      .select({ kind: siteContent.kind, total: count() })
+      .from(siteContent)
+      .groupBy(siteContent.kind),
     studioDb()
       .select({ total: count() })
       .from(inquiries)
@@ -95,7 +89,9 @@ export const getOverview = cache(async () => {
     getMedia(),
   ]);
   return {
-    projects: projectCount,
+    caseStudies:
+      contentCounts.find(({ kind }) => kind === "case-studies")?.total ?? 0,
+    services: contentCounts.find(({ kind }) => kind === "services")?.total ?? 0,
     inquiries: newInquiries.total,
     media: media.truncated ? `${media.objects.length}+` : media.objects.length,
     latest: latest.slice(0, 5),

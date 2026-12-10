@@ -4,7 +4,11 @@ import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { LinkButton } from "@/components/ui/button";
 import type { CaseStudy } from "@/types/case-study.type";
 
-export function HomeCaseStudies({ studies }: { studies: readonly CaseStudy[] }) {
+export function HomeCaseStudies({
+  studies,
+}: {
+  studies: readonly CaseStudy[];
+}) {
   return (
     <section
       id="case-studies"
