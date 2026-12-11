@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { buildPasswordResetEmail } from "../src/lib/admin-reset-email.ts";
+
 import {
   addDaysToIso,
   formatBookingDateLabel,
@@ -111,4 +113,20 @@ test("Zod schemas reject invalid inputs and accept valid submissions", () => {
     githubUrl: "",
   });
   assert.equal(badSettings.success, false);
+});
+
+test("buildPasswordResetEmail produces plain text and escaped HTML", () => {
+  const email = buildPasswordResetEmail({
+    resetUrl: "https://zentonest.com/reset-password#abcd&foo=<tag>",
+    recipientEmail: "admin+test@zentonest.com",
+    expiresMinutes: 30,
+  });
+
+  assert.equal(email.subject, "Reset your ZentoNest admin password");
+  assert.match(email.text, /30 minutes/);
+  assert.match(email.text, /https:\/\/zentonest\.com\/reset-password#abcd/);
+  assert.match(email.html, /Reset password/);
+  assert.match(email.html, /admin\+test@zentonest\.com/);
+  assert.ok(!email.html.includes("<tag>"));
+  assert.ok(email.html.includes("&lt;tag&gt;"));
 });

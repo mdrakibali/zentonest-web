@@ -5,6 +5,7 @@ import { and, eq, gt } from "drizzle-orm";
 import { ADMIN_RESET_TTL_MS } from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { admins } from "@/db/schema";
+import { buildPasswordResetEmail } from "@/lib/admin-reset-email";
 import type { AdminPasswordHasher } from "@/workers/admin-password.worker";
 
 export function newAdminToken() {
@@ -65,12 +66,17 @@ export async function sendAdminPasswordReset(email: string) {
 
   const link = new URL("/reset-password", origin);
   link.hash = token;
+  const emailContent = buildPasswordResetEmail({
+    resetUrl: link.href,
+    recipientEmail: admin.email,
+    expiresMinutes: ADMIN_RESET_TTL_MS / 60_000,
+  });
+
   try {
     await env.RESET_EMAIL.send({
       from: { email: env.RESET_FROM, name: "ZentoNest Studio" },
       to: admin.email,
-      subject: "Reset your ZentoNest admin password",
-      text: `Open this link to reset your ZentoNest admin password. It expires in 30 minutes.\n\n${link.href}\n\nIf you did not request a reset, you can ignore this email.`,
+      ...emailContent,
     });
   } catch {
     await db

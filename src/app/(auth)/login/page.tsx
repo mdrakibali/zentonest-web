@@ -22,6 +22,7 @@ export default async function LoginPage({
 
   return (
     <AdminAuthCard
+      badge="Admin Workspace"
       title="Studio sign-in"
       description="Sign in to manage the ZentoNest workspace."
       backHref="/"

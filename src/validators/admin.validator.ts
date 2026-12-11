@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+import {
+  ADMIN_PASSWORD_MAX_LENGTH,
+  ADMIN_PASSWORD_MIN_LENGTH,
+  ADMIN_TOKEN_PATTERN,
+} from "@/constants/admin.constant";
+
 export const adminEmailSchema = z
   .string()
   .trim()
@@ -11,25 +17,37 @@ export const adminEmailSchema = z
 export const adminPasswordSchema = z
   .string()
   .min(1, "Please enter a new password.")
-  .min(15, "Use at least 15 characters.")
-  .max(128, "Password must be 128 characters or fewer.");
+  .min(
+    ADMIN_PASSWORD_MIN_LENGTH,
+    `Use at least ${ADMIN_PASSWORD_MIN_LENGTH} characters.`,
+  )
+  .max(
+    ADMIN_PASSWORD_MAX_LENGTH,
+    `Password must be ${ADMIN_PASSWORD_MAX_LENGTH} characters or fewer.`,
+  );
 
 export const signInSchema = z.object({
   email: adminEmailSchema,
   password: z
     .string()
     .min(1, "Please enter your password.")
-    .max(128, "Password must be 128 characters or fewer."),
+    .max(
+      ADMIN_PASSWORD_MAX_LENGTH,
+      `Password must be ${ADMIN_PASSWORD_MAX_LENGTH} characters or fewer.`,
+    ),
 });
 
 export const resetPasswordSchema = z
   .object({
-    token: z.string().regex(/^[a-f0-9]{64}$/),
+    token: z.string().regex(ADMIN_TOKEN_PATTERN),
     password: adminPasswordSchema,
     confirmation: z
       .string()
       .min(1, "Please confirm your new password.")
-      .max(128, "Password must be 128 characters or fewer."),
+      .max(
+        ADMIN_PASSWORD_MAX_LENGTH,
+        `Password must be ${ADMIN_PASSWORD_MAX_LENGTH} characters or fewer.`,
+      ),
   })
   .refine((value) => value.password === value.confirmation, {
     path: ["confirmation"],

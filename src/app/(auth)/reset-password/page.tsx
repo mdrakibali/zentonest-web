@@ -12,8 +12,9 @@ export const metadata: Metadata = {
 export default function ResetPasswordPage() {
   return (
     <AdminAuthCard
+      badge="New Credentials"
       title="Reset your password"
-      description="Choose a new password for your studio account."
+      description="Choose a strong new password for your studio admin account."
       backHref="/login"
       backLabel="Back to sign-in"
     >

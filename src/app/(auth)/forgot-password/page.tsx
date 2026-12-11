@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 export default function ForgotPasswordPage() {
   return (
     <AdminAuthCard
+      badge="Account Recovery"
       title="Forgot password?"
-      description="Enter your studio email address to request a reset link."
+      description="Enter your studio email address to request a one-time reset link."
       backHref="/login"
       backLabel="Back to sign-in"
     >
