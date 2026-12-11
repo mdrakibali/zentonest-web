@@ -18,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ADMIN_OVERVIEW_CONTENT_SECTIONS } from "@/constants/admin.constant";
 
 type AdminOverviewProps = {
   caseStudies: number;
@@ -34,29 +35,11 @@ export function AdminOverview({
   inquiries,
   latest,
 }: AdminOverviewProps) {
-  const sections = [
-    {
-      title: "Case Studies",
-      count: caseStudies,
-      href: "/dashboard/content/case-studies",
-      image: "/images/case-study-stockroom.webp",
-      caption: "Portfolio and project stories",
-    },
-    {
-      title: "Services",
-      count: services,
-      href: "/dashboard/content/services",
-      image: "/images/service-web-development.webp",
-      caption: "Offerings and service pages",
-    },
-    {
-      title: "Industries",
-      count: industries,
-      href: "/dashboard/content/industries",
-      image: "/images/about-studio.webp",
-      caption: "Industry cards and logos",
-    },
-  ];
+  const countsBySection = {
+    caseStudies,
+    services,
+    industries,
+  } as const;
 
   return (
     <>
@@ -77,39 +60,44 @@ export function AdminOverview({
           Website content
         </h2>
         <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-          {sections.map(({ title, count, href, image, caption }) => (
-            <li key={href} className="min-w-0">
-              <Link
-                href={href}
-                className="group block h-full overflow-hidden rounded-2xl border bg-card text-card-foreground transition-colors hover:border-link/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <div className="relative aspect-[2.4/1] overflow-hidden bg-secondary">
-                  <Image
-                    src={image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 400px, (min-width: 640px) 30vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between gap-3 p-4">
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-heading">{title}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {caption}
-                    </p>
-                  </div>
-                  <Badge
-                    variant="secondary"
-                    className="tabular-nums"
-                    aria-label={`${count} entries`}
+          {ADMIN_OVERVIEW_CONTENT_SECTIONS.map(
+            ({ key, title, href, image, caption }) => {
+              const count = countsBySection[key];
+              return (
+                <li key={href} className="min-w-0">
+                  <Link
+                    href={href}
+                    className="group block h-full overflow-hidden rounded-2xl border bg-card text-card-foreground transition-colors hover:border-link/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
-                    {count}
-                  </Badge>
-                </div>
-              </Link>
-            </li>
-          ))}
+                    <div className="relative aspect-[2.4/1] overflow-hidden bg-secondary">
+                      <Image
+                        src={image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1280px) 400px, (min-width: 640px) 30vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3 p-4">
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-heading">{title}</h3>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {caption}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="secondary"
+                        className="tabular-nums"
+                        aria-label={`${count} entries`}
+                      >
+                        {count}
+                      </Badge>
+                    </div>
+                  </Link>
+                </li>
+              );
+            },
+          )}
         </ul>
       </section>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">

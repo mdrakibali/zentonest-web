@@ -4,6 +4,7 @@ import { ClipboardList, CodeXml, Lightbulb, Rocket } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 
+import { MOTION_EASE } from "@/constants/motion.constant";
 import { PROCESS_STEPS } from "@/constants/project-process.constant";
 
 const processIcons = {
@@ -12,8 +13,6 @@ const processIcons = {
   development: CodeXml,
   launch: Rocket,
 } as const;
-
-const PROCESS_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ProcessTimeline() {
   const shouldReduceMotion = useReducedMotion();
@@ -25,7 +24,7 @@ export function ProcessTimeline() {
         initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }}
         whileInView={shouldReduceMotion ? undefined : { scaleX: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.75, delay: 0.1, ease: PROCESS_EASE }}
+        transition={{ duration: 0.75, delay: 0.1, ease: MOTION_EASE }}
         className="pointer-events-none hidden origin-left border-t border-dashed border-ring/45 md:absolute md:inset-x-[12.5%] md:top-7 md:block"
       />
 
@@ -55,7 +54,7 @@ export function ProcessTimeline() {
                 visible: {
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.55, ease: PROCESS_EASE },
+                  transition: { duration: 0.55, ease: MOTION_EASE },
                 },
               }}
               className="relative grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-x-4 before:absolute before:start-7 before:top-14 before:-bottom-6 before:border-s before:border-dashed before:border-ring/40 last:before:hidden md:flex md:flex-col md:items-center md:px-3 md:text-center md:before:hidden lg:px-5"

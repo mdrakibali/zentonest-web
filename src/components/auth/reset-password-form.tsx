@@ -9,6 +9,7 @@ import { FormInput } from "@/components/shared/common/form-input";
 import { StudioFeedback } from "@/components/shared/studio-fields";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
+import { RESET_PASSWORD_FIELDS } from "@/constants/admin.constant";
 import type {
   ResetPasswordInputs,
   StudioActionState,
@@ -17,23 +18,6 @@ import type {
 const RESET_INITIAL_STATE: StudioActionState<ResetPasswordInputs> = {
   success: false,
 };
-
-const passwordFields: {
-  name: keyof ResetPasswordInputs;
-  label: string;
-  placeholder: string;
-}[] = [
-  {
-    name: "password",
-    label: "New password",
-    placeholder: "Create a strong password",
-  },
-  {
-    name: "confirmation",
-    label: "Confirm new password",
-    placeholder: "Re-enter your new password",
-  },
-];
 
 export function ResetPasswordForm() {
   const [state, action, pending] = useActionState(
@@ -50,7 +34,7 @@ export function ResetPasswordForm() {
       }}
     >
       <FieldGroup>
-        {passwordFields.map(({ name, label, placeholder }) => (
+        {RESET_PASSWORD_FIELDS.map(({ name, label, placeholder }) => (
           <FormInput
             key={name}
             id={`reset-${name}`}

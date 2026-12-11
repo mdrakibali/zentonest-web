@@ -1,13 +1,9 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
-
-import {
-  SITE_SETTINGS_ID,
-  SITE_SETTINGS_TAG,
-} from "@/constants/content.constant";
+import { SITE_SETTINGS_ID } from "@/constants/content.constant";
 import { studioDb } from "@/db/client";
 import { siteSettings } from "@/db/schema";
+import { refreshSettingsCaches } from "@/lib/cache-revalidation";
 import { extractFormStrings } from "@/lib/form-data";
 import { requireAdmin } from "@/services/admin-session";
 import type { StudioActionState } from "@/types/studio.type";
@@ -54,10 +50,7 @@ export async function saveSiteSettings(
     };
   }
 
-  updateTag(SITE_SETTINGS_TAG);
-  revalidatePath("/", "layout");
-  revalidatePath("/contact");
-  revalidatePath("/dashboard/settings");
+  refreshSettingsCaches();
 
   return {
     success: true,

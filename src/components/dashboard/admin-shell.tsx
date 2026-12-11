@@ -1,9 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Building2,
@@ -12,11 +8,16 @@ import {
   FolderKanban,
   Inbox,
   LayoutGrid,
+  type LucideIcon,
   PanelLeft,
   SlidersHorizontal,
   Wrench,
   X,
 } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,44 +33,24 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
+import {
+  ADMIN_CONTENT_NAV_LINKS,
+  ADMIN_OVERVIEW_NAV_LINK,
+  ADMIN_PIPELINE_NAV_LINK,
+  ADMIN_WORKSPACE_NAV_LINKS,
+} from "@/constants/navigation.constant";
+import { isAdminSectionActive } from "@/lib/navigation";
 
-const contentLinks = [
-  {
-    href: "/dashboard/content/case-studies",
-    label: "Case Studies",
-    icon: FilePenLine,
-  },
-  { href: "/dashboard/content/services", label: "Services", icon: Wrench },
-  {
-    href: "/dashboard/content/industries",
-    label: "Industries",
-    icon: Building2,
-  },
-];
-
-const workspaceLinks = [
-  { href: "/dashboard/bookings", label: "Meetings", icon: CalendarDays },
-  { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
-  {
-    href: "/dashboard/settings",
-    label: "Site settings",
-    icon: SlidersHorizontal,
-  },
-];
-
-const overview = { href: "/dashboard", label: "Overview", icon: LayoutGrid };
-const pipeline = {
-  href: "/dashboard/projects",
-  label: "Studio Pipeline",
-  icon: FolderKanban,
+const ADMIN_NAV_ICONS: Record<string, LucideIcon> = {
+  overview: LayoutGrid,
+  "case-studies": FilePenLine,
+  services: Wrench,
+  industries: Building2,
+  bookings: CalendarDays,
+  inquiries: Inbox,
+  settings: SlidersHorizontal,
+  pipeline: FolderKanban,
 };
-
-function isCurrentSection(pathname: string, href: string) {
-  return (
-    pathname === href ||
-    (href !== overview.href && pathname.startsWith(`${href}/`))
-  );
-}
 
 function AdminNavigation({
   account,
@@ -82,9 +63,9 @@ function AdminNavigation({
   const isCollapsed = !isMobile && state === "collapsed";
 
   const sections = [
-    { links: [overview], label: undefined },
-    { links: contentLinks, label: "Website content" },
-    { links: workspaceLinks, label: "Studio tools" },
+    { links: [ADMIN_OVERVIEW_NAV_LINK], label: undefined },
+    { links: ADMIN_CONTENT_NAV_LINKS, label: "Website content" },
+    { links: ADMIN_WORKSPACE_NAV_LINKS, label: "Studio tools" },
   ];
 
   return (
@@ -133,7 +114,7 @@ function AdminNavigation({
         >
           {sections.map(({ links, label }) => (
             <div
-              key={label ?? overview.label}
+              key={label ?? ADMIN_OVERVIEW_NAV_LINK.label}
               className="flex flex-col gap-1.5"
             >
               {label ? (
@@ -142,27 +123,28 @@ function AdminNavigation({
                 </p>
               ) : null}
               <SidebarMenu className="gap-1 group-data-[collapsible=icon]:items-center">
-                {links.map(({ href, icon: Icon, label }) => {
-                  const active = isCurrentSection(pathname, href);
+                {links.map(({ id, href, label: itemLabel }) => {
+                  const Icon = ADMIN_NAV_ICONS[id] ?? LayoutGrid;
+                  const active = isAdminSectionActive(pathname, href);
                   return (
                     <SidebarMenuItem key={href}>
                       <SidebarMenuButton
                         size="lg"
                         className="gap-3 rounded-lg px-3"
-                        tooltip={label}
+                        tooltip={itemLabel}
                         isActive={active}
                         render={
                           <Link
                             href={href}
                             aria-current={active ? "page" : undefined}
-                            aria-label={label}
+                            aria-label={itemLabel}
                             onNavigate={() => setOpenMobile(false)}
                           />
                         }
                       >
                         <Icon aria-hidden="true" />
                         <span className="group-data-[collapsible=icon]:hidden">
-                          {label}
+                          {itemLabel}
                         </span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -213,9 +195,13 @@ export function AdminShell({
   sidebarOpen: boolean;
 }) {
   const pathname = usePathname();
-  const section = [...contentLinks, ...workspaceLinks, pipeline, overview].find(
-    ({ href }) => isCurrentSection(pathname, href),
-  );
+  const section = [
+    ...ADMIN_CONTENT_NAV_LINKS,
+    ...ADMIN_WORKSPACE_NAV_LINKS,
+    ADMIN_PIPELINE_NAV_LINK,
+    ADMIN_OVERVIEW_NAV_LINK,
+  ].find(({ href }) => isAdminSectionActive(pathname, href));
+
   return (
     <SidebarProvider defaultOpen={sidebarOpen}>
       <AdminNavigation account={account} pathname={pathname} />

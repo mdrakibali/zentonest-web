@@ -29,7 +29,12 @@ import {
   BOOKING_STUDIO_TIMEZONE,
   BOOKING_TIME_SLOTS,
 } from "@/constants/booking.constant";
-import { formatBookingDateLabel, formatSlotLabel } from "@/lib/booking-dates";
+import {
+  formatBookingDateLabel,
+  formatSlotLabel,
+  getBrowserTimezone,
+  groupBookedSlotsByDate,
+} from "@/lib/booking-dates";
 import { resolveFieldError } from "@/lib/form-data";
 import { cn } from "@/lib/utils";
 import type {
@@ -43,17 +48,6 @@ const BOOKING_INITIAL_STATE: BookingActionState<BookingInputs> = {
   success: false,
 };
 const emptySubscribe = () => () => {};
-
-function getClientTimezone(): string {
-  try {
-    return (
-      Intl.DateTimeFormat().resolvedOptions().timeZone ||
-      BOOKING_STUDIO_TIMEZONE
-    );
-  } catch {
-    return BOOKING_STUDIO_TIMEZONE;
-  }
-}
 
 export function MeetingScheduler({
   dates,
@@ -71,17 +65,12 @@ export function MeetingScheduler({
   const [selectedTime, setSelectedTime] = useState("");
   const visitorTimezone = useSyncExternalStore(
     emptySubscribe,
-    getClientTimezone,
+    getBrowserTimezone,
     () => BOOKING_STUDIO_TIMEZONE,
   );
-  const [bookedMap, setBookedMap] = useState<Record<string, string[]>>(() => {
-    const initial: Record<string, string[]> = {};
-    for (const slot of initialBookedSlots) {
-      initial[slot.meetingDate] ??= [];
-      initial[slot.meetingDate].push(slot.meetingTime);
-    }
-    return initial;
-  });
+  const [bookedMap, setBookedMap] = useState<Record<string, string[]>>(() =>
+    groupBookedSlotsByDate(initialBookedSlots),
+  );
 
   const [isLoadingSlots, startSlotTransition] = useTransition();
   const [state, formAction, isPending] = useActionState(

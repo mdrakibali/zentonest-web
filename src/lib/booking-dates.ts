@@ -12,7 +12,7 @@ import {
   BOOKING_STUDIO_TIMEZONE,
   BOOKING_TIME_SLOTS,
 } from "@/constants/booking.constant";
-import type { BookingDateOption } from "@/types/booking.type";
+import type { BookedSlot, BookingDateOption } from "@/types/booking.type";
 
 const dhakaIsoFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: BOOKING_STUDIO_TIMEZONE,
@@ -85,4 +85,26 @@ export function formatRelativeTimestamp(timestamp: number): string {
     return "";
   }
   return formatDistanceToNowStrict(date, { addSuffix: true });
+}
+
+export function getBrowserTimezone(): string {
+  try {
+    return (
+      Intl.DateTimeFormat().resolvedOptions().timeZone ||
+      BOOKING_STUDIO_TIMEZONE
+    );
+  } catch {
+    return BOOKING_STUDIO_TIMEZONE;
+  }
+}
+
+export function groupBookedSlotsByDate(
+  slots: BookedSlot[],
+): Record<string, string[]> {
+  const grouped: Record<string, string[]> = {};
+  for (const slot of slots) {
+    grouped[slot.meetingDate] ??= [];
+    grouped[slot.meetingDate].push(slot.meetingTime);
+  }
+  return grouped;
 }

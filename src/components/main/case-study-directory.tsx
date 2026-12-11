@@ -6,13 +6,12 @@ import { useState } from "react";
 
 import { PortfolioCard } from "@/components/main/portfolio-card";
 import { Button } from "@/components/ui/button";
+import { MOTION_EASE } from "@/constants/motion.constant";
 import { PORTFOLIO_FILTERS } from "@/constants/portfolio.constant";
 import { cn } from "@/lib/utils";
 import type { CaseStudy } from "@/types/case-study.type";
 
 type Filter = (typeof PORTFOLIO_FILTERS)[number]["id"];
-
-const DIRECTORY_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function CaseStudyDirectory({
   studies,
@@ -88,7 +87,7 @@ export function CaseStudyDirectory({
               transition={{
                 duration: 0.45,
                 delay: shouldReduceMotion ? 0 : Math.min(index * 0.04, 0.2),
-                ease: DIRECTORY_EASE,
+                ease: MOTION_EASE,
               }}
             >
               <PortfolioCard study={study} />

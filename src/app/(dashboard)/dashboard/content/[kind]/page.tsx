@@ -8,29 +8,10 @@ import { IndustryIcon } from "@/components/main/industry-icon";
 import { Badge } from "@/components/ui/badge";
 import { LinkButton } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { CONTENT_SECTION_META } from "@/constants/content.constant";
 import { cn } from "@/lib/utils";
 import { contentImage, getAdminContent } from "@/services/site-content";
 import { contentKindSchema } from "@/validators/content.validator";
-
-const sections = {
-  "case-studies": {
-    label: "Case Studies",
-    singular: "case study",
-    description:
-      "Manage the portfolio stories and cover images shown on the website.",
-  },
-  services: {
-    label: "Services",
-    singular: "service",
-    description: "Manage your service pages, descriptions and cover images.",
-  },
-  industries: {
-    label: "Industries",
-    singular: "industry",
-    description:
-      "Manage your industry cards and the logos displayed on the website.",
-  },
-};
 
 export default async function ContentListPage({
   params,
@@ -40,7 +21,7 @@ export default async function ContentListPage({
   const result = contentKindSchema.safeParse((await params).kind);
   if (!result.success) notFound();
   const kind = result.data;
-  const section = sections[kind];
+  const section = CONTENT_SECTION_META[kind];
   const entries = await getAdminContent(kind);
   const isIndustry = kind === "industries";
 

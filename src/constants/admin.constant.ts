@@ -3,7 +3,7 @@ export const INQUIRY_STATUSES = ["new", "reviewed", "closed"] as const;
 export const STUDIO_PAGE_SIZE = 25;
 export const PROJECTS_CACHE_TAG = "studio-projects";
 export const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
-export const MEDIA_TYPES = [
+export const MEDIA_TYPES: readonly string[] = [
   "image/jpeg",
   "image/png",
   "image/webp",
@@ -11,3 +11,40 @@ export const MEDIA_TYPES = [
   "image/gif",
   "application/pdf",
 ];
+
+export const RESET_PASSWORD_FIELDS = [
+  {
+    name: "password",
+    label: "New password",
+    placeholder: "Create a strong password",
+  },
+  {
+    name: "confirmation",
+    label: "Confirm new password",
+    placeholder: "Re-enter your new password",
+  },
+] as const;
+
+export const ADMIN_OVERVIEW_CONTENT_SECTIONS = [
+  {
+    key: "caseStudies",
+    title: "Case Studies",
+    href: "/dashboard/content/case-studies",
+    image: "/images/case-study-stockroom.webp",
+    caption: "Portfolio and project stories",
+  },
+  {
+    key: "services",
+    title: "Services",
+    href: "/dashboard/content/services",
+    image: "/images/service-web-development.webp",
+    caption: "Offerings and service pages",
+  },
+  {
+    key: "industries",
+    title: "Industries",
+    href: "/dashboard/content/industries",
+    image: "/images/about-studio.webp",
+    caption: "Industry cards and logos",
+  },
+] as const;

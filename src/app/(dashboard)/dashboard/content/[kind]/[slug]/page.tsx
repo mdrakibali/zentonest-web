@@ -5,15 +5,10 @@ import { AdminHeading } from "@/components/dashboard/admin-heading";
 import { ContentEditor } from "@/components/dashboard/content-editor";
 import { DeleteRecord } from "@/components/dashboard/delete-record";
 import { LinkButton } from "@/components/ui/button";
-import { contentImage, getAdminContentEntry } from "@/services/site-content";
+import { CONTENT_SECTION_META } from "@/constants/content.constant";
 import { requireAdmin } from "@/services/admin-session";
+import { contentImage, getAdminContentEntry } from "@/services/site-content";
 import { contentKindSchema } from "@/validators/content.validator";
-
-const labels = {
-  "case-studies": "case study",
-  services: "service",
-  industries: "industry card",
-};
 
 export default async function ContentEditPage({
   params,
@@ -24,6 +19,7 @@ export default async function ContentEditPage({
   const result = contentKindSchema.safeParse(rawKind);
   if (!result.success) notFound();
   const kind = result.data;
+  const label = CONTENT_SECTION_META[kind].editLabel;
   await requireAdmin();
   const entry =
     slug === "new" ? undefined : await getAdminContentEntry(kind, slug);
@@ -37,7 +33,7 @@ export default async function ContentEditPage({
   return (
     <>
       <AdminHeading
-        title={`${entry ? "Edit" : "New"} ${labels[kind]}`}
+        title={`${entry ? "Edit" : "New"} ${label}`}
         description={
           entry
             ? entry.title
@@ -61,7 +57,7 @@ export default async function ContentEditPage({
         <div className="mt-6 border-t pt-4">
           <DeleteRecord
             action={deleteContent.bind(null, kind, slug, entry.revision)}
-            label={labels[kind]}
+            label={label}
           />
         </div>
       ) : null}

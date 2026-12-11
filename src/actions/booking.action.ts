@@ -2,9 +2,7 @@
 
 import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
-import { revalidatePath, updateTag } from "next/cache";
 
-import { BOOKING_TAG } from "@/constants/booking.constant";
 import { studioDb } from "@/db/client";
 import { meetingBookings } from "@/db/schema";
 import {
@@ -12,6 +10,7 @@ import {
   formatSlotLabel,
   isBookableDate,
 } from "@/lib/booking-dates";
+import { refreshBookingCaches } from "@/lib/cache-revalidation";
 import { extractFormStrings } from "@/lib/form-data";
 import { requestClientKey, requireAdmin } from "@/services/admin-session";
 import type {
@@ -24,13 +23,6 @@ import {
   bookingStatusSchema,
 } from "@/validators/booking.validator";
 import { recordIdSchema } from "@/validators/studio.validator";
-
-function refreshBookingPaths() {
-  updateTag(BOOKING_TAG);
-  revalidatePath("/contact");
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/bookings");
-}
 
 export async function handleBookingSubmit(
   _prevState: BookingActionState<BookingInputs>,
@@ -124,7 +116,7 @@ export async function handleBookingSubmit(
     };
   }
 
-  refreshBookingPaths();
+  refreshBookingCaches();
 
   return {
     success: true,
@@ -162,7 +154,7 @@ export async function updateBookingStatusAction(
     return { success: false, message: "Could not update booking status." };
   }
 
-  refreshBookingPaths();
+  refreshBookingCaches();
   return { success: true };
 }
 
@@ -181,6 +173,6 @@ export async function deleteBookingAction(
     return { success: false, message: "Could not delete booking." };
   }
 
-  refreshBookingPaths();
+  refreshBookingCaches();
   return { success: true };
 }

@@ -11,6 +11,8 @@ import {
 import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
+import { MOTION_EASE } from "@/constants/motion.constant";
+
 function ScrollProgressBar() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -38,7 +40,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     <LazyMotion features={domMax}>
       <MotionConfig
         reducedMotion="user"
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, ease: MOTION_EASE }}
       >
         <ScrollProgressBar />
         {children}

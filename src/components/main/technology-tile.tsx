@@ -12,10 +12,10 @@ import Image from "next/image";
 import { RevealStaggerItem } from "@/components/main/scroll-motion";
 import {
   TECHNOLOGIES,
+  TECHNOLOGIES_WITHOUT_BRAND_ASSET,
   type TechnologyCategory,
+  type TechnologyId,
 } from "@/constants/technology.constant";
-
-type TechnologyId = keyof typeof TECHNOLOGIES;
 
 const categoryIcons: Record<TechnologyCategory, LucideIcon> = {
   web: CodeXml,
@@ -25,17 +25,6 @@ const categoryIcons: Record<TechnologyCategory, LucideIcon> = {
   cloud: Cloud,
   databases: Database,
 };
-
-const technologiesWithoutBrandAsset = new Set<TechnologyId>([
-  "vinext",
-  "opennext",
-  "hostinger",
-  "vps",
-  "hono",
-  "bullmq",
-  "drizzle",
-  "neon",
-]);
 
 export function TechnologyTile({
   technology,
@@ -54,7 +43,7 @@ export function TechnologyTile({
       className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-card px-2 py-4 text-center motion-safe:transition-colors hover:border-link/45 sm:min-h-32"
     >
       <span className="grid size-13 place-items-center rounded-xl bg-brand-surface-foreground text-brand-surface">
-        {technologiesWithoutBrandAsset.has(technology) ? (
+        {TECHNOLOGIES_WITHOUT_BRAND_ASSET.has(technology) ? (
           <Icon aria-hidden="true" className="size-8" strokeWidth={1.75} />
         ) : (
           <Image

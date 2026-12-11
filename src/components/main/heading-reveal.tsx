@@ -4,7 +4,7 @@ import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
-const HEADING_EASE = [0.22, 1, 0.36, 1] as const;
+import { MOTION_EASE } from "@/constants/motion.constant";
 
 export function HeadingReveal({
   className,
@@ -46,7 +46,7 @@ export function HeadingReveal({
     <m.header
       className={className}
       {...triggerProps}
-      transition={{ duration: 0.55, ease: HEADING_EASE }}
+      transition={{ duration: 0.55, ease: MOTION_EASE }}
     >
       {children}
     </m.header>
@@ -81,7 +81,7 @@ export function HeadingBadgeMotion({
   return (
     <m.div
       {...triggerProps}
-      transition={{ duration: 0.45, ease: HEADING_EASE }}
+      transition={{ duration: 0.45, ease: MOTION_EASE }}
       className="inline-flex max-w-full"
     >
       {children}
@@ -119,7 +119,7 @@ export function HeadingDescriptionMotion({
   return (
     <m.div
       {...triggerProps}
-      transition={{ duration: 0.55, delay, ease: HEADING_EASE }}
+      transition={{ duration: 0.55, delay, ease: MOTION_EASE }}
       className="max-w-full"
     >
       {children}

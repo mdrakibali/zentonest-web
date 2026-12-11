@@ -33,3 +33,39 @@ export const FOOTER_NAVIGATION = [
     ],
   },
 ] as const;
+
+export const ADMIN_CONTENT_NAV_LINKS = [
+  {
+    id: "case-studies",
+    href: "/dashboard/content/case-studies",
+    label: "Case Studies",
+  },
+  {
+    id: "services",
+    href: "/dashboard/content/services",
+    label: "Services",
+  },
+  {
+    id: "industries",
+    href: "/dashboard/content/industries",
+    label: "Industries",
+  },
+] as const;
+
+export const ADMIN_WORKSPACE_NAV_LINKS = [
+  { id: "bookings", href: "/dashboard/bookings", label: "Meetings" },
+  { id: "inquiries", href: "/dashboard/inquiries", label: "Inquiries" },
+  { id: "settings", href: "/dashboard/settings", label: "Site settings" },
+] as const;
+
+export const ADMIN_OVERVIEW_NAV_LINK = {
+  id: "overview",
+  href: "/dashboard",
+  label: "Overview",
+} as const;
+
+export const ADMIN_PIPELINE_NAV_LINK = {
+  id: "pipeline",
+  href: "/dashboard/projects",
+  label: "Studio Pipeline",
+} as const;

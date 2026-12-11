@@ -119,3 +119,15 @@ export const TECHNOLOGY_CATEGORIES = [
 }[];
 
 export type TechnologyCategory = (typeof TECHNOLOGY_CATEGORIES)[number]["id"];
+export type TechnologyId = keyof typeof TECHNOLOGIES;
+
+export const TECHNOLOGIES_WITHOUT_BRAND_ASSET = new Set<TechnologyId>([
+  "vinext",
+  "opennext",
+  "hostinger",
+  "vps",
+  "hono",
+  "bullmq",
+  "drizzle",
+  "neon",
+]);

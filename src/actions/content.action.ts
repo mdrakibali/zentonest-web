@@ -2,14 +2,14 @@
 
 import { env } from "cloudflare:workers";
 import { and, eq } from "drizzle-orm";
-import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { MAX_MEDIA_BYTES, MEDIA_TYPES } from "@/constants/admin.constant";
-import { SITE_CONTENT_TAG } from "@/constants/content.constant";
 import { studioDb } from "@/db/client";
 import { siteContent } from "@/db/schema";
+import { refreshContentCaches } from "@/lib/cache-revalidation";
 import { parseContentPayload } from "@/lib/content-form";
+import { discardContentCover } from "@/lib/content-media";
 import { extractFormStrings } from "@/lib/form-data";
 import { requireAdmin } from "@/services/admin-session";
 import type { ContentKind } from "@/types/content.type";
@@ -19,27 +19,6 @@ import {
   contentKindSchema,
   contentSlugSchema,
 } from "@/validators/content.validator";
-
-async function discardCover(key: string) {
-  try {
-    await env.CONTENT_MEDIA.delete(key);
-  } catch {
-    console.error("CMS cover cleanup failed");
-  }
-}
-
-function refreshContent(kind: ContentKind) {
-  updateTag(SITE_CONTENT_TAG);
-  if (kind === "services") {
-    revalidatePath("/", "layout");
-  } else {
-    revalidatePath("/");
-    revalidatePath(`/${kind}`);
-    if (kind === "case-studies") revalidatePath("/case-studies/[slug]", "page");
-  }
-  revalidatePath("/dashboard");
-  revalidatePath(`/dashboard/content/${kind}`);
-}
 
 export async function saveContent(
   kind: ContentKind,
@@ -221,7 +200,7 @@ export async function saveContent(
           .onConflictDoNothing()
           .returning({ slug: siteContent.slug });
     if (!saved) {
-      if (uploaded) await discardCover(uploaded);
+      if (uploaded) await discardContentCover(uploaded);
       return {
         success: false,
         message: revision
@@ -232,7 +211,7 @@ export async function saveContent(
       };
     }
   } catch {
-    if (uploaded) await discardCover(uploaded);
+    if (uploaded) await discardContentCover(uploaded);
     console.error("CMS save failed");
     return {
       success: false,
@@ -242,8 +221,9 @@ export async function saveContent(
     };
   }
 
-  if (uploaded && current?.imageKey) await discardCover(current.imageKey);
-  refreshContent(kind);
+  if (uploaded && current?.imageKey)
+    await discardContentCover(current.imageKey);
+  refreshContentCaches(kind);
   redirect(`/dashboard/content/${kind}`);
 }
 
@@ -282,7 +262,7 @@ export async function deleteContent(
         timestamp: Date.now(),
       };
     }
-    if (entry.imageKey) await discardCover(entry.imageKey);
+    if (entry.imageKey) await discardContentCover(entry.imageKey);
   } catch {
     console.error("CMS delete failed");
     return {
@@ -292,6 +272,6 @@ export async function deleteContent(
     };
   }
 
-  refreshContent(kind);
+  refreshContentCaches(kind);
   redirect(`/dashboard/content/${kind}`);
 }

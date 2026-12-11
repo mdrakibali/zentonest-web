@@ -16,13 +16,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { BOOKING_STATUSES } from "@/constants/booking.constant";
+import { BOOKING_STATUS_OPTIONS } from "@/constants/booking.constant";
 import type { BookingStatus } from "@/types/booking.type";
-
-const STATUS_ITEMS = BOOKING_STATUSES.map((option) => ({
-  value: option,
-  label: option.charAt(0).toUpperCase() + option.slice(1),
-}));
 
 export function BookingStatusControl({
   id,
@@ -62,7 +57,7 @@ export function BookingStatusControl({
     <div className="flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <Select
-          items={STATUS_ITEMS}
+          items={BOOKING_STATUS_OPTIONS}
           value={status}
           disabled={isPending}
           onValueChange={(next) => {
@@ -80,7 +75,7 @@ export function BookingStatusControl({
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              {STATUS_ITEMS.map((item) => (
+              {BOOKING_STATUS_OPTIONS.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                   {item.label}
                 </SelectItem>

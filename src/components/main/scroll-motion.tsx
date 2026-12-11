@@ -4,7 +4,7 @@ import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { type ReactNode, useRef } from "react";
 
-const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
+import { MOTION_EASE } from "@/constants/motion.constant";
 
 type RevealDirection = "up" | "down" | "left" | "right" | "none";
 

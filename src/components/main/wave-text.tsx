@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 
-const WAVE_EASE = [0.22, 1, 0.36, 1] as const;
+import { MOTION_EASE } from "@/constants/motion.constant";
 
 type WaveTextProps = {
   children: ReactNode;
@@ -77,7 +77,7 @@ function renderWaveSegments(
                 transition: {
                   duration: 0.62,
                   delay: baseDelay + wordIndex * stagger,
-                  ease: WAVE_EASE,
+                  ease: MOTION_EASE,
                 },
               },
             }}

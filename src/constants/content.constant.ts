@@ -14,6 +14,29 @@ export const SITE_CONTENT_TAG = "site-content";
 export const SITE_SETTINGS_TAG = "site-settings";
 export const SITE_SETTINGS_ID = "default";
 
+export const CONTENT_SECTION_META = {
+  "case-studies": {
+    label: "Case Studies",
+    singular: "case study",
+    editLabel: "case study",
+    description:
+      "Manage the portfolio stories and cover images shown on the website.",
+  },
+  services: {
+    label: "Services",
+    singular: "service",
+    editLabel: "service",
+    description: "Manage your service pages, descriptions and cover images.",
+  },
+  industries: {
+    label: "Industries",
+    singular: "industry",
+    editLabel: "industry card",
+    description:
+      "Manage your industry cards and the logos displayed on the website.",
+  },
+} as const;
+
 export const DEFAULT_SITE_SETTINGS = {
   phoneDisplay: "01319101179",
   whatsappNumber: "+8801319101179",

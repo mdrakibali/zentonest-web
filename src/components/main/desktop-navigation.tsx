@@ -14,6 +14,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { MOTION_SPRING } from "@/constants/motion.constant";
 import { MAIN_NAVIGATION_LINKS } from "@/constants/navigation.constant";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +30,7 @@ function NavActiveIndicator() {
     <m.span
       aria-hidden="true"
       layoutId={shouldReduceMotion ? undefined : "desktop-nav-active-bar"}
-      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+      transition={MOTION_SPRING}
       className="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-brand-surface-accent"
     />
   );

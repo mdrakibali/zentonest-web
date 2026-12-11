@@ -2,12 +2,14 @@
 
 import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
-import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 
-import { PROJECTS_CACHE_TAG } from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { inquiries, projects } from "@/db/schema";
+import {
+  refreshInquiryCaches,
+  refreshProjectCaches,
+} from "@/lib/cache-revalidation";
 import { extractFormStrings } from "@/lib/form-data";
 import { requestClientKey, requireAdmin } from "@/services/admin-session";
 import type {
@@ -21,17 +23,6 @@ import {
   projectSchema,
   recordIdSchema,
 } from "@/validators/studio.validator";
-
-function refreshProjects() {
-  updateTag(PROJECTS_CACHE_TAG);
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/projects");
-}
-
-function refreshInquiries() {
-  revalidatePath("/dashboard");
-  revalidatePath("/dashboard/inquiries");
-}
 
 export async function saveProject(
   id: string | null,
@@ -90,8 +81,7 @@ export async function saveProject(
     };
   }
 
-  refreshProjects();
-  if (id) revalidatePath(`/dashboard/projects/${id}`);
+  refreshProjectCaches(id ?? undefined);
   redirect("/dashboard/projects");
 }
 
@@ -115,8 +105,7 @@ export async function removeProject(id: string): Promise<StudioActionState> {
       timestamp: Date.now(),
     };
   }
-  refreshProjects();
-  revalidatePath(`/dashboard/projects/${id}`);
+  refreshProjectCaches(id);
   redirect("/dashboard/projects");
 }
 
@@ -174,7 +163,7 @@ export async function submitInquiry(
     };
   }
 
-  refreshInquiries();
+  refreshInquiryCaches();
   return {
     success: true,
     message: "Your brief was sent.",
@@ -219,8 +208,7 @@ export async function updateInquiry(
     };
   }
 
-  refreshInquiries();
-  revalidatePath(`/dashboard/inquiries/${id}`);
+  refreshInquiryCaches(id);
   return {
     success: true,
     message: "Inquiry updated.",
@@ -248,7 +236,6 @@ export async function removeInquiry(id: string): Promise<StudioActionState> {
       timestamp: Date.now(),
     };
   }
-  refreshInquiries();
-  revalidatePath(`/dashboard/inquiries/${id}`);
+  refreshInquiryCaches(id);
   redirect("/dashboard/inquiries");
 }

@@ -4,6 +4,11 @@ export const BOOKING_STATUSES = [
   "cancelled",
 ] as const;
 
+export const BOOKING_STATUS_OPTIONS = BOOKING_STATUSES.map((option) => ({
+  value: option,
+  label: option.charAt(0).toUpperCase() + option.slice(1),
+}));
+
 export const BOOKING_TIME_SLOTS = [
   { id: "10:00", label: "10:00 AM" },
   { id: "11:30", label: "11:30 AM" },

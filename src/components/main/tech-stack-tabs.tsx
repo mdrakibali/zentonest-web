@@ -5,6 +5,7 @@ import * as m from "motion/react-m";
 import { type ReactNode, useState } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MOTION_SPRING } from "@/constants/motion.constant";
 import { TECHNOLOGY_CATEGORIES } from "@/constants/technology.constant";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +52,7 @@ export function TechStackTabs({
                     layoutId={
                       shouldReduceMotion ? undefined : "tech-stack-tab-line"
                     }
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={MOTION_SPRING}
                     className="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-link"
                   />
                 ) : null}
