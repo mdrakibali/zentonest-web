@@ -2,6 +2,10 @@ export const PROJECT_STATUSES = ["planned", "active", "delivered"] as const;
 export const INQUIRY_STATUSES = ["new", "reviewed", "closed"] as const;
 export const STUDIO_PAGE_SIZE = 25;
 export const PROJECTS_CACHE_TAG = "studio-projects";
+export const ADMIN_SESSION_COOKIE_NAME = "zentonest-admin";
+export const ADMIN_SESSION_TTL_SECONDS = 8 * 60 * 60;
+export const ADMIN_RESET_TTL_MS = 30 * 60 * 1000;
+export const ADMIN_TOKEN_PATTERN = /^[a-f0-9]{64}$/;
 export const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
 export const MEDIA_TYPES: readonly string[] = [
   "image/jpeg",

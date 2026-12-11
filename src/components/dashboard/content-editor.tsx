@@ -1,6 +1,5 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useActionState } from "react";
 
@@ -13,8 +12,9 @@ import {
 } from "@/components/dashboard/content-fields";
 import { FormAlert } from "@/components/shared/common/form-alert";
 import { FormInput } from "@/components/shared/common/form-input";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
-import { Button, LinkButton } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -188,25 +188,12 @@ export function ContentEditor({
               <FormAlert message="Check the highlighted fields before saving." />
             ) : null}
             <div className="flex flex-wrap gap-2">
-              <Button
-                type="submit"
+              <SubmitButton
                 variant="cta"
-                disabled={pending}
-                aria-busy={pending}
-              >
-                {pending ? (
-                  <>
-                    <Loader2
-                      aria-hidden="true"
-                      data-icon="inline-start"
-                      className="animate-spin"
-                    />
-                    <span>Saving…</span>
-                  </>
-                ) : (
-                  <span>Save changes</span>
-                )}
-              </Button>
+                pending={pending}
+                label="Save changes"
+                pendingLabel="Saving…"
+              />
               <LinkButton href={`/dashboard/content/${kind}`} variant="outline">
                 Cancel
               </LinkButton>

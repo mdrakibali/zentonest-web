@@ -22,6 +22,7 @@ import { handleBookingSubmit } from "@/actions/booking.action";
 import { FormAlert } from "@/components/shared/common/form-alert";
 import { FormInput } from "@/components/shared/common/form-input";
 import { FormTextarea } from "@/components/shared/common/form-textarea";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -363,27 +364,14 @@ export function MeetingScheduler({
               <FormAlert message={state.message} />
             ) : null}
 
-            <Button
-              type="submit"
+            <SubmitButton
               variant="cta"
               size="lg"
               className="rounded-full"
-              disabled={isPending}
-              aria-busy={isPending}
-            >
-              {isPending ? (
-                <>
-                  <Loader2
-                    aria-hidden="true"
-                    data-icon="inline-start"
-                    className="animate-spin"
-                  />
-                  <span>Booking meeting…</span>
-                </>
-              ) : (
-                <span>Confirm meeting</span>
-              )}
-            </Button>
+              pending={isPending}
+              label="Confirm meeting"
+              pendingLabel="Booking meeting…"
+            />
           </form>
         )}
       </div>

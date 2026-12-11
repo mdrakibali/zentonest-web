@@ -10,6 +10,12 @@ export const INDUSTRY_PLACEMENTS = [
   "education",
   "featured",
 ] as const;
+export const CASE_STUDY_FORMAT_OPTIONS = ["website", "application"] as const;
+export const INDUSTRY_PLACEMENT_OPTIONS: [string, string][] = [
+  ["industry", "Industry grid"],
+  ["education", "Education website cards"],
+  ["featured", "Featured website card"],
+];
 export const SITE_CONTENT_TAG = "site-content";
 export const SITE_SETTINGS_TAG = "site-settings";
 export const SITE_SETTINGS_ID = "default";

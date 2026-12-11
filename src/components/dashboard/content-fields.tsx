@@ -1,7 +1,8 @@
 import { FormSelect } from "@/components/shared/common/form-select";
 import { StudioField } from "@/components/shared/studio-fields";
 import {
-  INDUSTRY_PLACEMENTS,
+  CASE_STUDY_FORMAT_OPTIONS,
+  INDUSTRY_PLACEMENT_OPTIONS,
   SERVICE_GROUPS,
 } from "@/constants/content.constant";
 import { INDUSTRY_GLYPHS } from "@/constants/industry-glyphs.constant";
@@ -85,7 +86,7 @@ export function CaseStudyEditorFields({
           label="Format"
           state={state}
           defaultValue={data?.format ?? "website"}
-          options={["website", "application"]}
+          options={CASE_STUDY_FORMAT_OPTIONS}
         />
       </div>
       <StudioField
@@ -215,17 +216,6 @@ export function IndustryEditorFields({
   state: StudioActionState;
   data?: Extract<ContentEntry, { kind: "industries" }>["data"];
 }) {
-  const placementOptions = INDUSTRY_PLACEMENTS.map(
-    (placement): [string, string] => [
-      placement,
-      {
-        industry: "Industry grid",
-        education: "Education website cards",
-        featured: "Featured website card",
-      }[placement],
-    ],
-  );
-
   return (
     <>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -241,7 +231,7 @@ export function IndustryEditorFields({
           label="Placement"
           state={state}
           defaultValue={data?.placement ?? "industry"}
-          options={placementOptions}
+          options={INDUSTRY_PLACEMENT_OPTIONS}
         />
       </div>
       <ContentText

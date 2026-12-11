@@ -1,14 +1,13 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 
 import { updateInquiry } from "@/actions/studio.action";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import {
   StudioFeedback,
   StudioStatusField,
 } from "@/components/shared/studio-fields";
-import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { INQUIRY_STATUSES } from "@/constants/admin.constant";
 import type { StudioActionState } from "@/types/studio.type";
@@ -35,25 +34,12 @@ export function InquiryStatusForm({
           disabled={pending}
         />
         <StudioFeedback state={state} />
-        <Button
+        <SubmitButton
           className="self-start"
-          type="submit"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Saving…</span>
-            </>
-          ) : (
-            <span>Save status</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Save status"
+          pendingLabel="Saving…"
+        />
       </FieldGroup>
     </form>
   );

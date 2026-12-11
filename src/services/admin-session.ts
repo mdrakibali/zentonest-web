@@ -3,13 +3,14 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
+import {
+  ADMIN_SESSION_COOKIE_NAME,
+  ADMIN_SESSION_TTL_SECONDS,
+  ADMIN_TOKEN_PATTERN,
+} from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { admins, sessions } from "@/db/schema";
 import { hashAdminToken, newAdminToken } from "@/services/admin-credentials";
-
-const sessionCookieName = "zentonest-admin";
-const sessionLifetime = 8 * 60 * 60;
-const sessionTokenPattern = /^[a-f0-9]{64}$/;
 
 export async function requestClientKey() {
   return (await headers()).get("cf-connecting-ip") ?? "local";
@@ -28,22 +29,22 @@ export async function startAdminSession(admin: {
       tokenHash: hashAdminToken(token),
       adminId: admin.id,
       credentialVersion: admin.credentialVersion,
-      expiresAt: now + sessionLifetime * 1000,
+      expiresAt: now + ADMIN_SESSION_TTL_SECONDS * 1000,
     }),
   ]);
 
-  (await cookies()).set(sessionCookieName, token, {
+  (await cookies()).set(ADMIN_SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    maxAge: sessionLifetime,
+    maxAge: ADMIN_SESSION_TTL_SECONDS,
     path: "/",
   });
 }
 
 export const hasAdminSession = cache(async () => {
-  const token = (await cookies()).get(sessionCookieName)?.value;
-  if (!token || !sessionTokenPattern.test(token)) return false;
+  const token = (await cookies()).get(ADMIN_SESSION_COOKIE_NAME)?.value;
+  if (!token || !ADMIN_TOKEN_PATTERN.test(token)) return false;
 
   const [session] = await studioDb()
     .select({ tokenHash: sessions.tokenHash })
@@ -72,11 +73,11 @@ export async function requireAdmin() {
 
 export async function endAdminSession() {
   const cookieStore = await cookies();
-  const token = cookieStore.get(sessionCookieName)?.value;
-  if (token && sessionTokenPattern.test(token)) {
+  const token = cookieStore.get(ADMIN_SESSION_COOKIE_NAME)?.value;
+  if (token && ADMIN_TOKEN_PATTERN.test(token)) {
     await studioDb()
       .delete(sessions)
       .where(eq(sessions.tokenHash, hashAdminToken(token)));
   }
-  cookieStore.delete(sessionCookieName);
+  cookieStore.delete(ADMIN_SESSION_COOKIE_NAME);
 }

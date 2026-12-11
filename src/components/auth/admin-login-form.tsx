@@ -1,13 +1,13 @@
 "use client";
 
-import { Loader2, Lock, Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 
 import { signIn } from "@/actions/admin-session.action";
 import { FormAlert } from "@/components/shared/common/form-alert";
 import { FormInput } from "@/components/shared/common/form-input";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { FieldGroup } from "@/components/ui/field";
 import type { AdminLoginInputs, StudioActionState } from "@/types/studio.type";
 
@@ -71,26 +71,13 @@ export function AdminLoginForm({
         />
         <FormAlert variant="error" message={errorBanner} />
         <FormAlert variant="success" message={successBanner} />
-        <Button
-          type="submit"
+        <SubmitButton
           size="lg"
           className="w-full"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Signing in…</span>
-            </>
-          ) : (
-            <span>Sign in</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Sign in"
+          pendingLabel="Signing in…"
+        />
       </FieldGroup>
     </form>
   );

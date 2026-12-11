@@ -44,6 +44,7 @@ export function BookingStatusControl({
   };
 
   const handleDelete = () => {
+    if (!window.confirm("Permanently delete this meeting booking?")) return;
     setError(null);
     startTransition(async () => {
       const result = await deleteBookingAction(id);

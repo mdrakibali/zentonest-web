@@ -51,6 +51,7 @@
     "build": "vite build",
     "start": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=ExperimentalWarning --import ./scripts/register-paths.mjs --test tests/*.test.ts",
     "lint": "vinext lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

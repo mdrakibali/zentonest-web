@@ -1,16 +1,16 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 
 import { saveProject } from "@/actions/studio.action";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import {
   StudioFeedback,
   StudioField,
   StudioFormActions,
   StudioStatusField,
 } from "@/components/shared/studio-fields";
-import { Button, LinkButton } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { PROJECT_STATUSES } from "@/constants/admin.constant";
 import type { projects } from "@/db/schema";
@@ -66,20 +66,11 @@ export function ProjectForm({
         />
         <StudioFeedback state={state} />
         <StudioFormActions>
-          <Button type="submit" disabled={pending} aria-busy={pending}>
-            {pending ? (
-              <>
-                <Loader2
-                  aria-hidden="true"
-                  data-icon="inline-start"
-                  className="animate-spin"
-                />
-                <span>Saving…</span>
-              </>
-            ) : (
-              <span>Save project</span>
-            )}
-          </Button>
+          <SubmitButton
+            pending={pending}
+            label="Save project"
+            pendingLabel="Saving…"
+          />
           <LinkButton href="/dashboard/projects" variant="outline">
             Cancel
           </LinkButton>

@@ -1,12 +1,12 @@
 "use client";
 
-import { Loader2, Mail, User } from "lucide-react";
+import { Mail, User } from "lucide-react";
 import { useActionState } from "react";
 
 import { submitInquiry } from "@/actions/studio.action";
 import { FormInput } from "@/components/shared/common/form-input";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
-import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import type { InquiryInputs, StudioActionState } from "@/types/studio.type";
 
@@ -74,27 +74,14 @@ export function ContactInquiryForm() {
           />
         </div>
         <StudioFeedback state={state} />
-        <Button
-          type="submit"
+        <SubmitButton
           variant="cta"
           size="lg"
           className="self-start rounded-full px-6"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Sending…</span>
-            </>
-          ) : (
-            <span>Send brief</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Send brief"
+          pendingLabel="Sending…"
+        />
       </FieldGroup>
     </form>
   );

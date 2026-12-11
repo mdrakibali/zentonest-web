@@ -1,13 +1,13 @@
 "use client";
 
-import { Loader2, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 
 import { changeForgottenPassword } from "@/actions/admin-session.action";
 import { FormInput } from "@/components/shared/common/form-input";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { StudioFeedback } from "@/components/shared/studio-fields";
-import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { RESET_PASSWORD_FIELDS } from "@/constants/admin.constant";
 import type {
@@ -55,26 +55,13 @@ export function ResetPasswordForm() {
           />
         ))}
         <StudioFeedback state={state} />
-        <Button
-          type="submit"
+        <SubmitButton
           size="lg"
           className="w-full"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Updating…</span>
-            </>
-          ) : (
-            <span>Update password</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Update password"
+          pendingLabel="Updating…"
+        />
         <Link
           className="self-start text-sm font-semibold text-link hover:underline"
           href="/forgot-password"

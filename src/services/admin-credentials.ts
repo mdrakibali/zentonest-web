@@ -2,11 +2,10 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { env } from "cloudflare:workers";
 import { and, eq, gt } from "drizzle-orm";
 
+import { ADMIN_RESET_TTL_MS } from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { admins } from "@/db/schema";
 import type { AdminPasswordHasher } from "@/workers/admin-password.worker";
-
-const resetLifetimeMs = 30 * 60 * 1000;
 
 export function newAdminToken() {
   return randomBytes(32).toString("hex");
@@ -59,7 +58,7 @@ export async function sendAdminPasswordReset(email: string) {
   const db = studioDb();
   const [admin] = await db
     .update(admins)
-    .set({ resetTokenHash, resetExpiresAt: Date.now() + resetLifetimeMs })
+    .set({ resetTokenHash, resetExpiresAt: Date.now() + ADMIN_RESET_TTL_MS })
     .where(eq(admins.email, email))
     .returning({ email: admins.email });
   if (!admin) return;

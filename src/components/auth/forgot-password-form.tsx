@@ -1,12 +1,12 @@
 "use client";
 
-import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { CheckCircle2, Mail } from "lucide-react";
 import { useActionState } from "react";
 
 import { requestPasswordReset } from "@/actions/admin-session.action";
 import { FormInput } from "@/components/shared/common/form-input";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { StudioFeedback } from "@/components/shared/studio-fields";
-import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import type {
   ForgotPasswordInputs,
@@ -53,26 +53,13 @@ export function ForgotPasswordForm() {
           maxLength={254}
         />
         <StudioFeedback state={state} />
-        <Button
-          type="submit"
+        <SubmitButton
           size="lg"
           className="w-full"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Requesting…</span>
-            </>
-          ) : (
-            <span>Email me a reset link</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Email me a reset link"
+          pendingLabel="Requesting…"
+        />
       </FieldGroup>
     </form>
   );

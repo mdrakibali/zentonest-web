@@ -1,12 +1,11 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 
 import { saveSiteSettings } from "@/actions/settings.action";
 import { FormAlert } from "@/components/shared/common/form-alert";
+import { SubmitButton } from "@/components/shared/common/submit-button";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -200,25 +199,12 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         {Object.keys(state.errors ?? {}).length > 0 ? (
           <FormAlert message="Check the highlighted fields before saving." />
         ) : null}
-        <Button
-          type="submit"
+        <SubmitButton
           variant="cta"
-          disabled={pending}
-          aria-busy={pending}
-        >
-          {pending ? (
-            <>
-              <Loader2
-                aria-hidden="true"
-                data-icon="inline-start"
-                className="animate-spin"
-              />
-              <span>Saving…</span>
-            </>
-          ) : (
-            <span>Save settings</span>
-          )}
-        </Button>
+          pending={pending}
+          label="Save settings"
+          pendingLabel="Saving…"
+        />
       </div>
     </form>
   );
