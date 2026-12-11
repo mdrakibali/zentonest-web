@@ -11,6 +11,7 @@ import {
   INQUIRY_STATUSES,
   PROJECT_STATUSES,
 } from "../constants/admin.constant";
+import { BOOKING_STATUSES } from "../constants/booking.constant";
 import { CONTENT_KINDS, CONTENT_STATUSES } from "../constants/content.constant";
 import type { ContentEntry } from "../types/content.type";
 
@@ -83,5 +84,45 @@ export const siteContent = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.kind, table.slug] }),
     uniqueIndex("site_content_image_idx").on(table.imageKey),
+  ],
+);
+
+export const siteSettings = sqliteTable("site_settings", {
+  id: text().primaryKey().notNull(),
+  phoneDisplay: text("phone_display").notNull(),
+  whatsappNumber: text("whatsapp_number").notNull(),
+  whatsappMessage: text("whatsapp_message").notNull(),
+  calendlyUrl: text("calendly_url").notNull(),
+  bookingNote: text("booking_note").notNull(),
+  responseTime: text("response_time").notNull(),
+  studioEmail: text("studio_email").notNull(),
+  heroPrimaryCtaLabel: text("hero_primary_cta_label").notNull(),
+  heroPrimaryCtaHref: text("hero_primary_cta_href").notNull(),
+  heroSecondaryCtaLabel: text("hero_secondary_cta_label").notNull(),
+  heroSecondaryCtaHref: text("hero_secondary_cta_href").notNull(),
+  facebookUrl: text("facebook_url").notNull(),
+  linkedinUrl: text("linkedin_url").notNull(),
+  instagramUrl: text("instagram_url").notNull(),
+  githubUrl: text("github_url").notNull(),
+  updatedAt: integer("updated_at").notNull(),
+});
+
+export const meetingBookings = sqliteTable(
+  "meeting_bookings",
+  {
+    id: text().primaryKey().notNull(),
+    name: text().notNull(),
+    email: text().notNull(),
+    phone: text().notNull(),
+    meetingDate: text("meeting_date").notNull(),
+    meetingTime: text("meeting_time").notNull(),
+    timezone: text().notNull(),
+    topic: text().notNull(),
+    status: text({ enum: BOOKING_STATUSES }).notNull().default("scheduled"),
+    createdAt: integer("created_at").notNull(),
+  },
+  (table) => [
+    index("bookings_date_idx").on(table.meetingDate, table.meetingTime),
+    index("bookings_created_idx").on(table.createdAt, table.id),
   ],
 );

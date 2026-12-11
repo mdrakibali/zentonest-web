@@ -12,6 +12,7 @@ import {
   Inbox,
   LayoutGrid,
   PanelLeft,
+  SlidersHorizontal,
   Wrench,
   X,
 } from "lucide-react";
@@ -47,6 +48,11 @@ const contentLinks = [
 
 const workspaceLinks = [
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
+  {
+    href: "/dashboard/settings",
+    label: "Site settings",
+    icon: SlidersHorizontal,
+  },
 ];
 
 const overview = { href: "/dashboard", label: "Overview", icon: LayoutGrid };

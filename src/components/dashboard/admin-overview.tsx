@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FolderKanban, Plus } from "lucide-react";
+import {
+  ArrowUpRight,
+  FolderKanban,
+  Plus,
+  SlidersHorizontal,
+} from "lucide-react";
 
 import { AdminHeading } from "@/components/dashboard/admin-heading";
 import { Badge } from "@/components/ui/badge";
@@ -155,7 +160,15 @@ export function AdminOverview({
           <CardHeader>
             <CardTitle>Studio tools</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="divide-y">
+            <Link
+              href="/dashboard/settings"
+              className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <SlidersHorizontal className="size-4" aria-hidden="true" /> Site
+              Settings
+              <ArrowUpRight className="ms-auto size-3.5" aria-hidden="true" />
+            </Link>
             <Link
               href="/dashboard/projects"
               className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"

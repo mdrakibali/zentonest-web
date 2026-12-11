@@ -1,12 +1,48 @@
 "use client";
 
-import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
+import {
+  domMax,
+  LazyMotion,
+  MotionConfig,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
+
+function ScrollProgressBar() {
+  const shouldReduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (shouldReduceMotion) {
+    return null;
+  }
+
+  return (
+    <m.div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-brand-surface-accent/90"
+      style={{ scaleX }}
+    />
+  );
+}
 
 export function HomeMotion({ children }: { children: ReactNode }) {
   return (
-    <LazyMotion features={domAnimation}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    <LazyMotion features={domMax}>
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <ScrollProgressBar />
+        {children}
+      </MotionConfig>
     </LazyMotion>
   );
 }

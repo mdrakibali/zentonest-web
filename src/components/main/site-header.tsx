@@ -10,7 +10,7 @@ import { getServiceNavigation } from "@/services/site-content";
 export async function SiteHeader() {
   const services = await getServiceNavigation();
   return (
-    <header className="relative z-40 border-b border-brand-surface-border/60 bg-brand-surface text-brand-surface-foreground">
+    <header className="sticky top-0 z-40 border-b border-brand-surface-border/60 bg-brand-surface/95 text-brand-surface-foreground backdrop-blur-md">
       <div
         id="site-header-container"
         className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5"

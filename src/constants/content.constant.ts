@@ -11,3 +11,30 @@ export const INDUSTRY_PLACEMENTS = [
   "featured",
 ] as const;
 export const SITE_CONTENT_TAG = "site-content";
+export const SITE_SETTINGS_TAG = "site-settings";
+export const SITE_SETTINGS_ID = "default";
+
+export const DEFAULT_SITE_SETTINGS = {
+  phoneDisplay: "01319101179",
+  whatsappNumber: "+8801319101179",
+  whatsappMessage: "Hi ZentoNest, I'd like to discuss a software project.",
+  calendlyUrl: "",
+  bookingNote:
+    "Pick a convenient 20-minute slot to discuss your product goals, timeline, and budget.",
+  responseTime: "Replies within 2 hours (Sun–Thu, 10 AM–8 PM BST)",
+  studioEmail: "hello@zentonest.com",
+  heroPrimaryCtaLabel: "Start a project",
+  heroPrimaryCtaHref: "/contact",
+  heroSecondaryCtaLabel: "Explore case studies",
+  heroSecondaryCtaHref: "/case-studies",
+  facebookUrl:
+    process.env.NEXT_PUBLIC_FACEBOOK_URL ||
+    "https://www.facebook.com/zentonest",
+  linkedinUrl:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+    "https://www.linkedin.com/company/zentonest/",
+  instagramUrl:
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
+    "https://www.instagram.com/zentonest/",
+  githubUrl: "https://github.com/mdrakibali/zentonest-web",
+} as const;

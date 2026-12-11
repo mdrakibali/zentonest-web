@@ -2,10 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
+import {
+  RevealStagger,
+  RevealStaggerItem,
+} from "@/components/main/scroll-motion";
 import { SocialLinks } from "@/components/main/social-links";
 import { FOOTER_NAVIGATION } from "@/constants/navigation.constant";
+import { getSiteSettings } from "@/services/site-settings";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const settings = await getSiteSettings();
+
   return (
     <footer className="bg-brand-surface text-brand-surface-foreground">
       <div className="mx-auto max-w-6xl px-4 sm:px-5">
@@ -18,8 +25,11 @@ export function SiteFooter() {
           />
         </div>
 
-        <div className="grid gap-8 py-8 sm:grid-cols-[repeat(2,minmax(0,1fr))] sm:py-10 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
-          <div className="sm:col-span-2 md:col-span-1">
+        <RevealStagger
+          stagger={0.08}
+          className="grid gap-8 py-8 sm:grid-cols-[repeat(2,minmax(0,1fr))] sm:py-10 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]"
+        >
+          <RevealStaggerItem className="sm:col-span-2 md:col-span-1">
             <Link
               href="/"
               className="-ml-2 inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent"
@@ -35,26 +45,28 @@ export function SiteFooter() {
               A software design and development studio for startups and growing
               teams.
             </p>
-            <SocialLinks />
-          </div>
+            <SocialLinks urls={settings} />
+          </RevealStaggerItem>
           {FOOTER_NAVIGATION.map(({ label, links }) => (
-            <nav key={label} aria-label={`Footer ${label.toLowerCase()}`}>
-              <h3 className="text-sm font-bold">{label}</h3>
-              <ul className="mt-2 grid gap-0.5">
-                {links.map(({ href, label: linkLabel }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-flex min-h-8 items-center rounded-sm text-sm text-brand-surface-muted hover:text-brand-surface-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent"
-                    >
-                      {linkLabel}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <RevealStaggerItem key={label}>
+              <nav aria-label={`Footer ${label.toLowerCase()}`}>
+                <h3 className="text-sm font-bold">{label}</h3>
+                <ul className="mt-2 grid gap-0.5">
+                  {links.map(({ href, label: linkLabel }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className="inline-flex min-h-8 items-center rounded-sm text-sm text-brand-surface-muted transition-colors hover:text-brand-surface-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent"
+                      >
+                        {linkLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </RevealStaggerItem>
           ))}
-        </div>
+        </RevealStagger>
 
         <p className="border-t border-brand-surface-border py-5 text-xs text-brand-surface-muted">
           © {new Date().getUTCFullYear()} ZentoNest

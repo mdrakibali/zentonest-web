@@ -2,6 +2,12 @@ import { ArrowUpRight } from "lucide-react";
 
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { IndustryIcon } from "@/components/main/industry-icon";
+import {
+  RevealBlock,
+  RevealStagger,
+  RevealStaggerItem,
+} from "@/components/main/scroll-motion";
+import { WaveText } from "@/components/main/wave-text";
 import { LinkButton } from "@/components/ui/button";
 import {
   contentImage,
@@ -47,14 +53,18 @@ export async function HomeIndustries({
           align="start"
         />
 
-        <ul
-          aria-label="Industries we serve"
+        <RevealStagger
+          as="ul"
+          stagger={0.055}
+          ariaLabel="Industries we serve"
           className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:grid-cols-3 lg:grid-cols-6"
         >
           {industries.map(({ slug, title, data: { icon }, ...entry }) => (
-            <li
+            <RevealStaggerItem
               key={slug}
-              className="flex min-w-0 flex-col items-start justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-card-foreground"
+              as="li"
+              hoverY={-4}
+              className="flex min-w-0 flex-col items-start justify-between gap-3 rounded-xl border border-border bg-card p-3.5 text-card-foreground motion-safe:transition-colors hover:border-link/45"
             >
               <IndustryIcon
                 icon={icon}
@@ -64,28 +74,32 @@ export async function HomeIndustries({
                     : undefined
                 }
               />
-              <span className="text-sm font-bold leading-snug text-heading">
+              <span className="text-sm leading-snug font-bold text-heading">
                 {title}
               </span>
-            </li>
+            </RevealStaggerItem>
           ))}
-        </ul>
+        </RevealStagger>
 
         {education.length || featured.length ? (
           <>
             <Subheading className="mt-9 text-2xl font-extrabold tracking-tight text-heading sm:mt-12">
-              Education and portfolio websites
+              <WaveText>Education and portfolio websites</WaveText>
             </Subheading>
             <div className="mt-4 grid gap-4 sm:mt-5 lg:grid-cols-[1.6fr_1fr]">
-              <ul
-                aria-label="Education websites"
+              <RevealStagger
+                as="ul"
+                stagger={0.07}
+                ariaLabel="Education websites"
                 className="grid gap-4 sm:grid-cols-2"
               >
                 {education.map(
                   ({ slug, title, data: { icon, description }, ...entry }) => (
-                    <li
+                    <RevealStaggerItem
                       key={slug}
-                      className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-5"
+                      as="li"
+                      hoverY={-3}
+                      className="flex items-start gap-3.5 rounded-2xl border border-border bg-card p-4 text-card-foreground motion-safe:transition-colors hover:border-link/45 sm:p-5"
                     >
                       <IndustryIcon
                         icon={icon}
@@ -103,13 +117,13 @@ export async function HomeIndustries({
                           {description}
                         </p>
                       </div>
-                    </li>
+                    </RevealStaggerItem>
                   ),
                 )}
-              </ul>
+              </RevealStagger>
 
               {featured.length ? (
-                <div className="grid gap-4">
+                <RevealBlock direction="up" delay={0.12} className="grid gap-4">
                   {featured.map(
                     ({
                       slug,
@@ -152,7 +166,7 @@ export async function HomeIndustries({
                       </div>
                     ),
                   )}
-                </div>
+                </RevealBlock>
               ) : null}
             </div>
           </>

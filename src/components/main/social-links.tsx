@@ -1,9 +1,24 @@
 import { SOCIAL_LINKS } from "@/constants/social.constant";
+import { normalizeHttpsUrl } from "@/lib/contact-links";
+import type { SiteSettings } from "@/types/content.type";
 
-export function SocialLinks() {
+type SocialUrls = Pick<
+  SiteSettings,
+  "facebookUrl" | "linkedinUrl" | "instagramUrl" | "githubUrl"
+>;
+
+export function SocialLinks({ urls }: { urls?: SocialUrls }) {
+  const urlByName: Record<string, string | undefined> = {
+    Facebook: urls?.facebookUrl,
+    LinkedIn: urls?.linkedinUrl,
+    Instagram: urls?.instagramUrl,
+    GitHub: urls?.githubUrl,
+  };
+
   return (
     <ul aria-label="Social profiles" className="mt-3 flex flex-wrap gap-2">
-      {SOCIAL_LINKS.map(({ name, icon, href }) => {
+      {SOCIAL_LINKS.map(({ name, icon, href: fallbackHref }) => {
+        const resolved = normalizeHttpsUrl(urlByName[name] ?? fallbackHref);
         const image = (
           <span
             aria-hidden="true"
@@ -12,12 +27,14 @@ export function SocialLinks() {
           />
         );
         const style =
-          "grid size-9 place-items-center rounded-full border border-brand-surface-border text-brand-surface-foreground";
+          "grid size-9 place-items-center rounded-full border border-brand-surface-border text-brand-surface-foreground transition-colors hover:border-brand-surface-accent hover:text-brand-surface-accent";
         return (
           <li key={name}>
-            {href?.startsWith("https://") ? (
+            {resolved ? (
               <a
-                href={href}
+                href={resolved}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={name}
                 className={`${style} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-surface-accent`}
               >
@@ -27,7 +44,7 @@ export function SocialLinks() {
               <span
                 role="img"
                 aria-label={`${name} profile unavailable`}
-                className={`${style} opacity-60`}
+                className="grid size-9 place-items-center rounded-full border border-brand-surface-border text-brand-surface-foreground opacity-60"
               >
                 {image}
               </span>

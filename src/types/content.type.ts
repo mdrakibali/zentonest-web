@@ -47,3 +47,21 @@ export type ServiceNavEntry = Pick<
   PublicService,
   "id" | "slug" | "group" | "shortTitle" | "menuDescription"
 >;
+
+export type SiteSettings = {
+  phoneDisplay: string;
+  whatsappNumber: string;
+  whatsappMessage: string;
+  calendlyUrl: string;
+  bookingNote: string;
+  responseTime: string;
+  studioEmail: string;
+  heroPrimaryCtaLabel: string;
+  heroPrimaryCtaHref: string;
+  heroSecondaryCtaLabel: string;
+  heroSecondaryCtaHref: string;
+  facebookUrl: string;
+  linkedinUrl: string;
+  instagramUrl: string;
+  githubUrl: string;
+};

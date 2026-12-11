@@ -1,8 +1,9 @@
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
 import { ProjectInquiry } from "@/components/main/project-inquiry";
+import { RevealStagger } from "@/components/main/scroll-motion";
 import { ServiceDirectoryCard } from "@/components/main/service-directory-card";
-import { getPublicServices } from "@/services/site-content";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getPublicServices } from "@/services/site-content";
 
 export const metadata = pageMetadata({
   title: "Software & Design Services",
@@ -27,11 +28,15 @@ export default async function ServicesPage() {
           />
         </div>
       </div>
-      <ul className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:grid-cols-2 sm:px-5 sm:py-14 lg:grid-cols-3">
+      <RevealStagger
+        as="ul"
+        stagger={0.07}
+        className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:grid-cols-2 sm:px-5 sm:py-14 lg:grid-cols-3"
+      >
         {services.map((service) => (
           <ServiceDirectoryCard key={service.id} service={service} />
         ))}
-      </ul>
+      </RevealStagger>
       <ProjectInquiry />
     </main>
   );

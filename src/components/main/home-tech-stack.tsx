@@ -1,9 +1,31 @@
+import type { ReactNode } from "react";
+
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
+import { RevealStagger } from "@/components/main/scroll-motion";
+import { TechStackTabs } from "@/components/main/tech-stack-tabs";
 import { TechnologyTile } from "@/components/main/technology-tile";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TECHNOLOGY_CATEGORIES } from "@/constants/technology.constant";
 
+type CategoryId = (typeof TECHNOLOGY_CATEGORIES)[number]["id"];
+
 export function HomeTechStack() {
+  const panels = Object.fromEntries(
+    TECHNOLOGY_CATEGORIES.map(({ id, tools }) => [
+      id,
+      <RevealStagger
+        key={id}
+        as="ul"
+        stagger={0.035}
+        delay={0.02}
+        className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6"
+      >
+        {tools.map((tool) => (
+          <TechnologyTile key={tool} technology={tool} category={id} />
+        ))}
+      </RevealStagger>,
+    ]),
+  ) as Record<CategoryId, ReactNode>;
+
   return (
     <section
       id="tech-stack"
@@ -17,33 +39,7 @@ export function HomeTechStack() {
           title="Tools for building and running software"
         />
 
-        <Tabs defaultValue="web" className="mt-7 gap-5 sm:mt-9 sm:gap-8">
-          <TabsList
-            aria-label="Technology categories"
-            variant="navigation"
-            className="mx-auto max-w-full"
-          >
-            {TECHNOLOGY_CATEGORIES.map(({ id, label }) => (
-              <TabsTrigger key={id} value={id}>
-                {label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          {TECHNOLOGY_CATEGORIES.map(({ id, tools }) => (
-            <TabsContent
-              key={id}
-              value={id}
-              className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
-                {tools.map((tool) => (
-                  <TechnologyTile key={tool} technology={tool} category={id} />
-                ))}
-              </ul>
-            </TabsContent>
-          ))}
-        </Tabs>
+        <TechStackTabs panels={panels} />
       </div>
     </section>
   );

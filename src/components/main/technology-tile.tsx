@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   ChartLine,
   Cloud,
@@ -8,7 +7,9 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 
+import { RevealStaggerItem } from "@/components/main/scroll-motion";
 import {
   TECHNOLOGIES,
   type TechnologyCategory,
@@ -47,7 +48,11 @@ export function TechnologyTile({
   const logo = technology === "reactnative" ? "react" : technology;
 
   return (
-    <li className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-card px-2 py-4 text-center sm:min-h-32">
+    <RevealStaggerItem
+      as="li"
+      hoverY={-4}
+      className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-xl border border-border bg-card px-2 py-4 text-center motion-safe:transition-colors hover:border-link/45 sm:min-h-32"
+    >
       <span className="grid size-13 place-items-center rounded-xl bg-brand-surface-foreground text-brand-surface">
         {technologiesWithoutBrandAsset.has(technology) ? (
           <Icon aria-hidden="true" className="size-8" strokeWidth={1.75} />
@@ -64,6 +69,6 @@ export function TechnologyTile({
       <span className="text-sm font-semibold text-card-foreground">
         {TECHNOLOGIES[technology]}
       </span>
-    </li>
+    </RevealStaggerItem>
   );
 }

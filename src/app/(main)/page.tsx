@@ -12,6 +12,7 @@ import {
   getPublicCaseStudies,
   getPublicServices,
 } from "@/services/site-content";
+import { getSiteSettings } from "@/services/site-settings";
 
 export const metadata = pageMetadata({
   title: "Software Design & Development Studio",
@@ -25,14 +26,15 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [services, studies] = await Promise.all([
+  const [services, studies, settings] = await Promise.all([
     getPublicServices(),
     getPublicCaseStudies(),
+    getSiteSettings(),
   ]);
   const featured = studies.filter((study) => study.featured);
   return (
     <main>
-      <HomeHero services={services} />
+      <HomeHero services={services} settings={settings} />
       <HomeServices services={services} />
       <HomeIndustries />
       <HomeAbout />

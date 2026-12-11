@@ -29,6 +29,20 @@
       "when": 1796899193528,
       "tag": "0003_initial_site_content",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796963970851,
+      "tag": "0004_site_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796964923674,
+      "tag": "0005_meeting_bookings",
+      "breakpoints": true
     }
   ]
 }
