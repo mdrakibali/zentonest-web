@@ -1,9 +1,11 @@
-import type { ComponentProps, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
+
+export type FormFieldError = string | string[];
 
 export type FormInputProps = Omit<ComponentProps<"input">, "size"> & {
   label?: string;
-  error?: string;
+  error?: FormFieldError;
   hint?: string;
   icon?: LucideIcon;
   rightSlot?: ReactNode;
@@ -23,14 +25,14 @@ export type FormSelectProps = {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  error?: string;
+  error?: FormFieldError;
   required?: boolean;
   disabled?: boolean;
 };
 
 export type FormTextareaProps = ComponentProps<"textarea"> & {
   label?: string;
-  error?: string;
+  error?: FormFieldError;
   hint?: string;
 };
 

@@ -4,7 +4,7 @@ import {
   RevealStagger,
   RevealStaggerItem,
 } from "@/components/main/scroll-motion";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, LinkButton } from "@/components/ui/button";
 import {
   buildTelHref,
   buildWhatsappHref,
@@ -40,28 +40,28 @@ export function ContactChannels({ settings }: { settings: SiteSettings }) {
               "Pick a 20-minute slot to discuss scope, timeline, and next steps."}
           </p>
         </div>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <LinkButton
+            href="#schedule-meeting"
+            variant="cta"
+            className="rounded-full"
+          >
+            Pick a date & time
+          </LinkButton>
           {calendlyHref ? (
             <a
               href={calendlyHref}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "cta" }), "rounded-full")}
-            >
-              Schedule on Calendly
-              <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
-            </a>
-          ) : (
-            <a
-              href="#brief-title"
               className={cn(
-                buttonVariants({ variant: "outline" }),
+                buttonVariants({ variant: "outline", size: "sm" }),
                 "rounded-full",
               )}
             >
-              Request a meeting slot
+              Calendly
+              <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
             </a>
-          )}
+          ) : null}
         </div>
       </RevealStaggerItem>
 
@@ -94,15 +94,13 @@ export function ContactChannels({ settings }: { settings: SiteSettings }) {
               <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
             </a>
           ) : (
-            <a
+            <LinkButton
               href="#brief-title"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "rounded-full",
-              )}
+              variant="outline"
+              className="rounded-full"
             >
               Send a brief instead
-            </a>
+            </LinkButton>
           )}
         </div>
       </RevealStaggerItem>
@@ -135,15 +133,13 @@ export function ContactChannels({ settings }: { settings: SiteSettings }) {
               Call {settings.phoneDisplay}
             </a>
           ) : (
-            <a
+            <LinkButton
               href="#brief-title"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "rounded-full",
-              )}
+              variant="outline"
+              className="rounded-full"
             >
               Send a brief instead
-            </a>
+            </LinkButton>
           )}
         </div>
       </RevealStaggerItem>

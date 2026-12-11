@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  CalendarDays,
   FolderKanban,
   Plus,
   SlidersHorizontal,
@@ -161,6 +162,14 @@ export function AdminOverview({
             <CardTitle>Studio tools</CardTitle>
           </CardHeader>
           <CardContent className="divide-y">
+            <Link
+              href="/dashboard/bookings"
+              className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <CalendarDays className="size-4" aria-hidden="true" /> Scheduled
+              Meetings
+              <ArrowUpRight className="ms-auto size-3.5" aria-hidden="true" />
+            </Link>
             <Link
               href="/dashboard/settings"
               className="flex items-center gap-2 rounded-md py-2.5 text-sm font-semibold hover:text-link focus-visible:outline-2 focus-visible:outline-ring"

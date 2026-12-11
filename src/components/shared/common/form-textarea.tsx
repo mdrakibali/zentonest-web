@@ -5,6 +5,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
+import { resolveFieldError } from "@/lib/form-data";
 import { cn } from "@/lib/utils";
 
 import type { FormTextareaProps } from "@/types/form.type";
@@ -21,19 +22,20 @@ export function FormTextarea({
   "aria-describedby": callerDescribedBy,
   ...props
 }: FormTextareaProps) {
+  const resolvedError = resolveFieldError(error);
   const inputId = id ?? name;
   const errorId = inputId ? `${inputId}-error` : undefined;
   const hintId = inputId ? `${inputId}-hint` : undefined;
   const describedBy = [
     callerDescribedBy,
-    error ? errorId : null,
-    hint && !error ? hintId : null,
+    resolvedError ? errorId : null,
+    hint && !resolvedError ? hintId : null,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <Field data-invalid={error ? "true" : undefined}>
+    <Field data-invalid={resolvedError ? "true" : undefined}>
       {label ? (
         <FieldLabel htmlFor={inputId}>
           <span>{label}</span>
@@ -50,19 +52,22 @@ export function FormTextarea({
         name={name}
         required={required}
         disabled={disabled}
-        aria-invalid={error ? true : undefined}
+        aria-invalid={resolvedError ? true : undefined}
         aria-describedby={describedBy || undefined}
         className={cn(
-          error && "border-destructive focus-visible:border-destructive",
+          resolvedError &&
+            "border-destructive focus-visible:border-destructive",
           className,
         )}
         {...props}
       />
 
-      {hint && !error ? (
+      {hint && !resolvedError ? (
         <FieldDescription id={hintId}>{hint}</FieldDescription>
       ) : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {resolvedError ? (
+        <FieldError id={errorId}>{resolvedError}</FieldError>
+      ) : null}
     </Field>
   );
 }

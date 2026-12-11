@@ -9,71 +9,16 @@ import { MAX_MEDIA_BYTES, MEDIA_TYPES } from "@/constants/admin.constant";
 import { SITE_CONTENT_TAG } from "@/constants/content.constant";
 import { studioDb } from "@/db/client";
 import { siteContent } from "@/db/schema";
+import { parseContentPayload } from "@/lib/content-form";
+import { extractFormStrings } from "@/lib/form-data";
 import { requireAdmin } from "@/services/admin-session";
 import type { ContentKind } from "@/types/content.type";
 import type { StudioActionState } from "@/types/studio.type";
 import {
-  caseStudyFieldsSchema,
   contentFieldsSchema,
   contentKindSchema,
   contentSlugSchema,
-  industryFieldsSchema,
-  publishedCaseStudySchema,
-  publishedIndustrySchema,
-  publishedServiceSchema,
-  serviceFieldsSchema,
 } from "@/validators/content.validator";
-
-function lines(text = "") {
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
-
-function structuredLines(text: string | undefined) {
-  return lines(text).map((line) => {
-    const separator = line.indexOf("|");
-    return separator < 0
-      ? [line, ""]
-      : [line.slice(0, separator).trim(), line.slice(separator + 1).trim()];
-  });
-}
-
-function readPayload(kind: ContentKind, values: Record<string, string>) {
-  const published = values.status === "published";
-  switch (kind) {
-    case "case-studies":
-      return (
-        published ? publishedCaseStudySchema : caseStudyFieldsSchema
-      ).safeParse({
-        ...values,
-        featured: values.featured === "on",
-        scope: lines(values.scope),
-        challenges: structuredLines(values.challenges).map(
-          ([title, description]) => ({ title, description }),
-        ),
-        features: structuredLines(values.features).map(
-          ([title, description]) => ({ title, description }),
-        ),
-        stack: structuredLines(values.stack).map(([label, list]) => ({
-          label,
-          tools: list
-            .split(",")
-            .map((tool) => tool.trim())
-            .filter(Boolean),
-        })),
-      });
-    case "services":
-      return (
-        published ? publishedServiceSchema : serviceFieldsSchema
-      ).safeParse({ ...values, capabilities: lines(values.capabilities) });
-    case "industries":
-      return (
-        published ? publishedIndustrySchema : industryFieldsSchema
-      ).safeParse(values);
-  }
-}
 
 async function discardCover(key: string) {
   try {
@@ -100,31 +45,34 @@ export async function saveContent(
   kind: ContentKind,
   slug: string | null,
   revision: string | null,
-  _state: StudioActionState,
-  form: FormData,
+  _prevState: StudioActionState,
+  formData: FormData,
 ): Promise<StudioActionState> {
   await requireAdmin();
-  if (!contentKindSchema.safeParse(kind).success)
-    return { error: "Invalid content type." };
+  if (!contentKindSchema.safeParse(kind).success) {
+    return {
+      success: false,
+      message: "Invalid content type.",
+      timestamp: Date.now(),
+    };
+  }
 
-  const values = Object.fromEntries(
-    Array.from(form).flatMap(([key, value]) =>
-      typeof value === "string" && !key.startsWith("$ACTION")
-        ? [[key, value]]
-        : [],
-    ),
-  ) as Record<string, string>;
+  const values = extractFormStrings(formData);
   values.slug = slug ?? values.slug;
   values.imageAlt ??= "";
+
   const common = contentFieldsSchema.safeParse(values);
-  const payload = readPayload(kind, values);
+  const payload = parseContentPayload(kind, values);
   if (!common.success || !payload.success) {
     return {
-      fields: {
+      success: false,
+      message: "",
+      errors: {
         ...(!common.success ? common.error.flatten().fieldErrors : {}),
         ...(!payload.success ? payload.error.flatten().fieldErrors : {}),
       },
-      values,
+      inputs: values,
+      timestamp: Date.now(),
     };
   }
 
@@ -152,12 +100,24 @@ export async function saveContent(
       .limit(1);
   } catch {
     console.error("CMS save preflight failed");
-    return { error: "Could not load this entry. Try again.", values };
+    return {
+      success: false,
+      message: "Could not load this entry. Try again.",
+      inputs: values,
+      timestamp: Date.now(),
+    };
   }
-  if ((current?.revision ?? null) !== revision)
-    return { error: "This entry changed. Reload before saving again.", values };
 
-  const file = form.get("image");
+  if ((current?.revision ?? null) !== revision) {
+    return {
+      success: false,
+      message: "This entry changed. Reload before saving again.",
+      inputs: values,
+      timestamp: Date.now(),
+    };
+  }
+
+  const file = formData.get("image");
   let uploaded: string | null = null;
   if (file instanceof File && file.size > 0) {
     if (
@@ -166,10 +126,13 @@ export async function saveContent(
       !MEDIA_TYPES.includes(file.type)
     ) {
       return {
-        fields: {
+        success: false,
+        message: "",
+        errors: {
           image: ["Choose a JPEG, PNG, WebP, AVIF or GIF up to 5 MB."],
         },
-        values,
+        inputs: values,
+        timestamp: Date.now(),
       };
     }
 
@@ -179,12 +142,15 @@ export async function saveContent(
       common.data.status === "published"
     ) {
       return {
-        fields: {
+        success: false,
+        message: "",
+        errors: {
           imageAlt: [
             "Describe the cover image for readers using assistive technology.",
           ],
         },
-        values,
+        inputs: values,
+        timestamp: Date.now(),
       };
     }
 
@@ -195,7 +161,12 @@ export async function saveContent(
       });
     } catch {
       console.error("CMS cover upload failed");
-      return { error: "Could not upload the cover. Try again.", values };
+      return {
+        success: false,
+        message: "Could not upload the cover. Try again.",
+        inputs: values,
+        timestamp: Date.now(),
+      };
     }
   }
 
@@ -205,8 +176,11 @@ export async function saveContent(
     !(uploaded || current?.imageKey || current?.imagePath)
   ) {
     return {
-      fields: { image: ["Add a cover before publishing this case study."] },
-      values,
+      success: false,
+      message: "",
+      errors: { image: ["Add a cover before publishing this case study."] },
+      inputs: values,
+      timestamp: Date.now(),
     };
   }
 
@@ -216,8 +190,11 @@ export async function saveContent(
     !common.data.imageAlt
   ) {
     return {
-      fields: { imageAlt: ["Add a description for the cover image."] },
-      values,
+      success: false,
+      message: "",
+      errors: { imageAlt: ["Add a description for the cover image."] },
+      inputs: values,
+      timestamp: Date.now(),
     };
   }
 
@@ -246,16 +223,23 @@ export async function saveContent(
     if (!saved) {
       if (uploaded) await discardCover(uploaded);
       return {
-        error: revision
+        success: false,
+        message: revision
           ? "This entry changed. Reload before saving again."
           : "This slug is already in use.",
-        values,
+        inputs: values,
+        timestamp: Date.now(),
       };
     }
   } catch {
     if (uploaded) await discardCover(uploaded);
     console.error("CMS save failed");
-    return { error: "Could not save this entry. Try again.", values };
+    return {
+      success: false,
+      message: "Could not save this entry. Try again.",
+      inputs: values,
+      timestamp: Date.now(),
+    };
   }
 
   if (uploaded && current?.imageKey) await discardCover(current.imageKey);
@@ -272,8 +256,13 @@ export async function deleteContent(
   if (
     !contentKindSchema.safeParse(kind).success ||
     !contentSlugSchema.safeParse(slug).success
-  )
-    return { error: "Invalid content entry." };
+  ) {
+    return {
+      success: false,
+      message: "Invalid content entry.",
+      timestamp: Date.now(),
+    };
+  }
 
   try {
     const [entry] = await studioDb()
@@ -286,11 +275,21 @@ export async function deleteContent(
         ),
       )
       .returning({ imageKey: siteContent.imageKey });
-    if (!entry) return { error: "This entry changed. Reload and try again." };
+    if (!entry) {
+      return {
+        success: false,
+        message: "This entry changed. Reload and try again.",
+        timestamp: Date.now(),
+      };
+    }
     if (entry.imageKey) await discardCover(entry.imageKey);
   } catch {
     console.error("CMS delete failed");
-    return { error: "Could not delete this entry. Try again." };
+    return {
+      success: false,
+      message: "Could not delete this entry. Try again.",
+      timestamp: Date.now(),
+    };
   }
 
   refreshContent(kind);

@@ -8,8 +8,13 @@ import { redirect } from "next/navigation";
 import { PROJECTS_CACHE_TAG } from "@/constants/admin.constant";
 import { studioDb } from "@/db/client";
 import { inquiries, projects } from "@/db/schema";
+import { extractFormStrings } from "@/lib/form-data";
 import { requestClientKey, requireAdmin } from "@/services/admin-session";
-import type { StudioActionState } from "@/types/studio.type";
+import type {
+  InquiryInputs,
+  ProjectInputs,
+  StudioActionState,
+} from "@/types/studio.type";
 import {
   inquirySchema,
   inquiryStatusSchema,
@@ -28,32 +33,34 @@ function refreshInquiries() {
   revalidatePath("/dashboard/inquiries");
 }
 
-function formText(form: FormData, name: string) {
-  const value = form.get(name);
-  return typeof value === "string" ? value : "";
-}
-
 export async function saveProject(
   id: string | null,
-  _state: StudioActionState,
-  form: FormData,
-): Promise<StudioActionState> {
+  _prevState: StudioActionState<ProjectInputs>,
+  formData: FormData,
+): Promise<StudioActionState<ProjectInputs>> {
   await requireAdmin();
-  if (id !== null && !recordIdSchema.safeParse(id).success)
-    return { error: "Invalid project." };
+  if (id !== null && !recordIdSchema.safeParse(id).success) {
+    return {
+      success: false,
+      message: "Invalid project.",
+      timestamp: Date.now(),
+    };
+  }
 
-  const values = {
-    name: formText(form, "name"),
-    client: formText(form, "client"),
-    description: formText(form, "description"),
-    status: formText(form, "status"),
-  };
-  const result = projectSchema.safeParse(values);
-  if (!result.success)
-    return { fields: result.error.flatten().fieldErrors, values };
+  const values = extractFormStrings(formData);
+  const parsed = projectSchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: "",
+      errors: parsed.error.flatten().fieldErrors,
+      inputs: values,
+      timestamp: Date.now(),
+    };
+  }
 
   try {
-    const data = { ...result.data, updatedAt: Date.now() };
+    const data = { ...parsed.data, updatedAt: Date.now() };
     if (id === null) {
       await studioDb()
         .insert(projects)
@@ -64,11 +71,23 @@ export async function saveProject(
         .set(data)
         .where(eq(projects.id, id))
         .returning({ id: projects.id });
-      if (!project) return { error: "This project was deleted.", values };
+      if (!project) {
+        return {
+          success: false,
+          message: "This project was deleted.",
+          inputs: values,
+          timestamp: Date.now(),
+        };
+      }
     }
   } catch {
     console.error("Project save failed");
-    return { error: "Could not save the project. Try again.", values };
+    return {
+      success: false,
+      message: "Could not save the project. Try again.",
+      inputs: values,
+      timestamp: Date.now(),
+    };
   }
 
   refreshProjects();
@@ -78,14 +97,23 @@ export async function saveProject(
 
 export async function removeProject(id: string): Promise<StudioActionState> {
   await requireAdmin();
-  if (!recordIdSchema.safeParse(id).success)
-    return { error: "Invalid project." };
+  if (!recordIdSchema.safeParse(id).success) {
+    return {
+      success: false,
+      message: "Invalid project.",
+      timestamp: Date.now(),
+    };
+  }
 
   try {
     await studioDb().delete(projects).where(eq(projects.id, id));
   } catch {
     console.error("Project deletion failed");
-    return { error: "Could not delete the project. Try again." };
+    return {
+      success: false,
+      message: "Could not delete the project. Try again.",
+      timestamp: Date.now(),
+    };
   }
   refreshProjects();
   revalidatePath(`/dashboard/projects/${id}`);
@@ -93,52 +121,81 @@ export async function removeProject(id: string): Promise<StudioActionState> {
 }
 
 export async function submitInquiry(
-  _state: StudioActionState,
-  form: FormData,
-): Promise<StudioActionState> {
-  if (formText(form, "website")) return { success: "Your brief was sent." };
+  _prevState: StudioActionState<InquiryInputs>,
+  formData: FormData,
+): Promise<StudioActionState<InquiryInputs>> {
+  const values = extractFormStrings(formData);
+  if (values.website) {
+    return {
+      success: true,
+      message: "Your brief was sent.",
+      timestamp: Date.now(),
+    };
+  }
 
-  const values = {
-    name: formText(form, "name"),
-    email: formText(form, "email"),
-    subject: formText(form, "subject"),
-    message: formText(form, "message"),
-  };
-  const result = inquirySchema.safeParse(values);
-  if (!result.success)
-    return { fields: result.error.flatten().fieldErrors, values };
+  const parsed = inquirySchema.safeParse(values);
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: "",
+      errors: parsed.error.flatten().fieldErrors,
+      inputs: values,
+      timestamp: Date.now(),
+    };
+  }
 
   try {
     const { success } = await env.INQUIRY_LIMIT.limit({
       key: await requestClientKey(),
     });
-    if (!success)
-      return { error: "Too many submissions. Try again in a minute.", values };
+    if (!success) {
+      return {
+        success: false,
+        message: "Too many submissions. Try again in a minute.",
+        inputs: values,
+        timestamp: Date.now(),
+      };
+    }
+
     await studioDb()
       .insert(inquiries)
       .values({
-        ...result.data,
+        ...parsed.data,
         id: crypto.randomUUID(),
         createdAt: Date.now(),
       });
   } catch {
     console.error("Inquiry submission failed");
-    return { error: "Could not send your brief. Try again.", values };
+    return {
+      success: false,
+      message: "Could not send your brief. Try again.",
+      inputs: values,
+      timestamp: Date.now(),
+    };
   }
 
   refreshInquiries();
-  return { success: "Your brief was sent." };
+  return {
+    success: true,
+    message: "Your brief was sent.",
+    timestamp: Date.now(),
+  };
 }
 
 export async function updateInquiry(
   id: string,
-  _state: StudioActionState,
-  form: FormData,
+  _prevState: StudioActionState,
+  formData: FormData,
 ): Promise<StudioActionState> {
   await requireAdmin();
-  const status = inquiryStatusSchema.safeParse(form.get("status"));
-  if (!recordIdSchema.safeParse(id).success || !status.success)
-    return { error: "Choose a valid inquiry status." };
+  const status = inquiryStatusSchema.safeParse(formData.get("status"));
+  if (!recordIdSchema.safeParse(id).success || !status.success) {
+    return {
+      success: false,
+      message: "Choose a valid inquiry status.",
+      timestamp: Date.now(),
+    };
+  }
 
   try {
     const [inquiry] = await studioDb()
@@ -146,27 +203,50 @@ export async function updateInquiry(
       .set({ status: status.data })
       .where(eq(inquiries.id, id))
       .returning({ id: inquiries.id });
-    if (!inquiry) return { error: "This inquiry was deleted." };
+    if (!inquiry) {
+      return {
+        success: false,
+        message: "This inquiry was deleted.",
+        timestamp: Date.now(),
+      };
+    }
   } catch {
     console.error("Inquiry update failed");
-    return { error: "Could not update the inquiry. Try again." };
+    return {
+      success: false,
+      message: "Could not update the inquiry. Try again.",
+      timestamp: Date.now(),
+    };
   }
 
   refreshInquiries();
   revalidatePath(`/dashboard/inquiries/${id}`);
-  return { success: "Inquiry updated." };
+  return {
+    success: true,
+    message: "Inquiry updated.",
+    timestamp: Date.now(),
+  };
 }
 
 export async function removeInquiry(id: string): Promise<StudioActionState> {
   await requireAdmin();
-  if (!recordIdSchema.safeParse(id).success)
-    return { error: "Invalid inquiry." };
+  if (!recordIdSchema.safeParse(id).success) {
+    return {
+      success: false,
+      message: "Invalid inquiry.",
+      timestamp: Date.now(),
+    };
+  }
 
   try {
     await studioDb().delete(inquiries).where(eq(inquiries.id, id));
   } catch {
     console.error("Inquiry deletion failed");
-    return { error: "Could not delete the inquiry. Try again." };
+    return {
+      success: false,
+      message: "Could not delete the inquiry. Try again.",
+      timestamp: Date.now(),
+    };
   }
   refreshInquiries();
   revalidatePath(`/dashboard/inquiries/${id}`);

@@ -12,4 +12,5 @@ CREATE TABLE `meeting_bookings` (
 );
 --> statement-breakpoint
 CREATE INDEX `bookings_date_idx` ON `meeting_bookings` (`meeting_date`,`meeting_time`);--> statement-breakpoint
-CREATE INDEX `bookings_created_idx` ON `meeting_bookings` (`created_at`,`id`);
+CREATE INDEX `bookings_created_idx` ON `meeting_bookings` (`created_at`,`id`);--> statement-breakpoint
+CREATE UNIQUE INDEX `meeting_bookings_active_slot_idx` ON `meeting_bookings` (`meeting_date`,`meeting_time`) WHERE `status` != 'cancelled';

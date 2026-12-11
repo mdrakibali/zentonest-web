@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useActionState } from "react";
 
@@ -10,6 +11,7 @@ import {
   IndustryEditorFields,
   ServiceEditorFields,
 } from "@/components/dashboard/content-fields";
+import { FormAlert } from "@/components/shared/common/form-alert";
 import { FormInput } from "@/components/shared/common/form-input";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
 import { Button, LinkButton } from "@/components/ui/button";
@@ -19,6 +21,9 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { MEDIA_TYPES } from "@/constants/admin.constant";
 import { CONTENT_STATUSES } from "@/constants/content.constant";
 import type { ContentEntry, ContentKind } from "@/types/content.type";
+import type { StudioActionState } from "@/types/studio.type";
+
+const CONTENT_INITIAL_STATE: StudioActionState = { success: false };
 
 export function ContentEditor({
   kind,
@@ -31,12 +36,12 @@ export function ContentEditor({
 }) {
   const [state, action, pending] = useActionState(
     saveContent.bind(null, kind, entry?.slug ?? null, entry?.revision ?? null),
-    {},
+    CONTENT_INITIAL_STATE,
   );
   const assetLabel = kind === "industries" ? "logo" : "cover";
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form action={action} noValidate className="flex flex-col gap-4">
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <Card>
           <CardHeader>
@@ -83,10 +88,11 @@ export function ContentEditor({
                 <FormInput
                   name="slug"
                   label="URL slug"
-                  error={state.fields?.slug?.[0]}
+                  error={state.errors?.slug}
                   maxLength={80}
-                  defaultValue={state.values?.slug ?? entry?.slug}
+                  defaultValue={state.inputs?.slug ?? entry?.slug}
                   readOnly={Boolean(entry)}
+                  disabled={pending}
                   required
                 />
                 <ContentSelect
@@ -99,13 +105,14 @@ export function ContentEditor({
                 <FormInput
                   name="position"
                   label="Display order"
-                  error={state.fields?.position?.[0]}
+                  error={state.errors?.position}
                   type="number"
                   min={0}
                   max={9999}
                   defaultValue={
-                    state.values?.position ?? entry?.position ?? 100
+                    state.inputs?.position ?? entry?.position ?? 100
                   }
+                  disabled={pending}
                   required
                 />
                 {kind === "case-studies" ? (
@@ -115,9 +122,10 @@ export function ContentEditor({
                       name="featured"
                       id="featured"
                       className="cursor-pointer"
+                      disabled={pending}
                       defaultChecked={
-                        state.values
-                          ? state.values.featured === "on"
+                        state.inputs
+                          ? state.inputs.featured === "on"
                           : entry?.kind === kind && entry.data.featured
                       }
                     />
@@ -156,7 +164,8 @@ export function ContentEditor({
                   label={
                     image ? `Replace ${assetLabel}` : `Upload ${assetLabel}`
                   }
-                  error={state.fields?.image?.[0]}
+                  error={state.errors?.image}
+                  disabled={pending}
                   accept={MEDIA_TYPES.filter((type) =>
                     type.startsWith("image/"),
                   ).join(",")}
@@ -166,6 +175,7 @@ export function ContentEditor({
                   name="imageAlt"
                   label="Image alt text"
                   state={state}
+                  disabled={pending}
                   defaultValue={entry?.imageAlt}
                   maxLength={240}
                 />
@@ -174,14 +184,28 @@ export function ContentEditor({
           </Card>
           <div className="flex flex-col items-start gap-3">
             <StudioFeedback state={state} />
-            {Object.keys(state.fields ?? {}).length > 0 ? (
-              <p role="alert" className="text-sm text-destructive">
-                Check the highlighted fields before saving.
-              </p>
+            {Object.keys(state.errors ?? {}).length > 0 ? (
+              <FormAlert message="Check the highlighted fields before saving." />
             ) : null}
             <div className="flex flex-wrap gap-2">
-              <Button type="submit" variant="cta" disabled={pending}>
-                {pending ? "Saving…" : "Save changes"}
+              <Button
+                type="submit"
+                variant="cta"
+                disabled={pending}
+                aria-busy={pending}
+              >
+                {pending ? (
+                  <>
+                    <Loader2
+                      aria-hidden="true"
+                      data-icon="inline-start"
+                      className="animate-spin"
+                    />
+                    <span>Saving…</span>
+                  </>
+                ) : (
+                  <span>Save changes</span>
+                )}
               </Button>
               <LinkButton href={`/dashboard/content/${kind}`} variant="outline">
                 Cancel

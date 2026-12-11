@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { resolveFieldError } from "@/lib/form-data";
 
 import type { FormSelectProps } from "@/types/form.type";
 
@@ -25,10 +26,11 @@ export function FormSelect({
   required = false,
   disabled = false,
 }: FormSelectProps) {
+  const resolvedError = resolveFieldError(error);
   const errorId = `${id}-error`;
 
   return (
-    <Field data-invalid={error ? "true" : undefined}>
+    <Field data-invalid={resolvedError ? "true" : undefined}>
       <FieldLabel htmlFor={id}>
         <span>{label}</span>
         {required ? (
@@ -50,8 +52,8 @@ export function FormSelect({
         <SelectTrigger
           id={id}
           className="w-full cursor-pointer"
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-invalid={resolvedError ? true : undefined}
+          aria-describedby={resolvedError ? errorId : undefined}
         >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
@@ -66,7 +68,9 @@ export function FormSelect({
         </SelectContent>
       </Select>
 
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {resolvedError ? (
+        <FieldError id={errorId}>{resolvedError}</FieldError>
+      ) : null}
     </Field>
   );
 }

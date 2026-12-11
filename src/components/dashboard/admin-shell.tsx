@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
   Building2,
+  CalendarDays,
   FilePenLine,
   FolderKanban,
   Inbox,
@@ -47,6 +48,7 @@ const contentLinks = [
 ];
 
 const workspaceLinks = [
+  { href: "/dashboard/bookings", label: "Meetings", icon: CalendarDays },
   { href: "/dashboard/inquiries", label: "Inquiries", icon: Inbox },
   {
     href: "/dashboard/settings",

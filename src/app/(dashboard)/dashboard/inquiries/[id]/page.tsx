@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/card";
 import { requireAdmin } from "@/services/admin-session";
 import { getInquiry } from "@/services/studio";
+import { formatRelativeTimestamp } from "@/lib/booking-dates";
 import { recordIdSchema } from "@/validators/studio.validator";
 
 export default async function InquiryPage({
@@ -51,6 +52,9 @@ export default async function InquiryPage({
               >
                 {inquiry.email}
               </a>
+              {inquiry.createdAt
+                ? ` · ${formatRelativeTimestamp(inquiry.createdAt)}`
+                : ""}
             </CardDescription>
           </CardHeader>
           <CardContent>

@@ -1,8 +1,10 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useActionState } from "react";
 
 import { saveSiteSettings } from "@/actions/settings.action";
+import { FormAlert } from "@/components/shared/common/form-alert";
 import { StudioFeedback, StudioField } from "@/components/shared/studio-fields";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,12 +16,18 @@ import {
 } from "@/components/ui/card";
 import { FieldGroup } from "@/components/ui/field";
 import type { SiteSettings } from "@/types/content.type";
+import type { StudioActionState } from "@/types/studio.type";
+
+const SETTINGS_INITIAL_STATE: StudioActionState = { success: false };
 
 export function SettingsForm({ settings }: { settings: SiteSettings }) {
-  const [state, action, pending] = useActionState(saveSiteSettings, {});
+  const [state, action, pending] = useActionState(
+    saveSiteSettings,
+    SETTINGS_INITIAL_STATE,
+  );
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form action={action} noValidate className="flex flex-col gap-5">
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader>
@@ -189,13 +197,27 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       <div className="flex flex-col items-start gap-3">
         <StudioFeedback state={state} />
-        {Object.keys(state.fields ?? {}).length > 0 ? (
-          <p role="alert" className="text-sm text-destructive">
-            Check the highlighted fields before saving.
-          </p>
+        {Object.keys(state.errors ?? {}).length > 0 ? (
+          <FormAlert message="Check the highlighted fields before saving." />
         ) : null}
-        <Button type="submit" variant="cta" disabled={pending}>
-          {pending ? "Saving…" : "Save settings"}
+        <Button
+          type="submit"
+          variant="cta"
+          disabled={pending}
+          aria-busy={pending}
+        >
+          {pending ? (
+            <>
+              <Loader2
+                aria-hidden="true"
+                data-icon="inline-start"
+                className="animate-spin"
+              />
+              <span>Saving…</span>
+            </>
+          ) : (
+            <span>Save settings</span>
+          )}
         </Button>
       </div>
     </form>

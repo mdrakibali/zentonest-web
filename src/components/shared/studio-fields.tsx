@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { FormAlert } from "@/components/shared/common/form-alert";
@@ -13,6 +14,9 @@ type StudioFieldProps = {
   defaultValue?: string;
   maxLength: number;
   required?: boolean;
+  disabled?: boolean;
+  placeholder?: string;
+  icon?: LucideIcon;
   type?: "email" | "text";
   multiline?: boolean;
   hint?: string;
@@ -25,6 +29,9 @@ export function StudioField({
   defaultValue,
   maxLength,
   required,
+  disabled,
+  placeholder,
+  icon,
   type,
   multiline,
   hint,
@@ -32,26 +39,30 @@ export function StudioField({
   const attributes = {
     name,
     label,
-    defaultValue: state.values?.[name] ?? defaultValue ?? "",
+    defaultValue: state.inputs?.[name] ?? defaultValue ?? "",
     maxLength,
     required,
-    error: state.fields?.[name]?.[0],
+    disabled,
+    placeholder,
+    error: state.errors?.[name],
     hint,
   };
 
   return multiline ? (
     <FormTextarea {...attributes} rows={5} />
   ) : (
-    <FormInput {...attributes} type={type} />
+    <FormInput {...attributes} type={type} icon={icon} />
   );
 }
 
 export function StudioStatusField({
   statuses,
   value,
+  disabled,
 }: {
   statuses: readonly string[];
   value: string;
+  disabled?: boolean;
 }) {
   return (
     <FormSelect
@@ -60,6 +71,7 @@ export function StudioStatusField({
       name="status"
       label="Status"
       defaultValue={value}
+      disabled={disabled}
       required
       options={statuses.map((status) => ({
         value: status,
@@ -70,10 +82,15 @@ export function StudioStatusField({
 }
 
 export function StudioFeedback({ state }: { state: StudioActionState }) {
-  return state.error ? (
-    <FormAlert message={state.error} />
-  ) : (
-    <FormAlert variant="success" message={state.success} />
+  if (!state.message) {
+    return null;
+  }
+
+  return (
+    <FormAlert
+      variant={state.success ? "success" : "error"}
+      message={state.message}
+    />
   );
 }
 

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { resolveFieldError } from "@/lib/form-data";
 import { cn } from "@/lib/utils";
 
 import type { FormInputProps } from "@/types/form.type";
@@ -31,6 +32,7 @@ export function FormInput({
   ...props
 }: FormInputProps) {
   const [showPassword, setShowPassword] = useState(false);
+  const resolvedError = resolveFieldError(error);
   const isPassword = type === "password";
   const resolvedType = isPassword ? (showPassword ? "text" : "password") : type;
 
@@ -39,14 +41,14 @@ export function FormInput({
   const hintId = inputId ? `${inputId}-hint` : undefined;
   const describedBy = [
     callerDescribedBy,
-    error ? errorId : null,
-    hint && !error ? hintId : null,
+    resolvedError ? errorId : null,
+    hint && !resolvedError ? hintId : null,
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <Field data-invalid={error ? "true" : undefined}>
+    <Field data-invalid={resolvedError ? "true" : undefined}>
       {label || rightSlot ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {label ? (
@@ -79,12 +81,13 @@ export function FormInput({
           type={resolvedType}
           required={required}
           disabled={disabled}
-          aria-invalid={error ? true : undefined}
+          aria-invalid={resolvedError ? true : undefined}
           aria-describedby={describedBy || undefined}
           className={cn(
             Icon && "pl-10",
             isPassword && "pr-11",
-            error && "border-destructive focus-visible:border-destructive",
+            resolvedError &&
+              "border-destructive focus-visible:border-destructive",
             className,
           )}
           {...props}
@@ -110,10 +113,12 @@ export function FormInput({
         ) : null}
       </div>
 
-      {hint && !error ? (
+      {hint && !resolvedError ? (
         <FieldDescription id={hintId}>{hint}</FieldDescription>
       ) : null}
-      {error ? <FieldError id={errorId}>{error}</FieldError> : null}
+      {resolvedError ? (
+        <FieldError id={errorId}>{resolvedError}</FieldError>
+      ) : null}
     </Field>
   );
 }

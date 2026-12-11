@@ -8,29 +8,26 @@ import {
 } from "@/constants/content.constant";
 import { studioDb } from "@/db/client";
 import { siteSettings } from "@/db/schema";
+import { extractFormStrings } from "@/lib/form-data";
 import { requireAdmin } from "@/services/admin-session";
 import type { StudioActionState } from "@/types/studio.type";
 import { siteSettingsSchema } from "@/validators/settings.validator";
 
 export async function saveSiteSettings(
-  _state: StudioActionState,
-  form: FormData,
+  _prevState: StudioActionState,
+  formData: FormData,
 ): Promise<StudioActionState> {
   await requireAdmin();
 
-  const values = Object.fromEntries(
-    Array.from(form).flatMap(([key, value]) =>
-      typeof value === "string" && !key.startsWith("$ACTION")
-        ? [[key, value]]
-        : [],
-    ),
-  ) as Record<string, string>;
-
+  const values = extractFormStrings(formData);
   const parsed = siteSettingsSchema.safeParse(values);
   if (!parsed.success) {
     return {
-      fields: parsed.error.flatten().fieldErrors,
-      values,
+      success: false,
+      message: "",
+      errors: parsed.error.flatten().fieldErrors,
+      inputs: values,
+      timestamp: Date.now(),
     };
   }
 
@@ -50,8 +47,10 @@ export async function saveSiteSettings(
   } catch {
     console.error("Site settings save failed");
     return {
-      error: "Could not save site settings. Try again.",
-      values,
+      success: false,
+      message: "Could not save site settings. Try again.",
+      inputs: values,
+      timestamp: Date.now(),
     };
   }
 
@@ -61,6 +60,8 @@ export async function saveSiteSettings(
   revalidatePath("/dashboard/settings");
 
   return {
-    success: "Site settings updated.",
+    success: true,
+    message: "Site settings updated.",
+    timestamp: Date.now(),
   };
 }

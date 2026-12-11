@@ -1,4 +1,8 @@
-export const BOOKING_STATUSES = ["scheduled", "completed", "cancelled"] as const;
+export const BOOKING_STATUSES = [
+  "scheduled",
+  "completed",
+  "cancelled",
+] as const;
 
 export const BOOKING_TIME_SLOTS = [
   { id: "10:00", label: "10:00 AM" },

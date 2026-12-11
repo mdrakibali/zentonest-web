@@ -22,7 +22,7 @@ export function ContentSelect({
   defaultValue,
   options,
 }: ContentInputProps & { options: readonly (string | [string, string])[] }) {
-  const selected = state.values?.[name] || defaultValue;
+  const selected = state.inputs?.[name] || defaultValue;
   return (
     <FormSelect
       key={selected}
@@ -30,7 +30,7 @@ export function ContentSelect({
       name={name}
       label={label}
       defaultValue={selected}
-      error={state.fields?.[name]?.[0]}
+      error={state.errors?.[name]}
       required
       options={options.map((option) => {
         const [value, text] =

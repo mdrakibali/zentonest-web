@@ -1,7 +1,9 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
 
+import { FormAlert } from "@/components/shared/common/form-alert";
 import { Button } from "@/components/ui/button";
 import type { StudioActionState } from "@/types/studio.type";
 
@@ -21,22 +23,32 @@ export function DeleteRecord({
         type="button"
         variant="destructive"
         disabled={pending}
+        aria-busy={pending}
         onClick={() => {
           if (!window.confirm(`Permanently delete this ${label}?`)) return;
           setError(undefined);
           startTransition(async () => {
             const result = await action();
-            setError(result?.error);
+            if (!result?.success) {
+              setError(result?.message);
+            }
           });
         }}
       >
-        {pending ? "Deleting…" : `Delete ${label}`}
+        {pending ? (
+          <>
+            <Loader2
+              aria-hidden="true"
+              data-icon="inline-start"
+              className="animate-spin"
+            />
+            <span>Deleting…</span>
+          </>
+        ) : (
+          <span>Delete {label}</span>
+        )}
       </Button>
-      {error ? (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : null}
+      <FormAlert message={error} />
     </div>
   );
 }

@@ -5,9 +5,12 @@ import { ContactChannels } from "@/components/main/contact-channels";
 import { ContactInquiryForm } from "@/components/main/contact-inquiry-form";
 import { HomeFaq } from "@/components/main/home-faq";
 import { HomeSectionHeading } from "@/components/main/home-section-heading";
+import { MeetingScheduler } from "@/components/main/meeting-scheduler";
 import { RevealBlock } from "@/components/main/scroll-motion";
 import { WaveText } from "@/components/main/wave-text";
+import { getUpcomingBookingDates } from "@/lib/booking-dates";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getUpcomingBookedSlots } from "@/services/bookings";
 import { getSiteSettings } from "@/services/site-settings";
 
 export const metadata = pageMetadata({
@@ -18,7 +21,14 @@ export const metadata = pageMetadata({
 });
 
 export default async function ContactPage() {
-  const settings = await getSiteSettings();
+  const dates = getUpcomingBookingDates();
+  const fromDate = dates[0]?.isoDate ?? "";
+  const toDate = dates[dates.length - 1]?.isoDate ?? fromDate;
+
+  const [settings, bookedSlots] = await Promise.all([
+    getSiteSettings(),
+    fromDate ? getUpcomingBookedSlots(fromDate, toDate) : Promise.resolve([]),
+  ]);
 
   return (
     <main>
@@ -88,6 +98,28 @@ export default async function ContactPage() {
         >
           Read answers to common project questions
         </Link>
+      </section>
+
+      <section
+        aria-labelledby="schedule-meeting"
+        className="mx-auto max-w-6xl px-4 pt-10 sm:px-5 sm:pt-14"
+      >
+        <div className="mb-4">
+          <h2
+            id="schedule-meeting"
+            className="scroll-mt-24 text-2xl font-extrabold text-heading sm:text-3xl"
+          >
+            <WaveText>Schedule a meeting</WaveText>
+          </h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Choose an open date and time slot that works for you.
+          </p>
+        </div>
+        <MeetingScheduler
+          dates={dates}
+          initialBookedSlots={bookedSlots}
+          bookingNote={settings.bookingNote}
+        />
       </section>
 
       <section
